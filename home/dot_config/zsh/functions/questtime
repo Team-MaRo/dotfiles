@@ -1,0 +1,29 @@
+# Sets a Meta Quest's clock to the host's time over adb. Usage: questtime <adb-serial>
+local serial=$1
+if [[ -z $serial ]]; then
+  print -u2 "usage: questtime <adb-serial>"
+  return 1
+fi
+
+local before before_epoch drift elapsed
+before=$(adb -s "$serial" shell date | tr -d '\r')
+before_epoch=$(adb -s "$serial" shell date +%s | tr -d '\r')
+if [[ -z $before_epoch ]]; then
+  print -u2 "questtime: no answer from $serial — connected?"
+  return 1
+fi
+drift=$(( $(date +%s) - before_epoch ))
+printf 'before: %s  (off by %+d s / %+.1f days)\n' "$before" "$drift" "$(( drift / 86400.0 ))"
+
+elapsed=$(adb -s "$serial" shell cat /proc/uptime | awk '{printf "%d", $1*1000}')
+if [[ -z $elapsed ]]; then
+  print -u2 "questtime: no /proc/uptime from $serial"
+  return 1
+fi
+
+adb -s "$serial" shell cmd time_detector set_time_state_for_tests \
+  --elapsed_realtime "$elapsed" \
+  --unix_epoch_time "$(( $(date +%s) * 1000 ))" \
+  --user_should_confirm_time false || return 1
+
+printf 'after:  %s\nhost:   %s\n' "$(adb -s "$serial" shell date | tr -d '\r')" "$(date)"

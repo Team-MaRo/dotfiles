@@ -1,0 +1,14 @@
+# zsh plugins, loaded in this order by antidote (https://antidote.sh).
+# Edit and open a new shell; the static bundle is rebuilt when this file changes.
+
+# Must come first: queues compdef calls and runs compinit once fpath is complete.
+mattmc3/ez-compinit
+zsh-users/zsh-completions path:src kind:fpath
+
+ohmyzsh/ohmyzsh path:plugins/sudo
+ohmyzsh/ohmyzsh path:plugins/pj
+
+zsh-users/zsh-autosuggestions
+# Wraps every widget defined before it; history-substring-search must follow it.
+zsh-users/zsh-syntax-highlighting
+zsh-users/zsh-history-substring-search

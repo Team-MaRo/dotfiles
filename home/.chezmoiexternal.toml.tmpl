@@ -1,0 +1,8 @@
+{{- if ne .chezmoi.os "windows" }}
+[".local/share/antidote"]
+  type = "archive"
+  url = "https://github.com/mattmc3/antidote/archive/HEAD.tar.gz"
+  exact = true
+  stripComponents = 1
+  refreshPeriod = "168h"
+{{- end }}

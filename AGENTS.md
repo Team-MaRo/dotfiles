@@ -33,6 +33,12 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   ([0006](docs/adr/0006-ephemeral-profile.md)).
 - **A script for one operating system renders empty on the others**
   (`{{ if eq .chezmoi.os "darwin" }}…{{ end }}`); chezmoi skips empty scripts.
+- **Readable over clever.** Use a tool's documented setup (`eval "$(starship init zsh)"`,
+  `antidote load`) instead of hand-rolled caching or other optimisation tricks, even when they
+  would save milliseconds (user rule, 2026-12-01).
+- **Deleting or renaming a managed file**: add its old target path to `home/.chezmoiremove`.
+  chezmoi does not remove targets whose source is gone; in symlink mode they stay as broken
+  links.
 - **`.chezmoiignore` matches target paths** (`.zshrc`), not source names (`dot_zshrc`).
 - **`install.sh` keeps its executable bit**; cloud environments refuse to run it otherwise.
 - **Documentation** follows [0001](docs/adr/0001-documentation-arc42-and-madr.md): a decision

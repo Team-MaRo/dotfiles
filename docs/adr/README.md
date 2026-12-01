@@ -96,7 +96,7 @@ Chosen option: "...", because ...
 
 **Shell and tools** (all proposed)
 
-- [0008](0008-zsh-without-framework.md) A shell start of 3.4 seconds: zsh without a framework, plugins fetched by chezmoi
+- [0008](0008-zsh-without-framework.md) A shell start of 3.4 seconds: zsh without a framework, plugins listed for antidote
 - [0009](0009-starship-prompt.md) A prompt for zsh, bash and PowerShell: starship instead of powerlevel10k and oh-my-posh
 - [0010](0010-mise-for-runtimes.md) Node, PHP and Python versions: mise instead of nvm, phpenv and pyenv
 - [0011](0011-packages-declared-in-repo.md) Installing apps on a new machine: package lists in the repository, applied by chezmoi

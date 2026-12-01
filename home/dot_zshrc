@@ -1,0 +1,52 @@
+[[ -o login ]] || source ~/.config/zsh/path.zsh
+
+HISTFILE=$HOME/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt extended_history hist_expire_dups_first hist_ignore_dups hist_ignore_space \
+  hist_verify inc_append_history share_history
+setopt auto_cd auto_pushd pushd_ignore_dups pushd_silent interactive_comments no_beep
+
+fpath=($HOME/.config/zsh/functions $HOME/.orbstack/shell/completions/zsh(N/) $fpath)
+_zsh_functions=($HOME/.config/zsh/functions/[^_]*(N:t))
+(( $#_zsh_functions )) && autoload -Uz $_zsh_functions
+unset _zsh_functions
+
+zstyle ':plugin:ez-compinit' 'use-cache' 'yes'
+zstyle ':plugin:ez-compinit' 'compstyle' 'ohmy'
+zstyle ':completion:*:*:docker:*' option-stacking yes
+zstyle ':completion:*:*:docker-*:*' option-stacking yes
+
+if [[ ${commands[ls]} == */gnubin/ls || $OSTYPE == linux* ]]; then
+  alias ls='ls --color=auto'
+else
+  alias ls='ls -G'
+fi
+alias ll='ls -lh'
+alias la='ls -lAh'
+
+bindkey -e
+[[ -n $terminfo[khome] ]] && bindkey $terminfo[khome] beginning-of-line
+[[ -n $terminfo[kend] ]] && bindkey $terminfo[kend] end-of-line
+[[ -n $terminfo[kdch1] ]] && bindkey $terminfo[kdch1] delete-char
+
+PROJECT_PATHS=($HOME/Projects)
+
+if [[ -r ~/.local/share/antidote/antidote.zsh ]]; then
+  source ~/.local/share/antidote/antidote.zsh
+  antidote load
+fi
+
+if (( $+widgets[history-substring-search-up] )); then
+  bindkey '^[[A' history-substring-search-up
+  bindkey '^[[B' history-substring-search-down
+  [[ -n $terminfo[kcuu1] ]] && bindkey $terminfo[kcuu1] history-substring-search-up
+  [[ -n $terminfo[kcud1] ]] && bindkey $terminfo[kcud1] history-substring-search-down
+fi
+
+[[ -r ~/.config/zsh/host.zsh ]] && source ~/.config/zsh/host.zsh
+
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+[[ $TERM_PROGRAM == iTerm.app && -r ~/.iterm2_shell_integration.zsh ]] && source ~/.iterm2_shell_integration.zsh

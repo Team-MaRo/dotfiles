@@ -35,6 +35,9 @@ Chosen option: "starship", recommended by Claude on 2026-12-01 and accepted.
 - Good, because one `starship.toml` serves every shell on every operating system.
 - Bad, because there is no equivalent of powerlevel10k's instant prompt; the first prompt waits
   for starship.
+- Bad, because starship reads the git status on every prompt, where powerlevel10k did it in the
+  background: measured on 2026-12-01 with starship 1.27.0, a prompt took about 10 ms outside a
+  repository and about 40 ms inside one (`git_status` and `directory`, from `starship timings`).
 
 ## Pros and Cons of the Options
 

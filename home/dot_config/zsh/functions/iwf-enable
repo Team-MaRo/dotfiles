@@ -1,0 +1,7 @@
+# Activates the iwf-local-dev Python environment in the current shell.
+local venv=$HOME/Projects/iwf-local-dev/.venv/bin/activate
+if [[ ! -f $venv ]]; then
+  print -u2 "iwf-enable: no environment at $venv"
+  return 1
+fi
+source $venv

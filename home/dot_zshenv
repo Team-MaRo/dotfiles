@@ -1,0 +1,2 @@
+# Debian/Ubuntu's /etc/zsh/zshrc runs compinit as well; ~/.zshrc does it once, cached.
+skip_global_compinit=1

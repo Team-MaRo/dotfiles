@@ -1,0 +1,69 @@
+typeset -U path fpath
+
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+fi
+if [[ -n $HOMEBREW_PREFIX ]]; then
+  # GNU tools ahead of the BSD ones macOS ships.
+  for _dir in \
+    $HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin \
+    $HOMEBREW_PREFIX/opt/make/libexec/gnubin \
+    $HOMEBREW_PREFIX/opt/curl/bin \
+    $HOMEBREW_PREFIX/opt/openssl@3/bin \
+    $HOMEBREW_PREFIX/opt/python/libexec/bin
+  do
+    [[ -d $_dir ]] && path=($_dir $path)
+  done
+  unset _dir
+fi
+
+if [[ -d $HOME/Library/pnpm ]]; then
+  export PNPM_HOME=$HOME/Library/pnpm
+elif [[ -d $HOME/.local/share/pnpm ]]; then
+  export PNPM_HOME=$HOME/.local/share/pnpm
+fi
+
+if [[ -d $HOME/Library/Android/sdk ]]; then
+  export ANDROID_HOME=$HOME/Library/Android/sdk
+elif [[ -d $HOME/Android/Sdk ]]; then
+  export ANDROID_HOME=$HOME/Android/Sdk
+fi
+
+path=(
+  $HOME/bin(N/)
+  $HOME/.local/bin(N/)
+  $HOME/.cargo/bin(N/)
+  $HOME/.composer/vendor/bin(N/)
+  $HOME/.config/composer/vendor/bin(N/)
+  ${PNPM_HOME:+$PNPM_HOME}
+  $path
+  $HOME/.orbstack/bin(N/)
+  $HOME/.lmstudio/bin(N/)
+  "$HOME/Library/Application Support/JetBrains/Toolbox/scripts"(N/)
+)
+
+if [[ -n $ANDROID_HOME ]]; then
+  # build-tools holds apksigner, the only tool that reads an APK's v2 signature. Newest installed
+  # version, numerically sorted (n), so an SDK update can't leave a removed version on the PATH.
+  _build_tools=($ANDROID_HOME/build-tools/*(/Nn))
+  path+=(
+    $ANDROID_HOME/platform-tools(N/)
+    $ANDROID_HOME/cmdline-tools/latest/bin(N/)
+    ${_build_tools[-1]}
+  )
+  unset _build_tools
+fi
+
+_godot=($HOME/Applications/godot-*/Godot.app/Contents/MacOS(/Nn))
+(( $#_godot )) && path+=(${_godot[-1]})
+unset _godot
+
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR=vim
+else
+  export EDITOR=nvim
+fi
+export VISUAL=$EDITOR
+export GPG_TTY=$TTY

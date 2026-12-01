@@ -33,7 +33,7 @@ chapter 10.
 | get.chezmoi.io | chezmoi's installer, used when chezmoi is missing | [0005](adr/0005-bootstrap-from-repo-root.md) |
 | 1Password | Source of every secret value | - |
 | Homebrew, winget, Flathub | Apps and command-line tools | [0011](adr/0011-packages-declared-in-repo.md) |
-| GitHub archives of shell plugins | Fetched by chezmoi as externals | [0008](adr/0008-zsh-without-framework.md) |
+| GitHub repositories of zsh plugins | Cloned by antidote; antidote itself fetched by chezmoi | [0008](adr/0008-zsh-without-framework.md) |
 | Cloud environments (Codespaces, Dev Containers, DevPod, Coder) | Run `install.sh` from the root | [0006](adr/0006-ephemeral-profile.md) |
 
 Inside the boundary: everything chezmoi writes into a home folder. Outside: system settings and
@@ -57,6 +57,15 @@ hardware, which stay manual steps (chapter 7).
 - **Profile**: [`home/.chezmoi.toml.tmpl`](../home/.chezmoi.toml.tmpl) writes chezmoi's config,
   including the profile data every template reads.
 - **Per-machine exclusions**: [`home/.chezmoiignore`](../home/.chezmoiignore).
+- **zsh**: [`home/dot_zshrc`](../home/dot_zshrc) (interactive shell),
+  [`home/dot_config/zsh/path.zsh`](../home/dot_config/zsh/path.zsh) (PATH and environment, also
+  read by login shells through [`home/dot_zprofile`](../home/dot_zprofile)), the generated
+  [`host.zsh`](../home/dot_config/zsh/host.zsh.tmpl) for profile-specific settings, functions in
+  [`home/dot_config/zsh/functions/`](../home/dot_config/zsh/functions), plugins listed in
+  [`home/dot_zsh_plugins.txt`](../home/dot_zsh_plugins.txt) for antidote
+  ([0008](adr/0008-zsh-without-framework.md)).
+- **Prompt**: [`home/dot_config/starship.toml`](../home/dot_config/starship.toml)
+  ([0009](adr/0009-starship-prompt.md)).
 - Working rules for changing any of it: [AGENTS.md](../AGENTS.md).
 
 ## 6. Runtime view
@@ -109,9 +118,12 @@ by hand and are outside this repository.
 2. **One command per machine.** The same installer on every machine and in every cloud
    environment, unattended where needed ([0005](adr/0005-bootstrap-from-repo-root.md),
    [0006](adr/0006-ephemeral-profile.md)).
-3. **A fast shell.** zsh's first prompt within 100 ms on the work laptop, measured with
-   `zsh -i -c exit` ([0008](adr/0008-zsh-without-framework.md)).
-4. **No secrets in git.** Secret values exist only in 1Password and on the machines.
+3. **A fast shell, readable first.** zsh's first prompt within 200 ms on the work laptop,
+   measured up to the first drawn prompt ([0008](adr/0008-zsh-without-framework.md),
+   "Confirmation"). Below that, a readable configuration wins over saved milliseconds.
+4. **Readable configuration.** Each tool set up the way its documentation shows; no hand-rolled
+   optimisation ([AGENTS.md, "Conventions"](../AGENTS.md#conventions)).
+5. **No secrets in git.** Secret values exist only in 1Password and on the machines.
 
 ## 11. Risks and technical debt
 
@@ -134,4 +146,4 @@ by hand and are outside this repository.
 | Host map | The table in the config template from hostname to profile |
 | Ephemeral | A cloud environment or unknown machine without a terminal: no secrets, no packages, no prompts |
 | Generated file | A target written from a template, a copy rather than a link |
-| External | A file or archive chezmoi downloads into the target, such as a shell plugin |
+| External | A file or archive chezmoi downloads into the target, such as antidote |

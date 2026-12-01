@@ -1,1 +1,18 @@
 {{- /* Target paths, not source names. Everything listed here is skipped on the current machine. */ -}}
+
+{{ if eq .chezmoi.os "windows" }}
+.zshenv
+.zprofile
+.zshrc
+.zsh_plugins.txt
+.config/zsh
+.local/share/antidote
+{{ end }}
+
+{{ if not .work }}
+.config/zsh/functions/iwf-enable
+{{ end }}
+
+{{ if ne .person "d3strukt0r" }}
+.config/zsh/functions/questtime
+{{ end }}
