@@ -118,9 +118,10 @@ by hand and are outside this repository.
 2. **One command per machine.** The same installer on every machine and in every cloud
    environment, unattended where needed ([0005](adr/0005-bootstrap-from-repo-root.md),
    [0006](adr/0006-ephemeral-profile.md)).
-3. **A fast shell, readable first.** zsh's first prompt within 200 ms on the work laptop,
-   measured up to the first drawn prompt ([0008](adr/0008-zsh-without-framework.md),
-   "Confirmation"). Below that, a readable configuration wins over saved milliseconds.
+3. **A fast shell, readable first.** A new terminal tab reaches its first prompt within half a
+   second on the work laptop ([0008](adr/0008-zsh-without-framework.md), "Confirmation"). Below
+   that, a readable configuration and using what plugins already do win over saved
+   milliseconds.
 4. **Readable configuration.** Each tool set up the way its documentation shows; no hand-rolled
    optimisation ([AGENTS.md, "Conventions"](../AGENTS.md#conventions)).
 5. **No secrets in git.** Secret values exist only in 1Password and on the machines.

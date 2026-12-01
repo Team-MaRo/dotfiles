@@ -1,14 +1,59 @@
 # zsh plugins, loaded in this order by antidote (https://antidote.sh).
-# Edit and open a new shell; the static bundle is rebuilt when this file changes.
+# Edit and open a new shell; antidote rebuilds its bundle when this file changes.
+#
+# Each entry says what it is here for. Before writing a function, key binding or completion in
+# ~/.zshrc, check whether one of these (or another oh-my-zsh plugin) already provides it.
+# Plugins are kept for behaviour, completion and functions; aliases they bring are a side effect.
 
-# Must come first: queues compdef calls and runs compinit once fpath is complete.
-mattmc3/ez-compinit
+# What oh-my-zsh plugins expect from the framework (cache directory, helpers, deferred compdef,
+# compinit once fpath is complete). Must come first.
+getantidote/use-omz
+# oh-my-zsh's base settings: Up/Down prefix history search, Ctrl-Left/Right, Shift-Tab,
+# Ctrl-X Ctrl-E, terminal and tab titles, URL quoting on paste, history options, completion menu
+# and case-insensitive matching, coloured grep and diff.
+ohmyzsh/ohmyzsh path:lib
+# Completions for tools that ship none.
 zsh-users/zsh-completions path:src kind:fpath
 
+# Esc Esc toggles `sudo` in front of the line (the previous command on an empty line).
 ohmyzsh/ohmyzsh path:plugins/sudo
+# `pj <project>` changes into a folder under $PROJECT_PATHS, `pjo` opens it in $EDITOR.
 ohmyzsh/ohmyzsh path:plugins/pj
+# An unknown command suggests the Homebrew package that provides it.
+ohmyzsh/ohmyzsh path:plugins/command-not-found
+# Coloured headings and options in `man`.
+ohmyzsh/ohmyzsh path:plugins/colored-man-pages
+# `cd <Tab>` picks a folder with fzf.
+ohmyzsh/ohmyzsh path:plugins/zsh-interactive-cd
+# Ctrl-O copies the current command line to the clipboard.
+ohmyzsh/ohmyzsh path:plugins/copybuffer
+# `copypath [path]` and `copyfile <file>` copy a path or a file's content to the clipboard.
+ohmyzsh/ohmyzsh path:plugins/copypath
+ohmyzsh/ohmyzsh path:plugins/copyfile
+# `extract <archive>` unpacks any archive format into its own folder.
+ohmyzsh/ohmyzsh path:plugins/extract
 
+# Completion for `git flow`.
+ohmyzsh/ohmyzsh path:plugins/git-flow
+# Completion for `docker-compose` (`docker compose` completes through Docker itself).
+ohmyzsh/ohmyzsh path:plugins/docker-compose
+# npm's own completion; F2 F2 toggles `npm install` and `npm uninstall` on the line.
+ohmyzsh/ohmyzsh path:plugins/npm
+# Completion for yarn; ~/.yarn/bin on the PATH.
+ohmyzsh/ohmyzsh path:plugins/yarn
+# Completion for pip including package names; `pip install foo[extra]` without quoting.
+ohmyzsh/ohmyzsh path:plugins/pip
+# `mkv` creates and activates a venv, `vrun` activates one, `pyclean` removes caches.
+ohmyzsh/ohmyzsh path:plugins/python
+# Completion for `go`.
+ohmyzsh/ohmyzsh path:plugins/golang
+# Completion for `vagrant`.
+ohmyzsh/ohmyzsh path:plugins/vagrant
+# `ofd`/`cdf` between Finder and the shell, `tab`/`split_tab` in the same folder, `quick-look`,
+# `man-preview`, `rmdsstore`.
+ohmyzsh/ohmyzsh path:plugins/macos conditional:is-macos
+
+# Suggests the rest of the line from history; Right or End accepts it.
 zsh-users/zsh-autosuggestions
-# Wraps every widget defined before it; history-substring-search must follow it.
+# Colours the command line as you type. Last, so it sees every widget defined before it.
 zsh-users/zsh-syntax-highlighting
-zsh-users/zsh-history-substring-search

@@ -35,7 +35,13 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   (`{{ if eq .chezmoi.os "darwin" }}…{{ end }}`); chezmoi skips empty scripts.
 - **Readable over clever.** Use a tool's documented setup (`eval "$(starship init zsh)"`,
   `antidote load`) instead of hand-rolled caching or other optimisation tricks, even when they
-  would save milliseconds (user rule, 2026-12-01).
+  would save milliseconds (user rule, 2026-12-01). An optimisation idea goes into the list
+  "Optimisations not taken" in [ADR 0008](docs/adr/0008-zsh-without-framework.md), with its
+  saving, instead of being built unasked.
+- **A plugin before own code.** Before writing a zsh function, key binding or completion, check
+  [`home/dot_zsh_plugins.txt`](home/dot_zsh_plugins.txt), which says what each plugin is there
+  for, and oh-my-zsh's plugins. A new plugin gets a line there saying what it is for. Plugins
+  whose only content is aliases are not added (user rule, 2026-12-01).
 - **Deleting or renaming a managed file**: add its old target path to `home/.chezmoiremove`.
   chezmoi does not remove targets whose source is gone; in symlink mode they stay as broken
   links.
