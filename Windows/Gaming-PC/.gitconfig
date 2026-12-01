@@ -1,0 +1,17 @@
+[user]
+	email = redacted@example.com
+	name = D3strukt0r
+	signingKey = C9E5AB85364CA764!
+[core]
+	longpaths = true
+	# Required to use 1Password SSH Agent
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+	excludesfile = ~/.gitignore_global
+[tag]
+	forceSignAnnotated = true
+[commit]
+	gpgSign = true
+[init]
+	defaultBranch = master
+[gpg]
+	program = C:\\Program Files\\GnuPG\\bin\\gpg.exe

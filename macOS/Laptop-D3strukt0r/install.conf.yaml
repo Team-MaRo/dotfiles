@@ -1,0 +1,41 @@
+- defaults:
+    link:
+      relink: true
+
+- clean: ['~']
+
+- link:
+    ~/.config/nvim:
+        path: ../General/.config/nvim
+        create: true
+    ~/.ssh/config:
+        path: .ssh/config
+        create: true
+    ~/.composer/composer.json:
+        path: .composer/composer.json
+        create: true
+    ~/.composer/composer.lock:
+        path: .composer/composer.lock
+        create: true
+    ~/.docker/config.json:
+        path: .docker/config.json
+        create: true
+    ~/Library/pnpm/global/5/package.json:
+        path: Library/pnpm/global/5/package.json
+        create: true
+    ~/Library/pnpm/global/5/pnpm-lock.yaml:
+        path: Library/pnpm/global/5/pnpm-lock.yaml
+        create: true
+    ~/.antigenrc: .antigenrc
+    ~/.gitconfig: .gitconfig
+    ~/.gitignore_global: ../General/.gitignore_global
+    ~/.gitmessage: ../General/.gitmessage
+    ~/.p10k.zsh: ../General/.p10k.zsh
+    ~/.vimrc: ../General/.vimrc
+    ~/.zshrc: .zshrc
+
+- shell:
+  - [git submodule update --init --recursive, Installing submodules]
+
+# curl -s https://raw.githubusercontent.com/basherpm/basher/master/install.sh | bash
+# basher install pforret/bashew

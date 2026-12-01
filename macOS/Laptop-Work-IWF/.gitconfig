@@ -1,0 +1,56 @@
+[user]
+	email = redacted@example.com
+	name = D3strukt0r
+	signingKey = C9E5AB85364CA764!
+	# Personal: C9E5AB85364CA764! | Work: 05521883ADA75D54!
+[gpg]
+	program = /opt/homebrew/bin/gpg
+	format = openpgp
+[commit]
+	gpgSign = true
+	template = /Users/d3strukt0r/.gitmessage
+[tag]
+	forceSignAnnotated = true
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[rerere]
+	enabled = true
+[core]
+	excludesfile = ~/.gitignore_global
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[gpg "ssh"]
+	program = ssh-keygen
+	allowedSignersFile = 
+[diff]
+	tool = beyondcompare
+[difftool "beyondcompare"]
+	cmd = \"/Applications/Beyond Compare.app/Contents/MacOS/bcomp\" \"$LOCAL\" \"$REMOTE\"
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path =
+[merge]
+	tool = beyondcompare
+[mergetool "beyondcompare"]
+	cmd = \"/Applications/Beyond Compare.app/Contents/MacOS/bcomp\" \"$LOCAL\" \"$REMOTE\" \"$BASE\" \"$MERGED\"
+	trustExitCode = true
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+
+# Auto-select the Work-IWF profile for any repo with a remote on git.iwf.io
+# (see .gitconfig-iwf). Everything else keeps the Personal default above.
+# Kept at the bottom so the include overrides the [user] section above.
+[includeIf "hasconfig:remote.*.url:git@git.iwf.io:*/**"]
+	path = ~/.gitconfig-iwf
+[includeIf "hasconfig:remote.*.url:git@git.iwf.io:*"]
+	path = ~/.gitconfig-iwf
+[includeIf "hasconfig:remote.*.url:ssh://git@git.iwf.io/**"]
+	path = ~/.gitconfig-iwf
+[includeIf "hasconfig:remote.*.url:https://git.iwf.io/**"]
+	path = ~/.gitconfig-iwf

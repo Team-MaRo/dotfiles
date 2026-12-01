@@ -1,0 +1,7 @@
+.claude/settings.local.json
+/CLAUDE.md
+
+# Generated when chocolatey overwrites backup
+packages.config.backup
+
+__pycache__/

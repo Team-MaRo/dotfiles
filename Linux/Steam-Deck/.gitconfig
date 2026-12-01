@@ -1,0 +1,24 @@
+[user]
+	email = redacted@example.com
+	name = D3strukt0r
+	signingKey = C9E5AB85364CA764!
+[gpg]
+	program = gpg
+	format = openpgp
+[commit]
+	gpgSign = true
+	template = /home/deck/.gitmessage
+[tag]
+	forceSignAnnotated = true
+[init]
+	defaultBranch = master
+[core]
+	excludesfile = ~/.gitignore_global
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[gpg "ssh"]
+	program = ssh-keygen
+	allowedSignersFile =
