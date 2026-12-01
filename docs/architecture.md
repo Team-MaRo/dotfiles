@@ -65,7 +65,8 @@ hardware, which stay manual steps (chapter 7).
   [`home/dot_zsh_plugins.txt`](../home/dot_zsh_plugins.txt) for antidote
   ([0008](adr/0008-zsh-without-framework.md)).
 - **Prompt**: [`home/dot_config/starship.toml`](../home/dot_config/starship.toml)
-  ([0009](adr/0009-starship-prompt.md)).
+  ([0009](adr/0009-starship-prompt.md)); starship itself from Homebrew on macOS, from its own
+  installer on Linux.
 - **git**: [`home/dot_gitconfig`](../home/dot_gitconfig) (shared settings, and the work identity
   through `includeIf` for remotes on git.iwf.io, from
   [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated
