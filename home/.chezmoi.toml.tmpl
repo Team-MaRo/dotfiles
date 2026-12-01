@@ -1,0 +1,49 @@
+{{- /* The kernel hostname on macOS picks up the DHCP/VPN domain, LocalHostName stays stable. */ -}}
+{{- $hostname := .chezmoi.hostname -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $hostname = output "scutil" "--get" "LocalHostName" | trim -}}
+{{- end -}}
+{{- $hostname = lower $hostname -}}
+
+{{- $hosts := dict
+      "iwf-mb-mv" (dict "person" "d3strukt0r" "work" true "gui" true)
+-}}
+
+{{- $ephemeral := false -}}
+{{- range $var := list "CODESPACES" "REMOTE_CONTAINERS" "CODER" "DEVPOD" -}}
+{{-   if env $var -}}{{ $ephemeral = true }}{{- end -}}
+{{- end -}}
+{{- if stat "/.dockerenv" -}}{{ $ephemeral = true }}{{- end -}}
+
+{{- $person := "" -}}
+{{- $work := false -}}
+{{- $gui := false -}}
+{{- if hasKey $hosts $hostname -}}
+{{-   $host := index $hosts $hostname -}}
+{{-   $person = $host.person -}}
+{{-   $work = $host.work -}}
+{{-   $gui = $host.gui -}}
+{{- else if and (not $ephemeral) stdinIsATTY -}}
+{{-   $person = promptChoiceOnce . "person" (printf "Who uses %s" $hostname) (list "d3strukt0r" "rubynnn") "d3strukt0r" -}}
+{{-   $work = promptBoolOnce . "work" "Work machine" false -}}
+{{-   $gui = promptBoolOnce . "gui" "Desktop machine with GUI apps" true -}}
+{{- else -}}
+{{-   $ephemeral = true -}}
+{{- end -}}
+
+{{- $steamdeck := and (eq .chezmoi.os "linux") (hasKey .chezmoi "osRelease") (eq (get .chezmoi.osRelease "id") "steamos") -}}
+{{- $wsl := and (eq .chezmoi.os "linux") (hasKey .chezmoi "kernel") (contains "microsoft" (lower (get .chezmoi.kernel "osrelease"))) -}}
+
+sourceDir = {{ .chezmoi.workingTree | quote }}
+{{- if ne .chezmoi.os "windows" }}
+mode = "symlink"
+{{- end }}
+
+[data]
+  hostname = {{ $hostname | quote }}
+  person = {{ $person | quote }}
+  work = {{ $work }}
+  gui = {{ $gui }}
+  ephemeral = {{ $ephemeral }}
+  steamdeck = {{ $steamdeck }}
+  wsl = {{ $wsl }}

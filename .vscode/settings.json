@@ -1,0 +1,16 @@
+{
+  "files.associations": {
+    "*.toml.tmpl": "toml",
+    "*.sh.tmpl": "shellscript",
+    "*.zsh.tmpl": "shellscript",
+    "*.ps1.tmpl": "powershell",
+    "*.json.tmpl": "jsonc",
+    "*.yaml.tmpl": "yaml",
+    ".chezmoiignore": "ignore"
+  },
+  "go-template.patterns": [
+    "**/home/**/*.tmpl",
+    "**/home/.chezmoiignore",
+    "**/home/.chezmoiexternal.*"
+  ]
+}

@@ -1,0 +1,137 @@
+# Architecture
+
+The entry point to this repository's architecture, in the twelve chapters of
+[arc42](https://arc42.org/overview). A chapter whose content already lives elsewhere is a link to
+that place ([0001](adr/0001-documentation-arc42-and-madr.md)); only what spans the repository and
+has no other home is written here.
+
+## 1. Introduction and goals
+
+The dotfiles of Team MaRo's two people: shell, git, SSH, editor and app configuration, plus the
+packages each machine needs, for macOS, Windows, Linux including SteamOS, and throwaway cloud
+environments. One command sets up a machine; chezmoi keeps it in line with this repository
+afterwards. Installing and daily use: [README.md](../README.md). The quality goals are in
+chapter 10.
+
+## 2. Constraints
+
+- Two people, machines on three operating systems, one repository
+  ([0003](adr/0003-one-repo-profile-by-hostname.md)).
+- A public repository: no secrets in it; secret values come from 1Password at apply time.
+- SteamOS and cloud containers give no root: everything installs into the home folder
+  ([0002](adr/0002-chezmoi.md)).
+- Cloud environments run the installer without a terminal
+  ([0006](adr/0006-ephemeral-profile.md)).
+- Windows creates symlinks only with Developer Mode or administrator rights
+  ([0004](adr/0004-symlinks-into-the-repo.md)).
+
+## 3. Context and scope
+
+| External system | What for | Record |
+|---|---|---|
+| GitHub | Hosts the repository; Codespaces and the Copilot cloud agent install it | [0007](adr/0007-org-repo-personal-forks.md), [0006](adr/0006-ephemeral-profile.md) |
+| get.chezmoi.io | chezmoi's installer, used when chezmoi is missing | [0005](adr/0005-bootstrap-from-repo-root.md) |
+| 1Password | Source of every secret value | - |
+| Homebrew, winget, Flathub | Apps and command-line tools | [0011](adr/0011-packages-declared-in-repo.md) |
+| GitHub archives of shell plugins | Fetched by chezmoi as externals | [0008](adr/0008-zsh-without-framework.md) |
+| Cloud environments (Codespaces, Dev Containers, DevPod, Coder) | Run `install.sh` from the root | [0006](adr/0006-ephemeral-profile.md) |
+
+Inside the boundary: everything chezmoi writes into a home folder. Outside: system settings and
+hardware, which stay manual steps (chapter 7).
+
+## 4. Solution strategy
+
+[0002](adr/0002-chezmoi.md) chezmoi manages everything,
+[0003](adr/0003-one-repo-profile-by-hostname.md) one source with a profile per machine,
+[0004](adr/0004-symlinks-into-the-repo.md) edited files are links into the repository,
+[0005](adr/0005-bootstrap-from-repo-root.md) one installer per operating system in the root,
+[0006](adr/0006-ephemeral-profile.md) cloud environments get a reduced profile.
+
+## 5. Building block view
+
+- **Bootstrap**: [`install.sh`](../install.sh), [`install.ps1`](../install.ps1),
+  [`install.bat`](../install.bat).
+- **Source state**: [`home/`](../home), selected by [`.chezmoiroot`](../.chezmoiroot). A file
+  under it maps to the same path under `$HOME`, with chezmoi's prefixes (`dot_`, `private_`, …)
+  translated.
+- **Profile**: [`home/.chezmoi.toml.tmpl`](../home/.chezmoi.toml.tmpl) writes chezmoi's config,
+  including the profile data every template reads.
+- **Per-machine exclusions**: [`home/.chezmoiignore`](../home/.chezmoiignore).
+- Working rules for changing any of it: [AGENTS.md](../AGENTS.md).
+
+## 6. Runtime view
+
+**Setting up a machine**
+
+1. The installer finds or installs chezmoi into `~/.local/bin`
+   ([0005](adr/0005-bootstrap-from-repo-root.md)).
+2. `chezmoi init` renders the profile from the host map; an unknown host is asked once in a
+   terminal, or gets the ephemeral profile without one
+   ([0003](adr/0003-one-repo-profile-by-hostname.md), [0006](adr/0006-ephemeral-profile.md)).
+3. `chezmoi apply` links plain files into the repository, writes templates as copies and runs
+   the scripts whose content changed ([0004](adr/0004-symlinks-into-the-repo.md)).
+
+**Changing a configuration**
+
+A linked file is edited in place, by hand or by its app, and the change is in the repository's
+working tree. A generated file is changed in its template under `home/`, followed by
+`chezmoi apply`. Other machines receive it with `chezmoi update`.
+
+## 7. Deployment view
+
+The machines and their profiles are the host map in
+[`home/.chezmoi.toml.tmpl`](../home/.chezmoi.toml.tmpl); adding one is described in
+[AGENTS.md, "Adding a machine"](../AGENTS.md#adding-a-machine).
+
+Machines not in the host map on 2026-12-01, to be added when they are set up: D3strukt0r's personal
+MacBook, Windows gaming PC, Windows laptop, Linux gaming PC and Steam Deck; Rubynnn's MacBook,
+Windows laptop and Windows PC. The Raspberry Pis (Pi-hole, Home Assistant, OctoPrint) are set up
+by hand and are outside this repository.
+
+## 8. Cross-cutting concepts
+
+- **Profile data**: `person`, `work`, `gui`, `ephemeral`, `steamdeck`, `wsl`. Templates branch on
+  these, never on a hostname ([0003](adr/0003-one-repo-profile-by-hostname.md)).
+- **Links and generated files**: plain files are linked, machine-specific parts go into small
+  generated files ([0004](adr/0004-symlinks-into-the-repo.md)).
+- **Secrets**: looked up in 1Password at apply time, guarded by `not .ephemeral`
+  ([0006](adr/0006-ephemeral-profile.md)).
+- **Line endings**: LF everywhere except `.bat` and `.cmd` ([`.gitattributes`](../.gitattributes)).
+
+## 9. Architecture decisions
+
+[`docs/adr/`](adr/README.md).
+
+## 10. Quality requirements
+
+1. **Nothing edited gets lost.** An edit in the home folder, by hand or by an app, is in the
+   repository ([0004](adr/0004-symlinks-into-the-repo.md)).
+2. **One command per machine.** The same installer on every machine and in every cloud
+   environment, unattended where needed ([0005](adr/0005-bootstrap-from-repo-root.md),
+   [0006](adr/0006-ephemeral-profile.md)).
+3. **A fast shell.** zsh's first prompt within 100 ms on the work laptop, measured with
+   `zsh -i -c exit` ([0008](adr/0008-zsh-without-framework.md)).
+4. **No secrets in git.** Secret values exist only in 1Password and on the machines.
+
+## 11. Risks and technical debt
+
+| Risk | Record |
+|---|---|
+| A generated file edited by hand is overwritten at the next apply | [0004](adr/0004-symlinks-into-the-repo.md) |
+| Windows machines get copies until Developer Mode is detected | [0004](adr/0004-symlinks-into-the-repo.md) |
+| A personal fork far behind gives codespaces an old configuration | [0007](adr/0007-org-repo-personal-forks.md) |
+| The Copilot cloud agent's firewall can block get.chezmoi.io | [0006](adr/0006-ephemeral-profile.md) |
+| Hostnames of every machine are public | [0003](adr/0003-one-repo-profile-by-hostname.md) |
+
+## 12. Glossary
+
+| Term | Meaning |
+|---|---|
+| Source state | The files under `home/` that describe what a home folder should contain |
+| Target | The home folder chezmoi writes into |
+| Apply | chezmoi bringing the target in line with the source state |
+| Profile | The data `home/.chezmoi.toml.tmpl` writes for a machine: `person`, `work`, `gui`, … |
+| Host map | The table in the config template from hostname to profile |
+| Ephemeral | A cloud environment or unknown machine without a terminal: no secrets, no packages, no prompts |
+| Generated file | A target written from a template, a copy rather than a link |
+| External | A file or archive chezmoi downloads into the target, such as a shell plugin |
