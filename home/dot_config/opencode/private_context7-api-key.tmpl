@@ -1,0 +1,5 @@
+{{- /* Read by opencode.jsonc through {file:~/.config/opencode/context7-api-key}. From the
+       1Password item "Context7" (API credential) in the personal account's Private vault. */ -}}
+{{- if lookPath "op" -}}
+{{ onepasswordRead "op://Private/4wz7tql5yibdgyhcpnh6arlxzy/credential" "my.1password.com" }}
+{{- end -}}

@@ -31,7 +31,7 @@ chapter 10.
 |---|---|---|
 | GitHub | Hosts the repository; Codespaces and the Copilot cloud agent install it | [0007](adr/0007-org-repo-personal-forks.md), [0006](adr/0006-ephemeral-profile.md) |
 | get.chezmoi.io | chezmoi's installer, used when chezmoi is missing | [0005](adr/0005-bootstrap-from-repo-root.md) |
-| 1Password | Source of every secret value and private detail (SSH hosts) | [0012](adr/0012-private-details-from-1password.md) |
+| 1Password | Source of every secret value and private detail (SSH hosts, the Context7 key) | [0012](adr/0012-private-details-from-1password.md) |
 | Homebrew, winget, Flathub | Apps and command-line tools | [0011](adr/0011-packages-declared-in-repo.md) |
 | GitHub repositories of zsh plugins | Cloned by antidote; antidote itself fetched by chezmoi | [0008](adr/0008-zsh-without-framework.md) |
 | Cloud environments (Codespaces, Dev Containers, DevPod, Coder) | Run `install.sh` from the root | [0006](adr/0006-ephemeral-profile.md) |
@@ -82,6 +82,13 @@ hardware, which stay manual steps (chapter 7).
   ([0011](adr/0011-packages-declared-in-repo.md)).
 - **Runtimes**: [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml)
   ([0010](adr/0010-mise-for-runtimes.md)).
+- **Coding agents**: Claude Code's global instructions and settings in
+  [`home/dot_claude/`](../home/dot_claude), OpenCode's in
+  [`home/dot_config/opencode/`](../home/dot_config/opencode) (instructions, settings, commands,
+  skills, a plugin, and the Context7 key from 1Password). The two instruction files mirror their
+  shared rules. Only the listed files are managed; the rest of `~/.claude` and
+  `~/.config/opencode` is the apps' own state.
+- **Hammerspoon**: [`home/dot_hammerspoon/init.lua`](../home/dot_hammerspoon/init.lua) (macOS).
 - Working rules for changing any of it: [AGENTS.md](../AGENTS.md).
 
 ## 6. Runtime view

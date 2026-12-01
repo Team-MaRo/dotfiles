@@ -28,6 +28,13 @@
 
 {{ if or (ne .person "d3strukt0r") .ephemeral }}
 .config/mise
+.claude
+.config/opencode
+.hammerspoon
+{{ end }}
+
+{{ if ne .chezmoi.os "darwin" }}
+.hammerspoon
 {{ end }}
 
 {{ if ne .person "d3strukt0r" }}
