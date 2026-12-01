@@ -1,0 +1,24 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (lookPath "vagrant") -}}
+#!/bin/bash
+# Lets Vagrant edit /etc/exports (NFS shares) and /etc/hosts (vagrant-hostsupdater) without
+# asking for a password.
+set -euo pipefail
+
+rules=$(mktemp)
+trap 'rm -f "$rules"' EXIT
+cat >"$rules" <<'SUDOERS'
+Cmnd_Alias VAGRANT_EXPORTS_ADD = /usr/bin/tee -a /etc/exports
+Cmnd_Alias VAGRANT_NFSD = /sbin/nfsd restart
+Cmnd_Alias VAGRANT_EXPORTS_REMOVE = /usr/bin/sed -E -e /*/ d -ibak /etc/exports
+%admin ALL = (root) NOPASSWD: VAGRANT_EXPORTS_ADD, VAGRANT_NFSD, VAGRANT_EXPORTS_REMOVE
+
+Cmnd_Alias VAGRANT_HOSTS_ADD = /bin/sh -c echo "*" >> /etc/hosts
+Cmnd_Alias VAGRANT_HOSTS_REMOVE = /usr/bin/sed -i -e /*/ d /etc/hosts
+%admin ALL = (root) NOPASSWD: VAGRANT_HOSTS_ADD, VAGRANT_HOSTS_REMOVE
+SUDOERS
+
+visudo -cf "$rules" >/dev/null
+if ! sudo cmp -s "$rules" /etc/sudoers.d/vagrant; then
+  sudo install -m 0440 -o root -g wheel "$rules" /etc/sudoers.d/vagrant
+fi
+{{ end -}}

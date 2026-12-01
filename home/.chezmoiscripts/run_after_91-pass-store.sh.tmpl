@@ -1,0 +1,13 @@
+{{- if and (eq .person "d3strukt0r") (not .ephemeral) (ne .chezmoi.os "windows") (lookPath "pass") -}}
+#!/bin/bash
+# Clones the password store for `pass` once a GPG secret key can decrypt it.
+set -euo pipefail
+
+[[ -d "$HOME/.password-store" ]] && exit 0
+[[ -n "$(gpg --list-secret-keys 2>/dev/null)" ]] || exit 0
+
+if ! GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
+  git clone git@github.com:D3strukt0r/pass-store.git "$HOME/.password-store"; then
+  echo "pass store not cloned (SSH agent not set up?); the next apply tries again" >&2
+fi
+{{ end -}}

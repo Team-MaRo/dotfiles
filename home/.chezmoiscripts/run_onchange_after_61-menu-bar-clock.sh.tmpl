@@ -1,0 +1,8 @@
+{{- if and (eq .chezmoi.os "darwin") .gui (not .ephemeral) -}}
+#!/bin/bash
+# The menu bar clock always shows the date.
+set -euo pipefail
+
+defaults write com.apple.menuextra.clock ShowDate -int 1
+killall ControlCenter 2>/dev/null || true
+{{ end -}}

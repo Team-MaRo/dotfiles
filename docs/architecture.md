@@ -31,13 +31,14 @@ chapter 10.
 |---|---|---|
 | GitHub | Hosts the repository; Codespaces and the Copilot cloud agent install it | [0007](adr/0007-org-repo-personal-forks.md), [0006](adr/0006-ephemeral-profile.md) |
 | get.chezmoi.io | chezmoi's installer, used when chezmoi is missing | [0005](adr/0005-bootstrap-from-repo-root.md) |
-| 1Password | Source of every secret value and private detail (SSH hosts, the Context7 key) | [0012](adr/0012-private-details-from-1password.md) |
+| 1Password | Source of every secret value and of private details (SSH hosts, the Context7 key, the npm registry token, GPG secret keys); exceptions are named in ADR 0012 | [0012](adr/0012-private-details-from-1password.md) |
 | Homebrew, winget, Flathub | Apps and command-line tools | [0011](adr/0011-packages-declared-in-repo.md) |
 | GitHub repositories of zsh plugins | Cloned by antidote; antidote itself fetched by chezmoi | [0008](adr/0008-zsh-without-framework.md) |
 | Cloud environments (Codespaces, Dev Containers, DevPod, Coder) | Run `install.sh` from the root | [0006](adr/0006-ephemeral-profile.md) |
 
-Inside the boundary: everything chezmoi writes into a home folder. Outside: system settings and
-hardware, which stay manual steps (chapter 7).
+Inside the boundary: everything chezmoi writes into a home folder, and the system settings that
+have a command line (scripts, chapter 5). Outside: hardware, and settings or apps bound to a
+window, an account or a licence, which stay manual steps (chapter 7).
 
 ## 4. Solution strategy
 
@@ -90,6 +91,22 @@ hardware, which stay manual steps (chapter 7).
   shared rules. Only the listed files are managed; the rest of `~/.claude` and
   `~/.config/opencode` is the apps' own state.
 - **Hammerspoon**: [`home/dot_hammerspoon/init.lua`](../home/dot_hammerspoon/init.lua) (macOS).
+- **iTerm2**: the profile as a dynamic profile,
+  [`home/private_Library/private_Application Support/iTerm2/DynamicProfiles/default.json`](<../home/private_Library/private_Application Support/iTerm2/DynamicProfiles/default.json>),
+  made the default profile by a script. iTerm2 treats dynamic profiles as read-only: change the
+  JSON, not the settings window. Whether a running iTerm2 picks up an edit made through the
+  symlink, or only after a restart, is not yet tested.
+- **Docker**: [`home/dot_docker/modify_private_config.json`](../home/dot_docker/modify_private_config.json) sets
+  only the credential store; Docker and OrbStack keep writing the rest of the file.
+- **Neovim**: [`home/dot_config/nvim/`](../home/dot_config/nvim), AstroNvim with lazy.nvim;
+  `lazy-lock.json` is a symlink like the rest, so plugin updates land in the repository.
+- **npm registries**: [`home/dot_npmrcs/`](../home/dot_npmrcs), profiles for `npmrc`, which
+  switches `~/.npmrc` between them; chezmoi manages the work registry's profile, with its token
+  from 1Password, and creates an empty `default` profile once, which `npmrc` itself only creates
+  when the folder is missing.
+- **Setup scripts**: [`home/.chezmoiscripts/`](../home/.chezmoiscripts), one folder for every
+  operating system. Each script says in its header what it does and checks its operating system
+  and profile; the number sets the order.
 - Working rules for changing any of it: [AGENTS.md](../AGENTS.md).
 
 ## 6. Runtime view
@@ -102,7 +119,10 @@ hardware, which stay manual steps (chapter 7).
    terminal, or gets the ephemeral profile without one
    ([0003](adr/0003-one-repo-profile-by-hostname.md), [0006](adr/0006-ephemeral-profile.md)).
 3. `chezmoi apply` links plain files into the repository, writes templates as copies and runs
-   the scripts whose content changed ([0004](adr/0004-symlinks-into-the-repo.md)).
+   the scripts in the order of their number: `run_once_` and `run_onchange_` scripts when their
+   content is new or changed, `run_after_` scripts on every apply, where they exit early once
+   their work is done or their precondition (a login, a key, SSH access) is missing
+   ([0004](adr/0004-symlinks-into-the-repo.md)).
 
 **Changing a configuration**
 
@@ -120,6 +140,8 @@ Machines not in the host map on 2026-12-01, to be added when they are set up: D3
 MacBook, Windows gaming PC, Windows laptop, Linux gaming PC and Steam Deck; Rubynnn's MacBook,
 Windows laptop and Windows PC. The Raspberry Pis (Pi-hole, Home Assistant, OctoPrint) are set up
 by hand and are outside this repository.
+
+What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.md).
 
 ## 8. Cross-cutting concepts
 
@@ -161,6 +183,8 @@ by hand and are outside this repository.
 | A personal fork far behind gives codespaces an old configuration | [0007](adr/0007-org-repo-personal-forks.md) |
 | The Copilot cloud agent's firewall can block get.chezmoi.io | [0006](adr/0006-ephemeral-profile.md) |
 | Hostnames of every machine are public | [0003](adr/0003-one-repo-profile-by-hostname.md) |
+| Office network details (the work printer's internal address) and a client's remote-access URL are public | [0012](adr/0012-private-details-from-1password.md) |
+| The Vagrant sudoers rules (Vagrant's documented ones) contain wildcards in `sh -c` and `sed` arguments: a process running as an admin user could use them to run commands as root without a password. Accepted on 2026-12-01, because Vagrant and vagrant-hostsupdater call exactly these commands | [`run_onchange_after_72-vagrant-sudoers.sh.tmpl`](../home/.chezmoiscripts/run_onchange_after_72-vagrant-sudoers.sh.tmpl) |
 
 ## 12. Glossary
 

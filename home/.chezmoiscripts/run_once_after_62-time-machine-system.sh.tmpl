@@ -1,0 +1,10 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (stat "/opt/homebrew/opt/asimov") -}}
+#!/bin/bash
+# Keeps apps and project dependencies (asimov's daily scan) out of Time Machine backups. asimov
+# runs as the user, as its README says: under sudo, Homebrew would take root ownership of its keg
+# and the daily upgrade would fail on it.
+set -euo pipefail
+
+/opt/homebrew/bin/brew services start asimov
+sudo tmutil addexclusion /Applications
+{{ end -}}

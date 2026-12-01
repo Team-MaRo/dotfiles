@@ -42,6 +42,9 @@ Chosen option: "1Password, read at apply time", recommended by Claude on 2026-12
   install steps in [README.md](../../README.md) put 1Password first.
 - A lookup names the 1Password account (`my.1password.com`): the work laptop is signed in to a
   personal and a work account.
+- Not covered, by the user's decision of 2026-12-01: addresses in an office network (the work
+  printer's internal IP), which cannot be reached from outside, and the name of a client's
+  remote-access service. They stay in the repository.
 
 ### Consequences
 

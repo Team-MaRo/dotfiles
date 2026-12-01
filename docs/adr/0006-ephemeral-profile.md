@@ -35,7 +35,7 @@ Chosen option: "an `ephemeral` flag", recommended by Claude on 2026-12-01 and ac
 - Templates and scripts check `.ephemeral`: shell and git config are applied, secrets, packages
   and GUI configuration are not.
 - The one tool installed there is starship, with its own installer into `~/.local/bin`
-  ([`home/.chezmoiscripts/linux/`](../../home/.chezmoiscripts/linux)), because the prompt is part
+  ([`home/.chezmoiscripts/`](../../home/.chezmoiscripts)), because the prompt is part
   of the shell config and there is no Homebrew. Runtimes come from the environment itself.
 
 ### Consequences

@@ -36,6 +36,8 @@ irm https://raw.githubusercontent.com/Team-MaRo/dotfiles/HEAD/install.ps1 | iex
 
 The installer puts chezmoi into `~/.local/bin` if it isn't installed yet, then applies this checkout. A machine that isn't in the host map ([AGENTS.md, "Adding a machine"](AGENTS.md#adding-a-machine)) gets a few questions in an interactive terminal, and the minimal cloud profile otherwise.
 
+On a Mac, the steps before and after the installer that stay manual (disk format, a second `chezmoi apply`, settings and apps without a command line) are in [docs/runbooks/macos.md](docs/runbooks/macos.md).
+
 ## Day to day
 
 On macOS and Linux most files in `$HOME` are symlinks into this repo: edit them in place and commit. The few generated files (from templates, such as `~/.config/git/profile` or `~/.ssh/config.d/hosts`) are copies; change their source in `home/` or the 1Password item they read, then run `chezmoi apply`. `chezmoi diff` and `chezmoi apply` ask 1Password on every run, so the app has to be unlocked.
@@ -68,3 +70,4 @@ GitHub's dotfiles setting only lists repositories you own: fork this repository 
 
 - [docs/architecture.md](docs/architecture.md): how the repository works, in arc42's chapters.
 - [docs/adr/](docs/adr/README.md): the decisions and why they were made.
+- [docs/runbooks/](docs/runbooks/macos.md): manual steps per operating system.

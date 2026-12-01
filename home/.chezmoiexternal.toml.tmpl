@@ -6,3 +6,10 @@
   stripComponents = 1
   refreshPeriod = "168h"
 {{- end }}
+{{- if and (eq .chezmoi.os "darwin") .gui }}
+
+[".iterm2_shell_integration.zsh"]
+  type = "file"
+  url = "https://iterm2.com/shell_integration/zsh"
+  refreshPeriod = "168h"
+{{- end }}

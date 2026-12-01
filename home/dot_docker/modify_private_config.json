@@ -1,0 +1,11 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Docker and OrbStack write this file themselves (logins, the current context); only the
+       credential store is ours: logins go to the macOS Keychain, not into the file. The file is
+       passed through untouched when it is already right, so Docker's own formatting stays. */ -}}
+{{- $config := dict -}}
+{{- if trim .chezmoi.stdin }}{{ $config = fromJson .chezmoi.stdin }}{{ end -}}
+{{- if eq (get $config "credsStore" | toString) "osxkeychain" -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ setValueAtPath "credsStore" "osxkeychain" $config | toPrettyJson }}
+{{- end -}}

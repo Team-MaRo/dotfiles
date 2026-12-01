@@ -39,6 +39,10 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 mode = "symlink"
 {{- end }}
 
+[diff]
+  # Scripts that run on every apply would fill every diff.
+  exclude = ["scripts"]
+
 [data]
   hostname = {{ $hostname | quote }}
   person = {{ $person | quote }}

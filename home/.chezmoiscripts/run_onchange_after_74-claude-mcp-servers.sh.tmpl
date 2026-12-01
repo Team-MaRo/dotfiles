@@ -1,0 +1,17 @@
+{{- if and (eq .person "d3strukt0r") (not .ephemeral) (ne .chezmoi.os "windows") (lookPath "claude") -}}
+#!/bin/bash
+# Adds Claude Code's MCP servers at user scope (in ~/.claude.json, which Claude Code owns).
+set -euo pipefail
+
+claude mcp get serena >/dev/null 2>&1 \
+  || claude mcp add --scope user serena -- uvx --from git+https://github.com/oraios/serena \
+    serena start-mcp-server --context=claude-code --project-from-cwd
+{{- if lookPath "op" }}
+
+# Claude Code keeps its own copy of the key, so the server is added again whenever the key in
+# ~/.config/opencode/context7-api-key changes: {{ includeTemplate "dot_config/opencode/private_context7-api-key.tmpl" . | sha256sum }}
+claude mcp remove --scope user context7 >/dev/null 2>&1 || true
+claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp \
+  --api-key "$(cat "$HOME/.config/opencode/context7-api-key")"
+{{- end }}
+{{ end -}}

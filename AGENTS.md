@@ -26,6 +26,8 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
 - **Files that people or apps edit stay plain** (no `.tmpl`, `private_`, `executable_`), so they
   are symlinks into the repository. A machine-specific part goes into a small generated file the
   plain file sources or includes ([0004](docs/adr/0004-symlinks-into-the-repo.md)).
+- **A file an app writes state into** (Docker's `config.json`) gets a `modify_` template that sets
+  only the keys we care about and keeps the rest.
 - **Templates branch on the profile** (`.person`, `.work`, `.gui`, `.ephemeral`, `.steamdeck`,
   `.wsl`, `.chezmoi.os`), never on a hostname
   ([0003](docs/adr/0003-one-repo-profile-by-hostname.md)).
@@ -40,6 +42,15 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   and updates them.
 - **A script for one operating system renders empty on the others**
   (`{{ if eq .chezmoi.os "darwin" }}…{{ end }}`); chezmoi skips empty scripts.
+- **Scripts and their preconditions.** A script that needs a tool checks for it in the template
+  (`lookPath "mkcert"`, `stat` on a Homebrew path), so it renders empty and runs at the next
+  apply once the tool exists: templates are rendered before Homebrew installs anything. A
+  precondition only known at run time (a login, a key in the keyring) makes the script
+  `run_after_`: it runs on every apply and exits early while the precondition is missing or the
+  work is done. Scripts that ask for `sudo` are `run_once_` or `run_onchange_`. All scripts sit
+  in one folder, `.chezmoiscripts/`, with the operating system checked inside: chezmoi runs them
+  in path order, so a subfolder per OS would run after every script in the root, whatever its
+  number. The number sets the order.
 - **Readable over clever.** Use a tool's documented setup (`eval "$(starship init zsh)"`,
   `antidote load`) instead of hand-rolled caching or other optimisation tricks, even when they
   would save milliseconds (user rule, 2026-12-01). An optimisation idea goes into the list
@@ -52,6 +63,8 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
 - **Deleting or renaming a managed file**: add its old target path to `home/.chezmoiremove`.
   chezmoi does not remove targets whose source is gone; in symlink mode they stay as broken
   links.
+- **A file whose name starts with a dot gets chezmoi's `dot_` prefix**, also deep inside a folder
+  (`dot_config/nvim/dot_luarc.json`): chezmoi ignores source files that start with `.`.
 - **`.chezmoiignore` matches target paths** (`.zshrc`), not source names (`dot_zshrc`).
 - **`install.sh` keeps its executable bit**; cloud environments refuse to run it otherwise.
 - **Documentation** follows [0001](docs/adr/0001-documentation-arc42-and-madr.md): a decision

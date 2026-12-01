@@ -1,0 +1,11 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (stat "/opt/homebrew/opt/browserpass/lib/browserpass/Makefile") -}}
+#!/bin/bash
+# Registers browserpass' native host, which lets the browser extension read the password store.
+set -euo pipefail
+
+[[ -n "$(gpg --list-secret-keys 2>/dev/null)" ]] || exit 0
+# On macOS, the Makefile's Brave target links the host into Chrome's folder.
+[[ -e "$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.github.browserpass.native.json" ]] && exit 0
+
+PREFIX=/opt/homebrew/opt/browserpass make hosts-brave-user -f /opt/homebrew/opt/browserpass/lib/browserpass/Makefile
+{{ end -}}

@@ -17,6 +17,7 @@ packages:
         - aldente
         - claude
         - claude-code@latest
+        - font-meslo-for-powerlevel10k # MesloLGS NF, the font of the iTerm2 profile
         - google-chrome
         - gpg-suite
         - iterm2
@@ -24,7 +25,6 @@ packages:
         - notion
         - onedrive
         - rectangle
-        - scroll-reverser
         - signal
         - stats
         - the-unarchiver
@@ -231,6 +231,7 @@ packages:
         - figma
         - firefox
         - pika
+        - scroll-reverser
         - vanilla
 
   # Global packages for D3strukt0r's machines, installed with the runtimes from mise.

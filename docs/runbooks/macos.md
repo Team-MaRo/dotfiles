@@ -1,0 +1,85 @@
+# macOS: manual steps
+
+What a Mac needs beyond the installer: settings and apps that have no command line or whose
+setup is bound to an account or licence. Everything else is applied by chezmoi, mostly by the
+scripts in [`home/.chezmoiscripts/`](../../home/.chezmoiscripts). UI labels are
+quoted as macOS shows them in German, with the English label in parentheses.
+
+## During the macOS installation
+
+- Format the disk as APFS **case-insensitive**. Epic Games, Steam, OneDrive and Adobe Creative
+  Cloud do not work on a case-sensitive volume.
+
+## After the installer
+
+1. Open a new terminal (so `~/.zprofile` puts Homebrew and `~/.local/bin` on the PATH), then run
+   `chezmoi apply` a second time. Scripts that need a tool Homebrew installs render empty while
+   chezmoi cannot find the tool, and the first apply installs it only after they were rendered.
+2. Log out and back in once, so the U.S. keyboard layout appears in the input menu.
+
+## System settings
+
+- `Systemeinstellungen` > `Tastatur` > `Beim Drücken der fn-Taste` (Press fn key to):
+  `Eingabequellen wechseln` (Change Input Source). Not scripted: its `defaults` key is not
+  verified against the settings window.
+- `Systemeinstellungen` > `Mitteilungen` > `Tipps` > `Mitteilungen erlauben` (Allow
+  notifications): off. macOS stores it in a bitmask without a documented key.
+- Grant the permissions macOS asks for at the first start of an app (`Bedienungshilfen`
+  (Accessibility), `Eingabeüberwachung` (Input Monitoring)): Rectangle on every Mac, Hammerspoon
+  and BetterMouse on D3strukt0r's, Scroll Reverser on Rubynnn's.
+
+## Apps
+
+### Every Mac
+
+- **The Unarchiver**: `Einstellungen` > `Änderungsdatum des neu erstellten Ordners` (Modification
+  date of created folder): `Änderungsdatum der Archivdatei` (Modification date of the archive).
+  Not scripted, because its preference file only exists once a setting was changed: after
+  changing it, `defaults read ~/Library/Containers/cx.c3.theunarchiver/Data/Library/Preferences/cx.c3.theunarchiver`
+  shows the key and value a script could set.
+- **iTerm2**: leave the regular "Default" profile untouched. The "Dotfiles" profile from this
+  repository, which a script makes the default, lists only what differs from iTerm2's factory
+  profile and takes everything else from "Default".
+- **uBlock Origin**, in every browser: `Dashboard` > `Filter lists` > `Import`, add
+  `https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts`.
+
+### D3strukt0r's Macs
+
+- **GitHub CLI**: `gh auth login`. The next `chezmoi apply` gives Composer its token.
+- **Firefox**, if installed: run `mkcert -install` again after Firefox's first start; the setup
+  script ran before Firefox had a profile to add the local certificate authority to.
+- **gh-copilot**: GitHub deprecated the extension; remove it where it is still installed:
+  `gh extension remove github/gh-copilot`.
+- **GPG secret keys**: the import script
+  ([`run_after_90-gpg-secret-keys.sh.tmpl`](../../home/.chezmoiscripts/run_after_90-gpg-secret-keys.sh.tmpl))
+  reads them from the 1Password documents it names, once 1Password is signed in. Whether the
+  import asks for each key's passphrase is not yet tested.
+- **Betterbird** has no Homebrew cask: download it from https://www.betterbird.eu/downloads/,
+  move it to `/Applications`, then remove the quarantine flag, which blocks the start because of
+  its signature: `xattr -dr com.apple.quarantine /Applications/Betterbird.app`.
+- **JetBrains Toolbox**: sign in, install PhpStorm and Android Studio from it.
+- **NetBird**: sign in from the menu-bar app (single sign-on in the browser).
+- **GitKraken**: sign in; its settings come from the account.
+- **TextSniper**: `Settings` > `Launch at Login`. The App Store app cannot be set from outside.
+
+### Rubynnn's Mac
+
+- **Adobe Acrobat DC**: install from the Creative Cloud app.
+- **Pika**: `Settings` > `Open at login`.
+
+## Work Mac
+
+- **npm registry profiles**: if `~/.npmrc` is a regular file (not a link into `~/.npmrcs/`),
+  move it first: `mv ~/.npmrc ~/.npmrcs/default && npmrc default`. `npmrc` only does this itself
+  when `~/.npmrcs` does not exist yet, and chezmoi creates that folder.
+- **FortiClient VPN** (no Homebrew cask): install from Fortinet's download page, approve its
+  system extension in `Systemeinstellungen` > `Datenschutz & Sicherheit`, unlock its settings
+  with the lock icon and restore them from the backup file "FortiClient".
+- **Abraxas F5 VPN client**, only served after login: https://uvek.abx-ras.ch/ > `Login` >
+  `Prüfung überspringen` > network icon >
+  `Netzwerkzugriffs-Clientkomponenten sind erforderlich…` > `[Herunterladen]`, install, then
+  `Klicken Sie hier, wenn die Installation abgeschlossen ist`.
+- **3CX**: install the desktop app from the company's 3CX web client, then `Provisionieren` there
+  (QR code for the phone app).
+- **Atlassian Companion**: install from Atlassian's download page.
+- **Windows App**: import the remote desktops from their `.rdp` files in the backup.

@@ -14,6 +14,10 @@
 .gitconfig-iwf
 {{ end }}
 
+{{ if or (not .work) .ephemeral }}
+.npmrcs
+{{ end }}
+
 {{ if or (ne .person "d3strukt0r") .ephemeral }}
 .gnupg
 {{ end }}
@@ -28,6 +32,8 @@
 
 {{ if or (ne .person "d3strukt0r") .ephemeral }}
 .config/mise
+.config/nvim
+.docker
 .claude
 .config/opencode
 .hammerspoon
@@ -35,6 +41,12 @@
 
 {{ if ne .chezmoi.os "darwin" }}
 .hammerspoon
+.docker
+Library
+{{ end }}
+
+{{ if or (not .gui) .ephemeral }}
+Library/Application Support/iTerm2
 {{ end }}
 
 {{ if ne .person "d3strukt0r" }}

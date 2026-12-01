@@ -1,0 +1,25 @@
+{{- if and (eq .chezmoi.os "darwin") .work (not .ephemeral) (lookPath "pipx") -}}
+#!/bin/bash
+# IWF's development CLI (`iwf`) and the tools it manages. Runs on every apply until it is
+# installed, because it needs SSH access to git.iwf.io (the 1Password SSH agent with the work key).
+# The toolset step asks for sudo, but only in the apply that installs the CLI.
+set -euo pipefail
+
+[[ -x "$HOME/.local/bin/iwf" ]] && exit 0
+eval "$(/opt/homebrew/bin/brew shellenv bash)"
+
+repo=ssh://git@git.iwf.io/docker/iwf-local-dev.git
+export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+if ! git ls-remote "$repo" >/dev/null 2>&1; then
+  echo "iwf-local-dev not installed: no SSH access to git.iwf.io (1Password SSH agent?); the next apply tries again" >&2
+  exit 0
+fi
+if ! pipx install "git+$repo@main"; then
+  echo "iwf-local-dev not installed: pipx failed; the next apply tries again" >&2
+  exit 0
+fi
+# With a zsh SHELL the toolset appends completion lines to ~/.zshrc, a symlink into this
+# repository; ~/.config/zsh/host.zsh already loads the completion.
+SHELL=/bin/sh "$HOME/.local/bin/iwf" toolset install \
+  || echo "iwf-local-dev installed, but its toolset failed; run \`SHELL=/bin/sh iwf toolset install\` by hand" >&2
+{{ end -}}

@@ -1,0 +1,9 @@
+{{- if and (eq .chezmoi.os "darwin") .work (not .ephemeral) -}}
+#!/bin/bash
+# The printer on IWF's fourth floor.
+set -euo pipefail
+
+if ! lpstat -p TA_OG4_IWF >/dev/null 2>&1; then
+  sudo lpadmin -p TA_OG4_IWF -D TA-OG4-IWF -E -v lpd://10.1.41.52/ -m drv:///sample.drv/generic.ppd
+fi
+{{ end -}}

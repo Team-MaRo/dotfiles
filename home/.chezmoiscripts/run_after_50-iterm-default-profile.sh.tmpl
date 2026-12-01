@@ -1,0 +1,11 @@
+{{- if and (eq .chezmoi.os "darwin") .gui (not .ephemeral) -}}
+#!/bin/bash
+# Makes the "Dotfiles" dynamic profile iTerm2's default. Checked on every apply: a running iTerm2
+# can write its own default back over a change made while it was open.
+set -euo pipefail
+
+guid=01A17E6B-1B63-4C1F-A4DC-135EAA744F68
+if [[ "$(defaults read com.googlecode.iterm2 "Default Bookmark Guid" 2>/dev/null)" != "$guid" ]]; then
+  defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "$guid"
+fi
+{{ end -}}

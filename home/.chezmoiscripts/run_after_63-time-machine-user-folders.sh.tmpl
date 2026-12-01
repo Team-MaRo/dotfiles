@@ -1,0 +1,12 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) -}}
+#!/bin/bash
+# Keeps cloud storage and virtual machines out of Time Machine backups. Runs on every apply,
+# because the folders only appear once OneDrive is signed in or a VM is created.
+set -euo pipefail
+
+for path in "$HOME/Library/CloudStorage" "$HOME/VirtualBox VMs"; do
+  if [[ -e "$path" ]] && ! tmutil isexcluded "$path" | grep -q '\[Excluded\]'; then
+    tmutil addexclusion "$path"
+  fi
+done
+{{ end -}}

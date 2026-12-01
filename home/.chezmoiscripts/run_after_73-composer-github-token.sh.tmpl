@@ -1,0 +1,15 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (lookPath "gh") -}}
+#!/bin/bash
+# Gives Composer the GitHub CLI's token against GitHub's API rate limit. Runs on every apply
+# until gh is logged in and the token is stored.
+set -euo pipefail
+
+eval "$(/opt/homebrew/bin/brew shellenv bash)"
+command -v mise >/dev/null || exit 0
+# Composer comes with mise's PHP, which may not be built yet.
+mise which composer >/dev/null 2>&1 || exit 0
+jq -e '."github-oauth"."github.com"' "$HOME/.composer/auth.json" >/dev/null 2>&1 && exit 0
+token=$(gh auth token 2>/dev/null) || exit 0
+
+mise exec -- composer global config github-oauth.github.com "$token"
+{{ end -}}

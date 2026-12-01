@@ -1,0 +1,19 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# The prompt for machines without Homebrew (cloud environments, SteamOS): starship's own installer,
+# into ~/.local/bin so it needs no root. Runs on every apply until starship is there; a firewall
+# that blocks starship.rs leaves the shell without the prompt but doesn't fail the install.
+set -eu
+
+command -v starship >/dev/null || [ -x "$HOME/.local/bin/starship" ] && exit 0
+
+installer=$(mktemp)
+trap 'rm -f "$installer"' EXIT
+if ! curl -fsSL -o "$installer" https://starship.rs/install.sh; then
+  echo "starship not installed: starship.rs is not reachable; the next apply tries again" >&2
+  exit 0
+fi
+mkdir -p "$HOME/.local/bin"
+sh "$installer" --yes --bin-dir "$HOME/.local/bin" \
+  || echo "starship not installed: its download failed; the next apply tries again" >&2
+{{ end -}}
