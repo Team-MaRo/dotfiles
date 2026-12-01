@@ -47,6 +47,17 @@ chezmoi update    # git pull + apply
 chezmoi edit <file> # edit the source of a managed file
 ```
 
+Packages are listed in [`home/.chezmoidata/packages.yaml`](home/.chezmoidata/packages.yaml): add one to its group there and run `chezmoi apply`. On macOS, Homebrew's own commands compare the list with the machine:
+
+```sh
+brew bundle check --verbose   # listed but not installed
+brew bundle cleanup           # installed but not listed (dry run)
+```
+
+In Claude Code, the `sync-packages` skill does the comparison and asks which group each new package belongs to ("I installed obs, update the package list").
+
+Runtime versions are in `~/.config/mise/config.toml` (a symlink into this repo); `mise use -g node@24` changes it in place.
+
 ## Cloud environments
 
 GitHub Codespaces, the Copilot cloud agent, Dev Containers, DevPod and Coder run `install.sh` on their own and get a reduced profile: shell and git config, no secrets, no apps ([ADR 0006](docs/adr/0006-ephemeral-profile.md)).

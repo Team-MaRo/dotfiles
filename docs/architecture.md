@@ -76,6 +76,12 @@ hardware, which stay manual steps (chapter 7).
   1Password ([0012](adr/0012-private-details-from-1password.md)).
 - **GPG**: [`home/private_dot_gnupg/`](../home/private_dot_gnupg) (agent with GPG Suite's
   pinentry on macOS, default key, keyserver).
+- **Packages**: [`home/.chezmoidata/packages.yaml`](../home/.chezmoidata/packages.yaml) (per
+  operating system and group), rendered into `~/.config/homebrew/Brewfile` on macOS and installed
+  by the scripts in [`home/.chezmoiscripts/`](../home/.chezmoiscripts)
+  ([0011](adr/0011-packages-declared-in-repo.md)).
+- **Runtimes**: [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml)
+  ([0010](adr/0010-mise-for-runtimes.md)).
 - Working rules for changing any of it: [AGENTS.md](../AGENTS.md).
 
 ## 6. Runtime view

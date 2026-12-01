@@ -1,0 +1,14 @@
+{{- if and (eq .person "d3strukt0r") (not .ephemeral) (ne .chezmoi.os "windows") -}}
+#!/bin/bash
+# Installs the global composer and pnpm packages (home/.chezmoidata/packages.yaml) with the
+# runtimes from mise; runs again when a list changes.
+set -euo pipefail
+
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv bash)"
+command -v mise >/dev/null || exit 0
+
+mise exec -- composer global config --no-plugins allow-plugins.phpstan/extension-installer true
+mise exec -- composer global require --no-interaction{{ range .packages.composer }} {{ . | quote }}{{ end }}
+
+mise exec -- pnpm add --global{{ range .packages.pnpm }} {{ . | quote }}{{ end }}
+{{ end -}}

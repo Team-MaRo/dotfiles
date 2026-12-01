@@ -32,6 +32,12 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
 - **Secret lookups and package scripts are guarded with `not .ephemeral`**
   ([0006](docs/adr/0006-ephemeral-profile.md)); a 1Password lookup also with `lookPath "op"` and
   the account name ([0012](docs/adr/0012-private-details-from-1password.md)).
+- **Packages** go into [`home/.chezmoidata/packages.yaml`](home/.chezmoidata/packages.yaml): only
+  what is wanted on purpose, never dependencies (a library only when something needs it on
+  purpose, with a comment saying what), no lock files
+  ([0011](docs/adr/0011-packages-declared-in-repo.md)). The
+  [`sync-packages`](.claude/skills/sync-packages/SKILL.md) skill compares the lists with a machine
+  and updates them.
 - **A script for one operating system renders empty on the others**
   (`{{ if eq .chezmoi.os "darwin" }}…{{ end }}`); chezmoi skips empty scripts.
 - **Readable over clever.** Use a tool's documented setup (`eval "$(starship init zsh)"`,

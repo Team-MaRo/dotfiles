@@ -8,9 +8,10 @@ decision-makers: [D3strukt0r]
 
 ## Context and Problem Statement
 
-Node came from nvm, PHP from phpenv, Python earlier from pyenv, Ruby from rbenv on one machine.
-nvm alone cost about 1.6 s of every shell start (measured 2026-12-01), phpenv about 0.15 s.
-None of them runs natively on Windows.
+Node came from nvm, PHP from phpenv (8.2.30, compiled) and Homebrew (`php`, `php@8.1`) at the
+same time, Python earlier from pyenv, Ruby from rbenv on one machine. nvm alone cost about 1.6 s
+of every shell start (measured 2026-12-01), phpenv about 0.15 s. None of them runs natively on
+Windows.
 
 How should language runtimes be installed and switched?
 
@@ -19,24 +20,45 @@ How should language runtimes be installed and switched?
 - No start-up cost per shell beyond a few milliseconds.
 - One tool on macOS, Linux (including SteamOS, without root) and Windows.
 - Projects' existing version files (`.nvmrc`, `.node-version`) keep working.
+- Runtimes reachable from GUI apps and IDEs, not only from a terminal.
 
 ## Considered Options
 
-- mise
+- mise for node, PHP, Python and pnpm
+- mise for node, PHP and Python from Homebrew
 - nvm and phpenv, loaded lazily on first use
 
 ## Decision Outcome
 
-Chosen option: "mise", recommended by Claude on 2026-12-01 and accepted.
+Chosen option: "mise for node, PHP, Python and pnpm", the user's choice on 2026-12-01, for one
+tool and one configuration for every runtime.
+
+- [`home/dot_config/mise/config.toml`](../../home/dot_config/mise/config.toml) lists the global
+  versions. It is a symlink into the repository, and `mise use -g` writes through it (tested
+  2026-12-01), so a change made with mise lands in the repository.
+- mise compiles PHP from source through its `vfox-php` plugin, which also installs Composer. Its
+  build dependencies are in the Homebrew list ([0011](0011-packages-declared-in-repo.md)).
+- pnpm comes from mise directly: Node 25 no longer ships corepack.
+- Interactive shells run `mise activate zsh` (`.zshrc`); login shells, which GUI apps and IDEs
+  read their environment from, put mise's shims on the PATH (`mise activate zsh --shims` in
+  `.zprofile`). mise documents this pairing.
+- A script runs `mise install` whenever the configuration changes, and then installs the global
+  composer and pnpm packages from the package lists.
 
 ### Consequences
 
 - Good, because one tool and one configuration for every runtime and operating system.
 - Good, because it installs into the home folder, which SteamOS keeps across updates.
-- Bad, because the existing nvm and phpenv installations have to be removed by hand once mise
-  works.
+- Bad, because every new PHP version compiles for several minutes and needs its build libraries.
+- Bad, because the existing nvm and phpenv installations, Homebrew's `php@8.1` and the manually
+  installed `/usr/local/bin/composer` have to be removed by hand once mise works.
 
 ## Pros and Cons of the Options
+
+### Homebrew for PHP
+
+- Good, because PHP comes precompiled, and `php` and `php@8.1` were already installed.
+- Bad, because runtimes would come from two tools with two ways of picking a version.
 
 ### nvm and phpenv, loaded lazily
 
@@ -46,3 +68,5 @@ Chosen option: "mise", recommended by Claude on 2026-12-01 and accepted.
 ## More Information
 
 - mise: https://mise.jdx.dev/
+- mise's shims and `activate`: https://mise.jdx.dev/dev-tools/shims.html
+- vfox-php and its build requirements: https://github.com/jdx/vfox-php

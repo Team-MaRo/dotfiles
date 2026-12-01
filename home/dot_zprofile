@@ -1,1 +1,5 @@
 source ~/.config/zsh/path.zsh
+
+# mise's shims for login shells, so GUI apps and IDEs that read this environment find the runtimes;
+# interactive shells use `mise activate zsh` in ~/.zshrc instead.
+(( $+commands[mise] )) && eval "$(mise activate zsh --shims)"

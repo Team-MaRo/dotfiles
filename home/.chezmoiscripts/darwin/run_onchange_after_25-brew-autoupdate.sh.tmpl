@@ -1,0 +1,15 @@
+{{- if and (eq .chezmoi.os "darwin") (not .ephemeral) -}}
+#!/bin/bash
+# Upgrades Homebrew packages once a day and at login, through launchd. Apps that update
+# themselves are left to their own updater. Runs again when this script changes, which
+# restarts the job with the new options.
+set -euo pipefail
+
+eval "$(/opt/homebrew/bin/brew shellenv bash)"
+
+# Homebrew only runs commands from third-party taps once they are trusted.
+brew trust --command domt4/autoupdate/autoupdate
+
+brew autoupdate delete >/dev/null 2>&1 || true
+brew autoupdate start 1d --upgrade --cleanup --immediate --sudo
+{{ end -}}

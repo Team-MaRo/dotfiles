@@ -1,0 +1,252 @@
+# Packages per operating system and group. Only what is wanted on purpose goes here; package
+# managers pull in dependencies themselves. Which groups a machine gets is decided by its profile
+# in the install scripts under .chezmoiscripts/ (common always, then the person, then work).
+
+packages:
+  darwin:
+    # Every Mac.
+    common:
+      taps:
+        - domt4/autoupdate # `brew autoupdate`: the daily upgrade job
+      brews:
+        - git
+        - mas
+      casks:
+        - 1password
+        - 1password-cli
+        - aldente
+        - claude
+        - claude-code@latest
+        - google-chrome
+        - gpg-suite
+        - iterm2
+        - localsend
+        - notion
+        - onedrive
+        - rectangle
+        - scroll-reverser
+        - signal
+        - stats
+        - the-unarchiver
+        - visual-studio-code
+        - whatsapp
+        - zoom
+      mas:
+        Microsoft Excel: 462058435
+        Microsoft PowerPoint: 462062816
+        Microsoft Word: 462054704
+
+    d3strukt0r:
+      taps:
+        - amar1729/formulae
+        - hashicorp/tap
+        - netbirdio/tap
+        - robusta-dev/krr
+        - sentrux/tap
+        - symfony-cli/tap
+        - team-maro/tap
+      brews:
+        # Shell and the tools these dotfiles set up
+        - antidote
+        - bash
+        - coreutils
+        - curl
+        - fzf
+        - gnu-sed
+        - make
+        - mise
+        - neovim
+        - starship
+        - watch
+        # Git and forges
+        - gh
+        - git-flow
+        - git-lfs
+        - gnupg
+        - team-maro/tap/cc-statusline
+        # Containers, Kubernetes, infrastructure
+        - ansible
+        - argocd
+        - awscli
+        - cf-terraforming
+        - dive
+        - doctl
+        - hashicorp/tap/packer
+        - hcloud
+        - helm
+        - kubectl-cnpg
+        - kubectx
+        - kubelogin
+        - kubernetes-cli
+        - kubeseal
+        - mintoolkit
+        - openbao
+        - opentofu
+        - robusta-dev/krr/krr
+        - trivy
+        - yamllint
+        # Development
+        - cocoapods
+        - firebase-cli
+        - go
+        - httpd
+        - jadx
+        - mkcert
+        - nss # lets `mkcert -install` add its CA to Firefox
+        - openjdk
+        - opencode
+        - phive
+        - phpantom-lsp
+        - pipx
+        - sentrux/tap/sentrux
+        - symfony-cli/tap/symfony-cli
+        - uv
+        # PHP build dependencies: mise compiles PHP from source (vfox-php's README)
+        - autoconf
+        - bison
+        - bzip2
+        - freetype
+        - gmp
+        - icu4c
+        - jpeg
+        - libpng
+        - libsodium
+        - libxml2
+        - libzip
+        - oniguruma
+        - openssl@3
+        - pkgconf
+        - re2c
+        - readline
+        - webp
+        - zlib
+        # Network and security
+        - amar1729/formulae/browserpass
+        - esphome
+        - iperf3
+        - netbirdio/tap/netbird
+        - nmap
+        - openconnect
+        - pass
+        - wireguard-tools
+        # Files, media, data
+        - chroma
+        - exiftool
+        - ffmpeg
+        - graphviz
+        - handbrake
+        - httpie
+        - imagemagick
+        - jq
+        - ncdu
+        - potrace
+        - smartmontools
+        - sox
+        - tesseract
+        - wimlib
+        - yq
+        # macOS
+        - asimov
+      casks:
+        - adobe-acrobat-reader
+        - affinity-designer
+        - balenaetcher
+        - bambu-studio
+        - bartender
+        - betterdisplay
+        - bettermouse
+        - beyond-compare
+        - brave-browser
+        - cadcraft
+        - cyberduck
+        - deckcraft
+        - devutils
+        - dotnet-sdk
+        - figma
+        - filmcraft
+        - flutter
+        - fork
+        - freecad
+        - freelens
+        - gitkraken
+        - godot-mono
+        - gridcraft
+        - hammerspoon
+        - handbrake-app
+        - homebrew-app
+        - jetbrains-toolbox
+        - ledger-wallet
+        - lm-studio
+        - logi-options+
+        - macs-fan-control
+        - meta-quest-remote-desktop
+        - meta-vr-developer-hub
+        - minecraft
+        - netbird-ui
+        - obs
+        - openmtp
+        - openscad@snapshot
+        - orbstack
+        - pdfcraft
+        - photocraft
+        - postman
+        - proton-mail-bridge
+        - protonvpn
+        - rustdesk
+        - slack
+        - steam
+        - t3-code
+        - ultimaker-cura
+        - vagrant
+        - vectorcraft
+        - virtualbox
+        - vlc
+        - wordcraft
+        - zulu@8
+      mas:
+        Bitrate Analyzer: 1469032068
+        Speedtest: 1153157709
+        Tailscale: 1475387142
+        TextSniper: 1528890965
+        WireGuard: 1451685025
+        Xcode: 497799835
+        Yoink: 457622435
+
+    work:
+      brews:
+        - glab
+      casks:
+        - citrix-workspace
+        - microsoft-teams
+      mas:
+        Microsoft Outlook: 985367838
+        Windows App: 1295203466
+
+    rubynnn:
+      casks:
+        - adobe-creative-cloud
+        - affinity
+        - blender
+        - discord
+        - figma
+        - firefox
+        - pika
+        - vanilla
+
+  # Global packages for D3strukt0r's machines, installed with the runtimes from mise.
+  composer:
+    - friendsofphp/php-cs-fixer
+    - phpstan/extension-installer
+    - phpstan/phpstan
+    - phpstan/phpstan-doctrine
+    - phpstan/phpstan-phpunit
+    - phpstan/phpstan-strict-rules
+    - phpstan/phpstan-symfony
+    - rector/rector
+  pnpm:
+    - degit
+    - npm-check
+    - npm-check-updates
+    - npmrc
+    - svgo
+    - typescript

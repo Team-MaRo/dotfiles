@@ -6,6 +6,10 @@ elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 fi
 if [[ -n $HOMEBREW_PREFIX ]]; then
+  # Generated from home/.chezmoidata/packages.yaml; plain `brew bundle check` and
+  # `brew bundle cleanup` use it.
+  export HOMEBREW_BUNDLE_FILE=$HOME/.config/homebrew/Brewfile
+
   # GNU tools ahead of the BSD ones macOS ships.
   for _dir in \
     $HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin \

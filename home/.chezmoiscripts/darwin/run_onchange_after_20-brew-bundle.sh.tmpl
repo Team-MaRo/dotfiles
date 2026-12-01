@@ -1,0 +1,10 @@
+{{- if and (eq .chezmoi.os "darwin") (not .ephemeral) -}}
+#!/bin/bash
+# Installs what ~/.config/homebrew/Brewfile lists; runs again when its content changes.
+# Only installs what is missing: upgrades run on their own schedule (25-brew-autoupdate).
+# Brewfile: {{ includeTemplate "dot_config/homebrew/Brewfile.tmpl" . | sha256sum }}
+set -euo pipefail
+
+eval "$(/opt/homebrew/bin/brew shellenv bash)"
+brew bundle --no-upgrade --file="$HOME/.config/homebrew/Brewfile"
+{{ end -}}

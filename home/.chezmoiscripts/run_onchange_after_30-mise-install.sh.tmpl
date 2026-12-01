@@ -1,0 +1,11 @@
+{{- if and (eq .person "d3strukt0r") (not .ephemeral) (ne .chezmoi.os "windows") -}}
+#!/bin/bash
+# Installs the runtimes in ~/.config/mise/config.toml; runs again when that file changes.
+# config.toml: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv bash)"
+if command -v mise >/dev/null; then
+  mise install --yes
+fi
+{{ end -}}

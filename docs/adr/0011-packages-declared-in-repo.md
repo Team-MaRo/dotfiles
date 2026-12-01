@@ -11,39 +11,71 @@ decision-makers: [D3strukt0r]
 The dotbot setup this repository had until December 2026 kept a `Brewfile` per Mac, winget
 exports and hand-written `winget install` lists per Windows machine, and a flatpak list for the
 Steam Deck. Some were run by an installer, many by hand from README steps; one Windows list was a
-copy of another person's.
+copy of another person's. The Brewfiles came from `brew bundle dump`, which writes every
+installed formula, dependencies included, and their lock files were committed too. On
+2026-12-01 the work laptop's Brewfile had drifted: about 30 installed apps were missing from it,
+and it listed tools no longer installed.
 
-Should the installer also install apps, and from where?
+Should the installer also install apps, from which lists, and how do they stay accurate?
 
 ## Decision Drivers
 
 - A new machine set up by one command.
-- Lists that say what a machine has, kept in one place per kind of machine.
+- Only what is wanted on purpose is listed; dependencies are the package manager's job (user
+  requirement, 2026-12-01).
+- Lists grouped the way the machines differ (shared, per person, work), which no export command
+  produces.
+- Drift between the list and a machine visible with a native command.
 - Nothing installed in cloud environments ([0006](0006-ephemeral-profile.md)).
 
 ## Considered Options
 
-- Configuration and packages: lists in chezmoi's data, applied by scripts that run when a list
-  changes; manual steps documented
+- One YAML data file with every group, rendered by chezmoi into each package manager's own input
+- A native file per group (Brewfiles, winget exports, flatpak lists), run by a script
 - Configuration and the command-line tools the dotfiles need only
 - Configuration only
 
 ## Decision Outcome
 
-Chosen option: "configuration and packages", recommended by Claude on 2026-12-01 and accepted.
+Chosen option: "one YAML data file", the user's choice on 2026-12-01, because exports cannot be
+split into the wanted groups anyway, and one file covers every operating system.
 
-- Lists live in `home/.chezmoidata/`, grouped so that profiles select them.
-- One script per package manager (Homebrew, winget, flatpak) installs them and runs again only
-  when its list changes.
+- [`home/.chezmoidata/packages.yaml`](../../home/.chezmoidata/packages.yaml) holds the lists per
+  operating system and group. A machine gets `common`, its person's group and, on work machines,
+  `work`.
+- The lists started from what was installed on request on 2026-12-01 (`brew leaves
+  --installed-on-request`, the installed casks and App Store apps), not from an export. Libraries
+  appear only where something needs them on purpose, marked as such (PHP's build dependencies,
+  [0010](0010-mise-for-runtimes.md)).
+- On macOS chezmoi renders the groups into `~/.config/homebrew/Brewfile`
+  ([template](../../home/dot_config/homebrew/Brewfile.tmpl)), and a script runs `brew bundle`
+  whenever its content changes, installing only what is missing (`--no-upgrade`). No lock file is
+  written.
+- Upgrades run on a schedule, not when the list happens to change: `brew autoupdate` (tap
+  `domt4/autoupdate`) upgrades Homebrew's packages once a day and at login through launchd
+  (user's choice, 2026-12-01). Apps that update themselves are left to their own updater. Runtimes
+  from mise are upgraded by hand with `mise upgrade`, because a new PHP version compiles for
+  minutes ([0010](0010-mise-for-runtimes.md)). `HOMEBREW_BUNDLE_FILE` points at it, so
+  `brew bundle check --verbose` shows what is listed but missing, and `brew bundle cleanup` what
+  is installed but not listed (dependencies of listed packages excluded).
+- winget and flatpak lists follow the same pattern when the Windows and Steam Deck machines are
+  set up.
 - Steps no package manager can do (system settings, drivers, hardware) are written down in
   `docs/`.
 
 ### Consequences
 
 - Good, because a new machine needs the installer and the documented manual steps only.
-- Bad, because an app installed by hand is missing from the list until someone adds it.
+- Good, because the lists show intent, not a dump of the machine.
+- Bad, because an app installed by hand is missing from the list until someone adds it;
+  `brew bundle cleanup` shows it.
 
 ## Pros and Cons of the Options
+
+### A native file per group
+
+- Good, because `brew bundle add` and similar commands work on the files directly.
+- Bad, because winget's and flatpak's formats differ, so the groups exist three times.
 
 ### Command-line tools only
 
@@ -54,3 +86,9 @@ Chosen option: "configuration and packages", recommended by Claude on 2026-12-01
 
 - Good, because the simplest.
 - Bad, because the shell config refers to tools nobody installed.
+
+## More Information
+
+- chezmoi's pattern for declarative packages:
+  https://www.chezmoi.io/user-guide/advanced/install-packages-declaratively/
+- `brew bundle`: https://docs.brew.sh/Brew-Bundle-and-Brewfile

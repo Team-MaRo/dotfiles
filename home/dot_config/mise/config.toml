@@ -1,0 +1,5 @@
+[tools]
+node = "lts"
+php = "latest"
+python = "latest"
+pnpm = "latest"
