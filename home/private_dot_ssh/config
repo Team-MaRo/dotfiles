@@ -1,0 +1,7 @@
+Include ~/.orbstack/ssh/config
+# Generated per machine by chezmoi: the 1Password agent, and the hosts from 1Password.
+Include config.d/*
+
+Host *
+  Compression yes
+  PreferredAuthentications publickey,password

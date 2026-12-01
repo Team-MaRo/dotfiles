@@ -31,7 +31,7 @@ chapter 10.
 |---|---|---|
 | GitHub | Hosts the repository; Codespaces and the Copilot cloud agent install it | [0007](adr/0007-org-repo-personal-forks.md), [0006](adr/0006-ephemeral-profile.md) |
 | get.chezmoi.io | chezmoi's installer, used when chezmoi is missing | [0005](adr/0005-bootstrap-from-repo-root.md) |
-| 1Password | Source of every secret value | - |
+| 1Password | Source of every secret value and private detail (SSH hosts) | [0012](adr/0012-private-details-from-1password.md) |
 | Homebrew, winget, Flathub | Apps and command-line tools | [0011](adr/0011-packages-declared-in-repo.md) |
 | GitHub repositories of zsh plugins | Cloned by antidote; antidote itself fetched by chezmoi | [0008](adr/0008-zsh-without-framework.md) |
 | Cloud environments (Codespaces, Dev Containers, DevPod, Coder) | Run `install.sh` from the root | [0006](adr/0006-ephemeral-profile.md) |
@@ -66,6 +66,16 @@ hardware, which stay manual steps (chapter 7).
   ([0008](adr/0008-zsh-without-framework.md)).
 - **Prompt**: [`home/dot_config/starship.toml`](../home/dot_config/starship.toml)
   ([0009](adr/0009-starship-prompt.md)).
+- **git**: [`home/dot_gitconfig`](../home/dot_gitconfig) (shared settings, and the work identity
+  through `includeIf` for remotes on git.iwf.io, from
+  [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated
+  [`profile`](../home/dot_config/git/profile.tmpl) (identity, signing, diff tool), the global
+  ignore [`home/dot_config/git/ignore`](../home/dot_config/git/ignore).
+- **SSH**: [`home/private_dot_ssh/config`](../home/private_dot_ssh/config) includes the generated
+  files in `~/.ssh/config.d/`: the 1Password agent per operating system, and the hosts from
+  1Password ([0012](adr/0012-private-details-from-1password.md)).
+- **GPG**: [`home/private_dot_gnupg/`](../home/private_dot_gnupg) (agent with GPG Suite's
+  pinentry on macOS, default key, keyserver).
 - Working rules for changing any of it: [AGENTS.md](../AGENTS.md).
 
 ## 6. Runtime view
@@ -103,8 +113,10 @@ by hand and are outside this repository.
   these, never on a hostname ([0003](adr/0003-one-repo-profile-by-hostname.md)).
 - **Links and generated files**: plain files are linked, machine-specific parts go into small
   generated files ([0004](adr/0004-symlinks-into-the-repo.md)).
-- **Secrets**: looked up in 1Password at apply time, guarded by `not .ephemeral`
-  ([0006](adr/0006-ephemeral-profile.md)).
+- **Secrets and private details**: looked up in 1Password at apply time, guarded by the profile
+  ([0012](adr/0012-private-details-from-1password.md), [0006](adr/0006-ephemeral-profile.md)).
+- **Git identity**: chosen by where a repository is pushed: the personal identity by default, the
+  work identity for remotes on git.iwf.io ([`home/dot_gitconfig`](../home/dot_gitconfig)).
 - **Line endings**: LF everywhere except `.bat` and `.cmd` ([`.gitattributes`](../.gitattributes)).
 
 ## 9. Architecture decisions

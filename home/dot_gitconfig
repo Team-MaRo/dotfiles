@@ -1,0 +1,27 @@
+# Identity, signing and machine-specific tools; generated per machine by chezmoi.
+[include]
+	path = ~/.config/git/profile
+
+[init]
+	# git's default until Git 3.0 switches to main; set, git also stops printing a hint on init.
+	defaultBranch = master
+[push]
+	autoSetupRemote = true
+[rerere]
+	enabled = true
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+
+# The work identity for any repository with a remote on git.iwf.io. Last, so it overrides the
+# identity above; the file only exists on work machines, and git skips a missing include.
+[includeIf "hasconfig:remote.*.url:git@git.iwf.io:*/**"]
+	path = ~/.gitconfig-iwf
+[includeIf "hasconfig:remote.*.url:git@git.iwf.io:*"]
+	path = ~/.gitconfig-iwf
+[includeIf "hasconfig:remote.*.url:ssh://git@git.iwf.io/**"]
+	path = ~/.gitconfig-iwf
+[includeIf "hasconfig:remote.*.url:https://git.iwf.io/**"]
+	path = ~/.gitconfig-iwf

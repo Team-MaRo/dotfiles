@@ -88,6 +88,8 @@ Chosen option: "...", because ...
 - [0003](0003-one-repo-profile-by-hostname.md) Machines of two people in one repository: one source, a profile chosen by hostname
 - [0004](0004-symlinks-into-the-repo.md) Edits in the home folder getting lost: symlinks into the repository, templates only for generated parts
 
+- [0012](0012-private-details-from-1password.md) Private details in a public repository: rendered from 1Password at apply time (proposed)
+
 **Bootstrap and environments**
 
 - [0005](0005-bootstrap-from-repo-root.md) One command per machine: installers in the repository root, chezmoi source in `home/`

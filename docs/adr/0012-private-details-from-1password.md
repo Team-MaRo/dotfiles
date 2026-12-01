@@ -1,0 +1,70 @@
+---
+status: proposed
+date: 2026-12-01
+decision-makers: [D3strukt0r]
+---
+
+# Private details in a public repository: rendered from 1Password at apply time
+
+## Context and Problem Statement
+
+The repository is public. Some configuration holds details that should not be: the SSH config
+named servers by their IP addresses and work hosts with their usernames. The dotbot setup this
+repository had until December 2026 kept them in git anyway.
+
+Where do such details live, and how do they reach the machines?
+
+## Decision Drivers
+
+- Nothing private in a public repository.
+- Machines set up by one command, without copying files by hand.
+- Cloud environments, which have no password manager, still install without errors
+  ([0006](0006-ephemeral-profile.md)).
+
+## Considered Options
+
+- A 1Password item per detail, read by a chezmoi template at apply time into a generated file
+- Files encrypted with age in the repository, decrypted at apply time
+- DNS names instead of addresses, the rest kept in the repository
+
+## Decision Outcome
+
+Chosen option: "1Password, read at apply time", recommended by Claude on 2026-12-01 and accepted.
+
+- A template reads the item with `onepasswordRead` and writes a generated, `private_` file, e.g.
+  [`home/private_dot_ssh/config.d/private_hosts.tmpl`](../../home/private_dot_ssh/config.d/private_hosts.tmpl)
+  from the 1Password item "SSH config hosts" in the personal account's `Private` vault.
+- The plain file that is linked into the repository includes the generated one
+  ([0004](0004-symlinks-into-the-repo.md)): `~/.ssh/config` has `Include config.d/*`.
+- Every lookup is guarded by the profile (`eq .person "d3strukt0r"`, `not .ephemeral`), so other
+  people's machines and cloud environments never call `op`, and by `lookPath "op"`, so a new
+  machine without the 1Password CLI skips the file instead of failing the whole apply. The
+  install steps in [README.md](../../README.md) put 1Password first.
+- A lookup names the 1Password account (`my.1password.com`): the work laptop is signed in to a
+  personal and a work account.
+
+### Consequences
+
+- Good, because the repository holds no addresses or usernames of private hosts.
+- Good, because a new machine gets them with the installer, once the 1Password app is signed in.
+- Bad, because `chezmoi apply` and `chezmoi diff` ask 1Password on every run, which needs the app
+  unlocked.
+- Bad, because changing a host means editing the 1Password item and running `chezmoi apply`, not
+  editing a file in place.
+
+## Pros and Cons of the Options
+
+### age-encrypted files
+
+- Good, because works without 1Password.
+- Bad, because the key has to reach every machine first, and with two people it means sharing
+  recipients.
+
+### DNS names instead of addresses
+
+- Good, because no secret store involved.
+- Bad, because DNS records are needed for every server, and usernames stay public.
+
+## More Information
+
+- chezmoi and 1Password: https://www.chezmoi.io/user-guide/password-managers/1password/

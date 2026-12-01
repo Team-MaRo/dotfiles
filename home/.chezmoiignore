@@ -11,6 +11,15 @@
 
 {{ if not .work }}
 .config/zsh/functions/iwf-enable
+.gitconfig-iwf
+{{ end }}
+
+{{ if or (ne .person "d3strukt0r") .ephemeral }}
+.gnupg
+{{ end }}
+
+{{ if ne .chezmoi.os "darwin" }}
+.gnupg/gpg-agent.conf
 {{ end }}
 
 {{ if ne .person "d3strukt0r" }}

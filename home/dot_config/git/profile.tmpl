@@ -1,0 +1,26 @@
+{{- if eq .person "d3strukt0r" }}
+[user]
+	name = D3strukt0r
+	email = dev@d3strukt0r.dev
+	signingKey = C9E5AB85364CA764!
+[commit]
+	gpgSign = true
+[tag]
+	forceSignAnnotated = true
+{{-   if eq .chezmoi.os "darwin" }}
+[gpg]
+	# Homebrew's gpg; GPG Suite installs a second one in /usr/local/bin.
+	program = /opt/homebrew/bin/gpg
+{{-   end }}
+{{- end }}
+{{- if and (eq .chezmoi.os "darwin") (stat "/Applications/Beyond Compare.app") }}
+[diff]
+	tool = beyondcompare
+[difftool "beyondcompare"]
+	cmd = \"/Applications/Beyond Compare.app/Contents/MacOS/bcomp\" \"$LOCAL\" \"$REMOTE\"
+[merge]
+	tool = beyondcompare
+[mergetool "beyondcompare"]
+	cmd = \"/Applications/Beyond Compare.app/Contents/MacOS/bcomp\" \"$LOCAL\" \"$REMOTE\" \"$BASE\" \"$MERGED\"
+	trustExitCode = true
+{{- end }}

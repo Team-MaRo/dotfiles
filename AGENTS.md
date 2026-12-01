@@ -30,7 +30,8 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   `.wsl`, `.chezmoi.os`), never on a hostname
   ([0003](docs/adr/0003-one-repo-profile-by-hostname.md)).
 - **Secret lookups and package scripts are guarded with `not .ephemeral`**
-  ([0006](docs/adr/0006-ephemeral-profile.md)).
+  ([0006](docs/adr/0006-ephemeral-profile.md)); a 1Password lookup also with `lookPath "op"` and
+  the account name ([0012](docs/adr/0012-private-details-from-1password.md)).
 - **A script for one operating system renders empty on the others**
   (`{{ if eq .chezmoi.os "darwin" }}…{{ end }}`); chezmoi skips empty scripts.
 - **Readable over clever.** Use a tool's documented setup (`eval "$(starship init zsh)"`,

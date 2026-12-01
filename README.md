@@ -4,6 +4,12 @@ Dotfiles for Team MaRo's machines, managed with [chezmoi](https://www.chezmoi.io
 
 ## Install
 
+### Before you start
+
+Install the 1Password app and sign in, then turn on its CLI integration (Settings → Developer → "Integrate with 1Password CLI") and SSH agent (Settings → Developer → "Use the SSH agent"). The installer reads private details such as SSH hosts from 1Password ([ADR 0012](docs/adr/0012-private-details-from-1password.md)); without the `op` command it skips them, and a later `chezmoi apply` adds them.
+
+### Run the installer
+
 macOS / Linux:
 
 ```sh
@@ -32,7 +38,7 @@ The installer puts chezmoi into `~/.local/bin` if it isn't installed yet, then a
 
 ## Day to day
 
-On macOS and Linux most files in `$HOME` are symlinks into this repo: edit them in place and commit. The few generated files (templates, private files like `~/.ssh/config`) are copies; change their source in `home/` and run `chezmoi apply`.
+On macOS and Linux most files in `$HOME` are symlinks into this repo: edit them in place and commit. The few generated files (from templates, such as `~/.config/git/profile` or `~/.ssh/config.d/hosts`) are copies; change their source in `home/` or the 1Password item they read, then run `chezmoi apply`. `chezmoi diff` and `chezmoi apply` ask 1Password on every run, so the app has to be unlocked.
 
 ```sh
 chezmoi diff      # what would change
