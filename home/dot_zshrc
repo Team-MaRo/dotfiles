@@ -35,6 +35,12 @@ fi
 [[ -r ~/.config/zsh/host.zsh ]] && source ~/.config/zsh/host.zsh
 
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
-(( $+commands[starship] )) && eval "$(starship init zsh)"
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+  # zsh-transient-prompt reads the prompt to restore when it loads, before starship sets it.
+  TRANSIENT_PROMPT_PROMPT=$PROMPT
+  TRANSIENT_PROMPT_RPROMPT=$RPROMPT
+  TRANSIENT_PROMPT_TRANSIENT_PROMPT='$(starship module character --status="$STARSHIP_CMD_STATUS")'
+fi
 
 [[ $TERM_PROGRAM == iTerm.app && -r ~/.iterm2_shell_integration.zsh ]] && source ~/.iterm2_shell_integration.zsh

@@ -163,6 +163,10 @@ symbol = "☸"
 style = "fg:color_fg0 bg:color_blue"
 format = "[ $context( \\($namespace\\)) $symbol ]($style)"
 
+[character]
+success_symbol = "[❯](bold fg:color_bright_green)"
+error_symbol = "[❯](bold fg:color_bright_red)"
+
 [time]
 disabled = false
 style = "fg:color_fg0 bg:color_bg1"

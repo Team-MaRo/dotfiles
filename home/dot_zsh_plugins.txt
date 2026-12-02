@@ -56,6 +56,9 @@ ohmyzsh/ohmyzsh path:plugins/vagrant
 # `man-preview`, `rmdsstore`.
 ohmyzsh/ohmyzsh path:plugins/macos conditional:is-macos
 
+# Collapses earlier prompts to `❯ command`, like powerlevel10k's transient prompt (set up after
+# starship in ~/.zshrc). Before the two below, which wrap the widget it defines.
+olets/zsh-transient-prompt
 # Suggests the rest of the line from history; Right or End accepts it.
 zsh-users/zsh-autosuggestions
 # Colours the command line as you type. Last, so it sees every widget defined before it.
