@@ -59,6 +59,7 @@ packages:
         - starship
         - watch
         # Git and forges
+        - actionlint
         - gh
         - git-flow
         - git-lfs
