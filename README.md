@@ -38,6 +38,12 @@ The installer puts chezmoi into `~/.local/bin` if it isn't installed yet, then a
 
 On a Mac, the steps before and after the installer that stay manual (disk format, a second `chezmoi apply`, settings and apps without a command line) are in [docs/runbooks/macos.md](docs/runbooks/macos.md).
 
+### What to expect
+
+- **The first `chezmoi apply` on a Mac takes a while**: Homebrew installs every listed app, and mise compiles PHP from source, which alone takes several minutes. Later applies only install what changed.
+- **The first new shell clones the zsh plugins** (antidote fetches them from GitHub) and takes a few seconds; so does the first shell after a restart, while macOS loads the files from disk.
+- **Every new terminal tab after that opens in a fraction of a second.** The measured times, before and after this setup, and the ways to make it faster that were not taken are in [ADR 0008](docs/adr/0008-zsh-without-framework.md); the goal is in [docs/architecture.md, chapter 10](docs/architecture.md#10-quality-requirements).
+
 ## Day to day
 
 On macOS and Linux most files in `$HOME` are symlinks into this repo: edit them in place and commit. The few generated files (from templates, such as `~/.config/git/profile` or `~/.ssh/config.d/hosts`) are copies; change their source in `home/` or the 1Password item they read, then run `chezmoi apply`. `chezmoi diff` and `chezmoi apply` ask 1Password on every run, so the app has to be unlocked.
