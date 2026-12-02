@@ -2,6 +2,9 @@
 
 Dotfiles for Team MaRo's machines, managed with [chezmoi](https://www.chezmoi.io/). One repo covers macOS, Windows, Linux (including SteamOS) and throwaway cloud environments. Each machine picks its settings by hostname.
 
+[![License](https://img.shields.io/github/license/Team-MaRo/dotfiles)](LICENSE.txt)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.0-4baaaa)][code-of-conduct]
+
 ## Install
 
 ### Before you start
@@ -77,3 +80,38 @@ GitHub's dotfiles setting only lists repositories you own: fork this repository 
 - [docs/architecture.md](docs/architecture.md): how the repository works, in arc42's chapters.
 - [docs/adr/](docs/adr/README.md): the decisions and why they were made.
 - [docs/runbooks/](docs/runbooks/macos.md): manual steps per operating system.
+
+## Contributing
+
+Please read [CONTRIBUTING.md][contributing] for details on our code of conduct and the process for submitting pull requests.
+
+This project uses [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Authors
+
+### Special thanks for all the people who had helped this project so far
+
+- **Manuele** - [D3strukt0r](https://github.com/D3strukt0r)
+
+See also the full list of [contributors][gh-contributors] who participated in this project.
+
+### I would like to join this list. How can I help the project?
+
+We're currently looking for contributions for the following:
+
+- [ ] Bug fixes
+- [ ] etc...
+
+For more information, please refer to our [CONTRIBUTING.md][contributing] guide.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE.txt](LICENSE.txt) file for details.
+
+## Acknowledgments
+
+This project contains no third-party code. The tools it sets up, such as [chezmoi](https://www.chezmoi.io/), [antidote](https://antidote.sh/), [starship](https://starship.rs/) and [mise](https://mise.jdx.dev/), are downloaded during installation.
+
+[gh-contributors]: https://github.com/Team-MaRo/dotfiles/contributors
+[contributing]: https://github.com/Team-MaRo/.github/blob/master/CONTRIBUTING.md
+[code-of-conduct]: https://github.com/Team-MaRo/.github/blob/master/CODE_OF_CONDUCT.md
