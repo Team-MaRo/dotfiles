@@ -78,6 +78,16 @@ Doing a task directly is only OK when it's so small that spawning an agent would
 - A config file holds only what differs from the tool's default. Look up the default before writing a line (e.g. `ansible-config list`, `helm show values`); restating it is noise and invites getting it subtly wrong. Where relying on a default deliberately is worth recording, say so in the README.
 - Committed files don't point at other repositories. Explain a setting by what it does and why, not by contrast with another repo ("Y, because <reason>", not "unlike X, we do Y"). Reading other repos for conventions is fine.
 
+# Tracing code with Serena
+
+When the Serena MCP server is available (tools `mcp__serena__*`, usually deferred — load them with ToolSearch), use it to trace how code is connected instead of relying on text search alone.
+
+- Before changing a method, class or constructor, run `find_referencing_symbols` on it and on the methods that call it, up to the entry points (controllers, message handlers, subscribers, migrators). Do this while planning, before the first edit — not after the commit.
+- Follow each value to where it is actually read: a response model can have several producers, and a plain text search for a property name does not show which endpoint uses which one.
+- Call `initial_instructions` once per session before the first Serena call.
+- Text search stays the right tool for what the language server cannot see: translations, YAML/config, templates, frontend code in a PHP project, dynamic access (`__get`, array access, serializer-built objects).
+- For a ticket or branch, the `iwf-tools:impact` skill gives the wider picture (flows touched, what QA must test).
+
 # Editing files with scripts
 
 - Whenever a file edit is made by a script or shell command (`python`, `sed`, `awk`, `perl`, a heredoc, …) rather than the editing tools, end that turn's edits with `git diff --stat` followed by `git diff` and show the output.
