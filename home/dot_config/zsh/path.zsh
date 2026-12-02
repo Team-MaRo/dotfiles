@@ -38,15 +38,18 @@ fi
 path=(
   $HOME/bin(N/)
   $HOME/.local/bin(N/)
-  $HOME/.cargo/bin(N/)
   $HOME/.composer/vendor/bin(N/)
   $HOME/.config/composer/vendor/bin(N/)
   ${PNPM_HOME:+$PNPM_HOME}
   $path
-  $HOME/.orbstack/bin(N/)
   $HOME/.lmstudio/bin(N/)
   "$HOME/Library/Application Support/JetBrains/Toolbox/scripts"(N/)
 )
+
+# The lines rustup's and OrbStack's installers add: cargo's bin folder, OrbStack's command-line
+# tools and their completions.
+[[ -r ~/.cargo/env ]] && . ~/.cargo/env
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 
 if [[ -n $ANDROID_HOME ]]; then
   # build-tools holds apksigner, the only tool that reads an APK's v2 signature. Newest installed
@@ -70,4 +73,3 @@ else
   export EDITOR=nvim
 fi
 export VISUAL=$EDITOR
-export GPG_TTY=$TTY

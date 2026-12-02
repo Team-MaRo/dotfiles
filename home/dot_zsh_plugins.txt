@@ -15,6 +15,9 @@ ohmyzsh/ohmyzsh path:lib
 # Completions for tools that ship none.
 zsh-users/zsh-completions path:src kind:fpath
 
+# Sets GPG_TTY, so gpg-agent's pinentry finds the terminal (the GnuPG manual asks for it). With
+# ssh-support off (~/.zshrc), it does nothing else.
+ohmyzsh/ohmyzsh path:plugins/gpg-agent
 # Esc Esc toggles `sudo` in front of the line (the previous command on an empty line).
 ohmyzsh/ohmyzsh path:plugins/sudo
 # `pj <project>` changes into a folder under $PROJECT_PATHS, `pjo` opens it in $EDITOR.

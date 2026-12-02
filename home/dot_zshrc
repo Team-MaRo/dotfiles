@@ -9,11 +9,13 @@ SAVEHIST=100000
 
 PROJECT_PATHS=($HOME/Projects)
 
-fpath=($HOME/.config/zsh/functions $HOME/.orbstack/shell/completions/zsh(N/) $fpath)
+fpath=($HOME/.config/zsh/functions $fpath)
 _zsh_functions=($HOME/.config/zsh/functions/[^_]*(N:t))
 (( $#_zsh_functions )) && autoload -Uz $_zsh_functions
 unset _zsh_functions
 
+# SSH goes through 1Password's agent, not gpg-agent: the plugin then only sets GPG_TTY.
+zstyle ':omz:plugins:gpg-agent' ssh-support no
 zstyle ':completion:*:*:docker:*' option-stacking yes
 zstyle ':completion:*:*:docker-*:*' option-stacking yes
 
