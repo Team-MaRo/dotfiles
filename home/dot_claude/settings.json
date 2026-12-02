@@ -193,5 +193,6 @@
       "**IWF repos** (remote on git.iwf.io or github.com/iwf-web, or a `.iwf.yml` in the project root): the `iwf` CLI is the containerized command runner; running project commands through it is routine"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "model": "fable"
 }
