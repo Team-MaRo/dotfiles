@@ -8,7 +8,9 @@ eval "$(/opt/homebrew/bin/brew shellenv bash)"
 command -v mise >/dev/null || exit 0
 # Composer comes with mise's PHP, which may not be built yet.
 mise which composer >/dev/null 2>&1 || exit 0
-jq -e '."github-oauth"."github.com"' "$HOME/.composer/auth.json" >/dev/null 2>&1 && exit 0
+# mise's PHP sets COMPOSER_HOME inside the PHP install, so ask Composer where auth.json is.
+composer_home=$(mise exec -- composer global config home 2>/dev/null)
+jq -e '."github-oauth"."github.com"' "$composer_home/auth.json" >/dev/null 2>&1 && exit 0
 token=$(gh auth token 2>/dev/null) || exit 0
 
 mise exec -- composer global config github-oauth.github.com "$token"

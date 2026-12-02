@@ -10,5 +10,8 @@ command -v mise >/dev/null || exit 0
 mise exec -- composer global config --no-plugins allow-plugins.phpstan/extension-installer true
 mise exec -- composer global require --no-interaction{{ range .packages.composer }} {{ . | quote }}{{ end }}
 
+# pnpm refuses global installs while its bin folder is not on the PATH.
+export PNPM_HOME={{ if eq .chezmoi.os "darwin" }}"$HOME/Library/pnpm"{{ else }}"$HOME/.local/share/pnpm"{{ end }}
+export PATH="$PNPM_HOME/bin:$PATH"
 mise exec -- pnpm add --global{{ range .packages.pnpm }} {{ . | quote }}{{ end }}
 {{ end -}}

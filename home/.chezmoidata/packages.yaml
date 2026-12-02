@@ -109,6 +109,7 @@ packages:
         - gmp
         - icu4c
         - jpeg
+        - libiconv # PHP 8.6's configure needs it; not in vfox-php's list
         - libpng
         - libsodium
         - libxml2

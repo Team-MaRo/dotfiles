@@ -11,7 +11,10 @@ claude mcp get serena >/dev/null 2>&1 \
 # Claude Code keeps its own copy of the key, so the server is added again whenever the key in
 # ~/.config/opencode/context7-api-key changes: {{ includeTemplate "dot_config/opencode/private_context7-api-key.tmpl" . | sha256sum }}
 claude mcp remove --scope user context7 >/dev/null 2>&1 || true
-claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp \
-  --api-key "$(cat "$HOME/.config/opencode/context7-api-key")"
+# As an environment variable, not an argument: `claude mcp add` and `claude mcp list` print the
+# arguments.
+claude mcp add --scope user context7 \
+  -e CONTEXT7_API_KEY="$(cat "$HOME/.config/opencode/context7-api-key")" \
+  -- npx -y @upstash/context7-mcp >/dev/null
 {{- end }}
 {{ end -}}

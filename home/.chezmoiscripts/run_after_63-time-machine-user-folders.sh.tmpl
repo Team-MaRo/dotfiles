@@ -6,7 +6,10 @@ set -euo pipefail
 
 for path in "$HOME/Library/CloudStorage" "$HOME/VirtualBox VMs"; do
   if [[ -e "$path" ]] && ! tmutil isexcluded "$path" | grep -q '\[Excluded\]'; then
-    tmutil addexclusion "$path"
+    # tmutil needs Full Disk Access for the terminal running the apply, which only System
+    # Settings can grant.
+    tmutil addexclusion "$path" 2>/dev/null \
+      || echo "Not excluded from Time Machine: $path (give the terminal Full Disk Access, or exclude it in System Settings)" >&2
   fi
 done
 {{ end -}}

@@ -23,9 +23,11 @@ if [[ -n $HOMEBREW_PREFIX ]]; then
   unset _dir
 fi
 
-if [[ -d $HOME/Library/pnpm ]]; then
+# pnpm's default home per OS, set before it exists so pnpm can create it; global commands live
+# in its bin folder.
+if [[ $OSTYPE == darwin* ]]; then
   export PNPM_HOME=$HOME/Library/pnpm
-elif [[ -d $HOME/.local/share/pnpm ]]; then
+else
   export PNPM_HOME=$HOME/.local/share/pnpm
 fi
 
@@ -40,7 +42,7 @@ path=(
   $HOME/.local/bin(N/)
   $HOME/.composer/vendor/bin(N/)
   $HOME/.config/composer/vendor/bin(N/)
-  ${PNPM_HOME:+$PNPM_HOME}
+  $PNPM_HOME/bin(N/)
   $path
   $HOME/.lmstudio/bin(N/)
   "$HOME/Library/Application Support/JetBrains/Toolbox/scripts"(N/)
