@@ -71,8 +71,8 @@ window, an account or a licence, which stay manual steps (chapter 7).
 - **git**: [`home/dot_gitconfig`](../home/dot_gitconfig) (shared settings, and the work identity
   through `includeIf` for remotes on git.iwf.io, from
   [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated
-  [`profile`](../home/dot_config/git/profile.tmpl) (identity, signing, diff tool), the global
-  ignore [`home/dot_config/git/ignore`](../home/dot_config/git/ignore).
+  [`profile`](../home/dot_config/private_git/profile.tmpl) (identity, signing, diff tool), the global
+  ignore [`home/dot_config/private_git/ignore`](../home/dot_config/private_git/ignore).
 - **SSH**: [`home/private_dot_ssh/config`](../home/private_dot_ssh/config) includes the generated
   files in `~/.ssh/config.d/`: the 1Password agent per operating system, and the hosts from
   1Password ([0012](adr/0012-private-details-from-1password.md)).

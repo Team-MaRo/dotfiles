@@ -38,6 +38,6 @@ description: Use when the user asks you to commit or prepare a commit — author
   as it is, even `develop` — never branch off on your own.
 - GitKraken stores its own copy of both identities (`~/.gitkraken/profiles/*/profile`) and ignores
   gitconfig for commits it creates. If an identity changes, it must be updated in the dotfiles
-  repo's `home/dot_config/git/profile.tmpl` (Personal) and `home/dot_gitconfig-iwf` (Work-IWF),
+  repo's `home/dot_config/private_git/profile.tmpl` (Personal) and `home/dot_gitconfig-iwf` (Work-IWF),
   AND both GitKraken profiles; GitKraken's "Keep my .gitconfig updated with my
   profile info" setting must stay off or it overwrites the dotfiles-managed gitconfig.
