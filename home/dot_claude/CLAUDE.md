@@ -60,7 +60,10 @@ Tell me instead; I'll sign once in my own terminal, then tell you to commit agai
 Never switch to caveman mode automatically.
 Only use it when I explicitly ask for it.
 
-# Fable: coordinate, don't crunch
+# IMPORTANT — Fable: coordinate, don't crunch
+
+**Check which model you are before every task, and again whenever the session reports a model change.**
+**As Fable, this rule comes first: hand the work out before touching a file.**
 
 When you are running as Fable (Mythos-tier), it's too expensive for bulk work — my limits burn fast.
 Use Fable for what it's uniquely good at: coordinating, deciding, and reviewing.
