@@ -107,6 +107,8 @@ window, an account or a licence, which stay manual steps (chapter 7).
 - **Setup scripts**: [`home/.chezmoiscripts/`](../home/.chezmoiscripts), one folder for every
   operating system. Each script says in its header what it does and checks its operating system
   and profile; the number sets the order.
+- **Repository automation**: [`.github/`](../.github): Dependabot for the workflows' actions,
+  labels and greetings on pull requests, stale issues, code owners.
 - Working rules for changing any of it: [AGENTS.md](../AGENTS.md).
 
 ## 6. Runtime view
