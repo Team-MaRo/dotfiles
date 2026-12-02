@@ -25,7 +25,8 @@ quoted as macOS shows them in German, with the English label in parentheses.
 - `Systemeinstellungen` > `Mitteilungen` > `Tipps` > `Mitteilungen erlauben` (Allow
   notifications): off. macOS stores it in a bitmask without a documented key.
 - On D3strukt0r's Mac, `Systemeinstellungen` > `Allgemein` > `Time Machine` > `Optionen…`
-  (Options): exclude `/Applications`. Homebrew casks and App Store apps come back from the
+  (Options): exclude `/Applications`. The button only appears once a backup volume is added
+  (`Backup-Volume hinzufügen …`). Homebrew casks and App Store apps come back from the
   package list; apps installed by hand (Betterbird) are not in the backup and have to be
   downloaded again. Not scripted: `tmutil` needs Full Disk Access for the terminal, which only
   System Settings can grant.
