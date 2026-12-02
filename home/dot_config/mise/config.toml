@@ -3,3 +3,8 @@ node = "lts"
 php = "latest"
 python = "latest"
 pnpm = "latest"
+
+[env]
+# The PHP plugin puts Composer's home inside each PHP version, so global packages would vanish
+# with every PHP upgrade. Unset, Composer uses its own default (~/.composer on macOS).
+COMPOSER_HOME = false

@@ -37,7 +37,9 @@ tool and one configuration for every runtime.
   versions. It is a symlink into the repository, and `mise use -g` writes through it (tested
   2026-12-01), so a change made with mise lands in the repository.
 - mise compiles PHP from source through its `vfox-php` plugin, which also installs Composer. Its
-  build dependencies are in the Homebrew list ([0011](0011-packages-declared-in-repo.md)).
+  build dependencies are in the Homebrew list ([0011](0011-packages-declared-in-repo.md)). The
+  plugin's `COMPOSER_HOME` inside each PHP version is unset, so global packages stay in
+  Composer's default home across PHP upgrades.
 - pnpm comes from mise directly: Node 25 no longer ships corepack.
 - Interactive shells run `mise activate zsh` (`.zshrc`); login shells, which GUI apps and IDEs
   read their environment from, put mise's shims on the PATH (`mise activate zsh --shims` in
