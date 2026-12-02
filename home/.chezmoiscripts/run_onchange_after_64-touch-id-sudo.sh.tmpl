@@ -1,0 +1,11 @@
+{{- $installer := "/Applications/iTerm.app/Contents/Resources/install-touchid-sudo.sh" -}}
+{{- if and (eq .chezmoi.os "darwin") .gui (not .ephemeral) (stat $installer) -}}
+#!/bin/bash
+# Lets sudo accept Touch ID, with iTerm2's own installer: it uncomments pam_tid.so in
+# /etc/pam.d/sudo_local (which survives macOS updates) and keeps any other line in that file.
+set -euo pipefail
+
+if ! grep -q '^auth.*pam_tid\.so' /etc/pam.d/sudo_local 2>/dev/null; then
+  {{ $installer | quote }}
+fi
+{{ end -}}
