@@ -1,0 +1,7 @@
+{{- if and (eq .person "d3strukt0r") (not .ephemeral) (lookPath "vagrant") -}}
+#!/bin/bash
+# Installs the Vagrant plugins (home/.chezmoidata/packages.yaml); runs again when the list changes.
+set -euo pipefail
+
+vagrant plugin install{{ range .packages.vagrant }} {{ . | quote }}{{ end }}
+{{ end -}}

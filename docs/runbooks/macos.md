@@ -63,6 +63,14 @@ quoted as macOS shows them in German, with the English label in parentheses.
 - **Betterbird** has no Homebrew cask: download it from https://www.betterbird.eu/downloads/,
   move it to `/Applications`, then remove the quarantine flag, which blocks the start because of
   its signature: `xattr -dr com.apple.quarantine /Applications/Betterbird.app`.
+- **qBittorrent**: Homebrew disabled its cask because the app fails macOS's Gatekeeper check.
+  Download it from https://www.qbittorrent.org/download, move it to `/Applications`, then remove
+  the quarantine flag: `xattr -dr com.apple.quarantine /Applications/qbittorrent.app`.
+- **Battle.net**: Homebrew only downloads the installer. `chezmoi apply` opens it
+  ([`run_after_76-battle-net-setup.sh.tmpl`](../../home/.chezmoiscripts/run_after_76-battle-net-setup.sh.tmpl));
+  click through it once.
+- **Logi Options+**: restart the Mac once after the installation; it only takes effect then.
+- **OrbStack**: open the app once to finish its setup.
 - **JetBrains Toolbox**: sign in, install PhpStorm and Android Studio from it.
 - **NetBird**: sign in from the menu-bar app (single sign-on in the browser).
 - **GitKraken**: sign in; its settings come from the account.

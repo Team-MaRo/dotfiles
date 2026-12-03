@@ -14,9 +14,11 @@ packages:
       casks:
         - 1password
         - 1password-cli
+        - affinity
         - aldente
         - claude
         - claude-code@latest
+        - discord
         - font-meslo-for-powerlevel10k # MesloLGS NF, the font of the iTerm2 profile
         - google-chrome
         - gpg-suite
@@ -44,34 +46,37 @@ packages:
         - robusta-dev/krr
         - sentrux/tap
         - symfony-cli/tap
-        - team-maro/tap
       brews:
         # Shell and the tools these dotfiles set up
         - antidote
         - bash
+        - btop
         - coreutils
         - curl
         - fzf
         - gnu-sed
+        - htop
         - make
         - mise
         - neovim
         - starship
         - watch
         # Git and forges
+        - act
         - actionlint
         - gh
         - git-flow
         - git-lfs
         - gnupg
-        - team-maro/tap/cc-statusline
         # Containers, Kubernetes, infrastructure
         - ansible
         - argocd
         - awscli
         - cf-terraforming
+        - ctop
         - dive
         - doctl
+        - hadolint
         - hashicorp/tap/packer
         - hcloud
         - helm
@@ -151,10 +156,11 @@ packages:
         - asimov
       casks:
         - adobe-acrobat-reader
-        - affinity-designer
+        - autodesk-fusion
         - balenaetcher
         - bambu-studio
         - bartender
+        - battle-net
         - betterdisplay
         - bettermouse
         - beyond-compare
@@ -164,6 +170,7 @@ packages:
         - deckcraft
         - devutils
         - dotnet-sdk
+        - epic-games
         - figma
         - filmcraft
         - flutter
@@ -176,8 +183,10 @@ packages:
         - hammerspoon
         - handbrake-app
         - homebrew-app
+        - ipfs-desktop
         - jetbrains-toolbox
         - ledger-wallet
+        - librewolf
         - lm-studio
         - logi-options+
         - macs-fan-control
@@ -186,6 +195,7 @@ packages:
         - minecraft
         - netbird-ui
         - obs
+        - obsidian
         - openmtp
         - openscad@snapshot
         - orbstack
@@ -196,18 +206,24 @@ packages:
         - protonvpn
         - rustdesk
         - slack
+        - sound-control
         - steam
         - t3-code
+        - telegram
+        - threema@beta
         - ultimaker-cura
         - vagrant
         - vectorcraft
         - virtualbox
         - vlc
+        - wireshark-app
         - wordcraft
         - zulu@8
       mas:
+        1Password for Safari: 1569813296
         Bitrate Analyzer: 1469032068
         Speedtest: 1153157709
+        Steam Link: 1246969117
         Tailscale: 1475387142
         TextSniper: 1528890965
         WireGuard: 1451685025
@@ -227,16 +243,15 @@ packages:
     rubynnn:
       casks:
         - adobe-creative-cloud
-        - affinity
         - blender
-        - discord
         - figma
         - firefox
         - pika
         - scroll-reverser
         - vanilla
 
-  # Global packages for D3strukt0r's machines, installed with the runtimes from mise.
+  # Global packages and Vagrant plugins for D3strukt0r's machines; composer and pnpm run with the
+  # runtimes from mise.
   composer:
     - friendsofphp/php-cs-fixer
     - phpstan/extension-installer
@@ -246,6 +261,11 @@ packages:
     - phpstan/phpstan-strict-rules
     - phpstan/phpstan-symfony
     - rector/rector
+  vagrant:
+    - vagrant-gatling-rsync
+    - vagrant-hostsupdater
+    - vagrant-notify-forwarder
+    - vagrant-vbguest
   pnpm:
     - degit
     - npm-check

@@ -1,0 +1,14 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") .gui (not .ephemeral) -}}
+#!/bin/bash
+# Homebrew's battle-net cask only downloads the installer; this opens it until Battle.net is
+# installed.
+set -euo pipefail
+
+[[ -d /Applications/Battle.net.app ]] && exit 0
+
+for setup in /opt/homebrew/Caskroom/battle-net/*/Battle.net-Setup.app; do
+  if [[ -d $setup ]]; then
+    open "$setup"
+  fi
+done
+{{ end -}}

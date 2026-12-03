@@ -3,6 +3,7 @@ node = "lts"
 php = "latest"
 python = "latest"
 pnpm = "latest"
+rust = "latest"
 
 [env]
 # The PHP plugin puts Composer's home inside each PHP version, so global packages would vanish
