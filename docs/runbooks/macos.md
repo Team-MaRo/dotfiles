@@ -89,6 +89,25 @@ quoted as macOS shows them in German, with the English label in parentheses.
   `~/.zprofile`, a link into this repository; with `System` its tools are in Homebrew's `bin`
   folder.
 
+## Intel Macs
+
+Homebrew builds nothing new for Intel since Homebrew 7 (September 2026) and is reported to stop
+working there around September 2027; what this setup does about it is in
+[ADR 0013](../adr/0013-homebrew-on-intel-macs.md).
+
+- **Before the installer**: install the Command Line Tools, `xcode-select --install`. Homebrew's
+  installer refuses Intel, so the setup script installs Homebrew by hand and needs `git` for it.
+- **Never run a plain `brew upgrade`** or install a formula whose build needs `llvm`, `rust`,
+  `node`, `go`, `cmake` or `python`: it compiles for hours. Apps upgrade daily on their own
+  (`brew autoupdate`, casks only); `brew upgrade --cask` does the same by hand. Before adding a
+  formula to the list, check `brew info <formula>` for an Intel build: without one, it and its
+  outdated dependencies are compiled.
+- **Runtimes**: `mise upgrade`. **mise** itself: `mise self-update`. **starship**: run its
+  installer again, `sh -c "$(curl -fsSL https://starship.rs/install.sh)" -- --yes --bin-dir ~/.local/bin`.
+- **When Homebrew stops working on Intel**: the casks keep running and update themselves where
+  the app has an updater; mise, starship and the runtimes do not depend on Homebrew. Decide then
+  what replaces the daily app upgrades.
+
 ## Work Mac
 
 - **npm registry profiles**: if `~/.npmrc` is a regular file (not a link into `~/.npmrcs/`),

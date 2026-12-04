@@ -95,6 +95,7 @@ Chosen option: "...", because ...
 - [0005](0005-bootstrap-from-repo-root.md) One command per machine: installers in the repository root, chezmoi source in `home/`
 - [0006](0006-ephemeral-profile.md) Cloud environments without a terminal or password manager: an ephemeral profile
 - [0007](0007-org-repo-personal-forks.md) GitHub's dotfiles setting only listing own repositories: organisation repository, personal forks (proposed)
+- [0013](0013-homebrew-on-intel-macs.md) Homebrew without Intel builds: casks from Homebrew, runtimes and tools from their vendors (proposed)
 
 **Shell and tools** (all proposed)
 

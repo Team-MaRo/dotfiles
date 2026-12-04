@@ -33,7 +33,8 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   ([0003](docs/adr/0003-one-repo-profile-by-hostname.md)).
 - **Homebrew's prefix** comes from `.homebrewPrefix` (`/opt/homebrew` on Apple Silicon,
   `/usr/local` on Intel), computed in `home/.chezmoi.toml.tmpl`; no template writes the path
-  itself. The plain `path.zsh` checks Homebrew's default locations instead.
+  itself. The plain `path.zsh` checks Homebrew's default locations instead. What differs on Intel
+  Macs is in [0013](docs/adr/0013-homebrew-on-intel-macs.md).
 - **Secret lookups and package scripts are guarded with `not .ephemeral`**
   ([0006](docs/adr/0006-ephemeral-profile.md)); a 1Password lookup also with `lookPath "op"` and
   the account name ([0012](docs/adr/0012-private-details-from-1password.md)).

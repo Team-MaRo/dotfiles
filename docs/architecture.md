@@ -31,6 +31,7 @@ chapter 10.
 |---|---|---|
 | GitHub | Hosts the repository; Codespaces and the Copilot cloud agent install it | [0007](adr/0007-org-repo-personal-forks.md), [0006](adr/0006-ephemeral-profile.md) |
 | get.chezmoi.io | chezmoi's installer, used when chezmoi is missing | [0005](adr/0005-bootstrap-from-repo-root.md) |
+| starship.rs, mise.run | The installers of starship and mise, where Homebrew does not provide them (Linux, Intel Macs) | [0013](adr/0013-homebrew-on-intel-macs.md) |
 | 1Password | Source of every secret value and of private details (SSH hosts, the Context7 key, the npm registry token, GPG secret keys); exceptions are named in ADR 0012 | [0012](adr/0012-private-details-from-1password.md) |
 | Homebrew, winget, Flathub | Apps and command-line tools | [0011](adr/0011-packages-declared-in-repo.md) |
 | GitHub repositories of zsh plugins | Cloned by antidote; antidote itself fetched by chezmoi | [0008](adr/0008-zsh-without-framework.md) |
@@ -66,8 +67,8 @@ window, an account or a licence, which stay manual steps (chapter 7).
   [`home/dot_zsh_plugins.txt`](../home/dot_zsh_plugins.txt) for antidote
   ([0008](adr/0008-zsh-without-framework.md)).
 - **Prompt**: [`home/dot_config/starship.toml`](../home/dot_config/starship.toml)
-  ([0009](adr/0009-starship-prompt.md)); starship itself from Homebrew on macOS, from its own
-  installer on Linux.
+  ([0009](adr/0009-starship-prompt.md)); starship itself from Homebrew on Apple Silicon Macs,
+  from its own installer on Intel Macs and Linux ([0013](adr/0013-homebrew-on-intel-macs.md)).
 - **git**: [`home/dot_gitconfig`](../home/dot_gitconfig) (shared settings, and the work identity
   through `includeIf` for remotes on git.iwf.io, from
   [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated
@@ -187,6 +188,7 @@ What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.m
 | A personal fork far behind gives codespaces an old configuration | [0007](adr/0007-org-repo-personal-forks.md) |
 | The Copilot cloud agent's firewall can block get.chezmoi.io | [0006](adr/0006-ephemeral-profile.md) |
 | Hostnames of every machine are public | [0003](adr/0003-one-repo-profile-by-hostname.md) |
+| Homebrew builds nothing new for Intel Macs since Homebrew 7 (September 2026) and is reported to stop working on them around September 2027 | [0013](adr/0013-homebrew-on-intel-macs.md) |
 | Office network details (the work printer's internal address) and a client's remote-access URL are public | [0012](adr/0012-private-details-from-1password.md) |
 | The Vagrant sudoers rules (Vagrant's documented ones) contain wildcards in `sh -c` and `sed` arguments: a process running as an admin user could use them to run commands as root without a password. Accepted on 2026-12-01, because Vagrant and vagrant-hostsupdater call exactly these commands | [`run_onchange_after_72-vagrant-sudoers.sh.tmpl`](../home/.chezmoiscripts/run_onchange_after_72-vagrant-sudoers.sh.tmpl) |
 
