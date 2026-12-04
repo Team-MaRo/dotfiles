@@ -1,9 +1,26 @@
 {{- if and (eq .chezmoi.os "darwin") (not .ephemeral) -}}
 #!/bin/bash
-# Installs Homebrew with its own installer, before anything installs packages from it.
+# Installs Homebrew before anything installs packages from it: with its own installer on Apple
+# Silicon, by hand on Intel, where the installer refuses to run since Homebrew 7.
 set -euo pipefail
 
-if [[ ! -x {{ .homebrewPrefix }}/bin/brew ]]; then
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+[[ -x {{ .homebrewPrefix }}/bin/brew ]] && exit 0
+{{- if eq .chezmoi.arch "arm64" }}
+
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+{{- else }}
+
+if ! xcode-select -p >/dev/null 2>&1; then
+  echo "Homebrew not installed: run \`xcode-select --install\` first, then \`chezmoi apply\` again" >&2
+  exit 1
 fi
+
+cd /usr/local
+sudo mkdir -p Homebrew bin etc include lib sbin share opt var/homebrew/locks var/homebrew/linked \
+  Cellar Caskroom Frameworks share/zsh/site-functions
+sudo chown -R "$(whoami)":admin Homebrew bin etc include lib sbin share opt var/homebrew \
+  Cellar Caskroom Frameworks
+git clone https://github.com/Homebrew/brew /usr/local/Homebrew
+sudo ln -sf /usr/local/Homebrew/bin/brew /usr/local/bin/brew
+{{- end }}
 {{ end -}}
