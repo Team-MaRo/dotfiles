@@ -121,7 +121,8 @@
     "sentrux@sentrux-marketplace": true,
     "cc-plugin-you-should-know@builtin": true,
     "iwf-tools@iwf-marketplace": true,
-    "mattpocock-skills@mattpocock": true
+    "mattpocock-skills@mattpocock": true,
+    "phpantom@phpantom": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -159,6 +160,12 @@
         "source": "github",
         "repo": "mattpocock/skills"
       }
+    },
+    "phpantom": {
+      "source": {
+        "source": "github",
+        "repo": "PHPantom-dev/phpantom_claude"
+      }
     }
   },
   "alwaysThinkingEnabled": true,
@@ -166,6 +173,9 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
     }
   },
   "autoUpdatesChannel": "latest",

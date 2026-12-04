@@ -168,6 +168,8 @@ the committing rules now live in the git-committing skill._
 - Scope honestly: if part of a task can't be verified or done (missing dependency, a value the system doesn't provide, work outside the current code), say so explicitly instead of omitting or faking it.
 - Report outcomes faithfully — if tests fail, show it; if a step was skipped, say so; only call something done when you've verified it.
   State plainly what you verified vs what you assumed.
+- "Not verified" is not a result when you could have checked it: read the code, run the query or the test first, and report what came out.
+  List something as unverified only when checking is not possible from where you are (no access, it would need a risky or outward-facing action), and say which.
 - Don't claim a fix works without evidence.
   Prefer demonstrating it (a passing check, observed behavior).
 

@@ -81,15 +81,27 @@ Doing a task directly is only OK when it's so small that spawning an agent would
 - A config file holds only what differs from the tool's default. Look up the default before writing a line (e.g. `ansible-config list`, `helm show values`); restating it is noise and invites getting it subtly wrong. Where relying on a default deliberately is worth recording, say so in the README.
 - Committed files don't point at other repositories. Explain a setting by what it does and why, not by contrast with another repo ("Y, because <reason>", not "unlike X, we do Y"). Reading other repos for conventions is fine.
 
-# Tracing code with Serena
+# Tracing code with Serena and language servers
 
 When the Serena MCP server is available (tools `mcp__serena__*`, usually deferred — load them with ToolSearch), use it to trace how code is connected instead of relying on text search alone.
 
+- The same goes for analysis without a code change: when I ask what a ticket or a change would affect, or before drafting questions or an estimate, trace the references with Serena first and say in the answer what was traced with it and what only by text search.
 - Before changing a method, class or constructor, run `find_referencing_symbols` on it and on the methods that call it, up to the entry points (controllers, message handlers, subscribers, migrators). Do this while planning, before the first edit — not after the commit.
 - Follow each value to where it is actually read: a response model can have several producers, and a plain text search for a property name does not show which endpoint uses which one.
 - Call `initial_instructions` once per session before the first Serena call.
+- Claude Code's built-in `LSP` tool (usually deferred — load it with ToolSearch) answers the same questions read-only: definition, references, implementations, call hierarchy. It works for every language whose language-server plugin is installed. Use it where Serena is not available or to cross-check a Serena result; Serena stays the tool for renames and symbol edits.
+- A language server only knows the project the session was started in. For a file in another repository it answers without an error but wrongly (a single reference, "class not found" diagnostics): don't rely on it there, and say so.
+- Diagnostics a language server reports after an edit are a check on that edit: read them before going on.
 - Text search stays the right tool for what the language server cannot see: translations, YAML/config, templates, frontend code in a PHP project, dynamic access (`__get`, array access, serializer-built objects).
+- Neither Serena nor a language server connects backend and frontend: the trace ends at the controller or the view model. Cross that boundary by text search, in both directions — the route path or name, the API client function, the JSON field names of the view model, translation keys, permission and action names — and then continue the trace on the other side.
 - For a ticket or branch, the `iwf-tools:impact` skill gives the wider picture (flows touched, what QA must test).
+
+# Context and usage limits
+
+The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`, usually deferred — load them with ToolSearch) reports the session's context usage and my 5-hour and 7-day rate limits; `session_summary` returns both in one call.
+
+- Check it at any time without asking: before starting a large task, before spawning several subagents, and when I ask how much is left.
+- Tell me when the 7-day limit is over its expected curve or a window is nearly used up, and suggest a cheaper way to continue (smaller scope, a cheaper model for subagents, or stopping until the reset).
 
 # Editing files with scripts
 
@@ -123,6 +135,7 @@ When the Serena MCP server is available (tools `mcp__serena__*`, usually deferre
 - What I report from a device — a screenshot, what the hardware actually did — outranks reasoning from specs or docs. If you think the spec contradicts my fix, say so in one sentence and build my version anyway, or build both and let the device decide; never spend more than one round defending a prediction against a screenshot. Change one variable per device round, so the result says which one mattered.
 - Before starting a dev server (Vite, Flutter, or anything else), check whether one is already running for the project — its port, `lsof -nP -iTCP -sTCP:LISTEN`, the process list — and use that one. If it doesn't answer, say so and ask rather than starting a second.
 - Text for Jira or Confluence is Markdown with no line breaks within a paragraph. When it fits in the terminal window, put it in the chat; when it is longer, write it to a `.md` file and give me the path — copying from the terminal garbles content taller than the window, so I paste those via TextEdit.
+- "Not verified" is not a result when I could have checked it: read the code, run the query or the test first, and report what came out. List something as unverified only when checking is not possible from here (no access, it would need a risky or outward-facing action), and say which.
 - Read a Jira ticket with all its fields (`fields: ["*all"]`), never a hand-picked list: custom fields hold acceptance criteria, developer notes and mockup links. Read every non-null field and open the links in them (mockups, Confluence pages) before planning.
 
 # Keeping docs in sync
