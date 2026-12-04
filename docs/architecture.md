@@ -140,8 +140,8 @@ The machines and their profiles are the host map in
 [AGENTS.md, "Adding a machine"](../AGENTS.md#adding-a-machine).
 
 Machines not in the host map on 2026-12-02, to be added when they are set up: D3strukt0r's Windows
-gaming PC, Windows laptop, Linux gaming PC and Steam Deck; Rubynnn's MacBook, Windows laptop and
-Windows PC. The Raspberry Pis (Pi-hole, Home Assistant, OctoPrint) are set up
+gaming PC, Windows laptop, Linux gaming PC and Steam Deck; Rubynnn's Windows laptop and Windows
+PC. The Raspberry Pis (Pi-hole, Home Assistant, OctoPrint) are set up
 by hand and are outside this repository.
 
 What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.md).
