@@ -3,6 +3,11 @@
 # Upgrades Homebrew packages once a day and at login, through launchd. Apps that update
 # themselves are left to their own updater. Runs again when this script changes, which
 # restarts the job with the new options.
+{{- if eq .chezmoi.arch "amd64" }}
+# On Intel only the listed casks: Homebrew has no Intel builds of new formula versions and would
+# compile them. Runs again when the list changes.
+# Brewfile: {{ includeTemplate "dot_config/homebrew/Brewfile.tmpl" . | sha256sum }}
+{{- end }}
 set -euo pipefail
 
 eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
@@ -11,5 +16,10 @@ eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
 brew trust --command domt4/autoupdate/autoupdate
 
 brew autoupdate delete >/dev/null 2>&1 || true
+{{- if eq .chezmoi.arch "amd64" }}
+casks=$(brew bundle list --cask --file="$HOME/.config/homebrew/Brewfile" | paste -sd , -)
+brew autoupdate start 1d --upgrade --only="$casks" --cleanup --immediate --sudo
+{{- else }}
 brew autoupdate start 1d --upgrade --cleanup --immediate --sudo
+{{- end }}
 {{ end -}}
