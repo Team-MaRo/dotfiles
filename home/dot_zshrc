@@ -9,7 +9,7 @@ SAVEHIST=100000
 
 PROJECT_PATHS=($HOME/Projects)
 
-fpath=($HOME/.config/zsh/functions $fpath)
+fpath=($HOME/.config/zsh/functions $HOME/.docker/completions(N/) $fpath)
 _zsh_functions=($HOME/.config/zsh/functions/[^_]*(N:t))
 (( $#_zsh_functions )) && autoload -Uz $_zsh_functions
 unset _zsh_functions

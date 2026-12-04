@@ -80,6 +80,10 @@ quoted as macOS shows them in German, with the English label in parentheses.
 
 - **Adobe Acrobat DC**: install from the Creative Cloud app.
 - **Pika**: `Settings` > `Open at login`.
+- **Docker Desktop**: `Settings` > `Advanced` > `Choose how to configure the installation of
+  Docker's CLI tools`: `System`. With `User`, Docker Desktop adds its PATH lines to
+  `~/.zprofile`, a link into this repository; with `System` its tools are in Homebrew's `bin`
+  folder.
 
 ## Work Mac
 

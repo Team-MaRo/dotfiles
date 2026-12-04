@@ -43,6 +43,7 @@ fi
 path=(
   $HOME/bin(N/)
   $HOME/.local/bin(N/)
+  $HOME/go/bin(N/)
   $HOME/.composer/vendor/bin(N/)
   $HOME/.config/composer/vendor/bin(N/)
   $PNPM_HOME/bin
