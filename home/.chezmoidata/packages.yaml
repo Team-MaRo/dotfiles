@@ -25,19 +25,25 @@ packages:
         - 1password-cli
         - affinity
         - aldente
+        - bambu-studio
         - claude
         - claude-code@latest
         - discord
         - font-meslo-for-powerlevel10k # MesloLGS NF, the font of the iTerm2 profile
+        - fork
         - google-chrome
         - gpg-suite
         - iterm2
         - localsend
         - notion
+        - obs
         - onedrive
+        - openscad@snapshot
         - rectangle
         - signal
         - stats
+        - steam
+        - t3-code
         - the-unarchiver
         - visual-studio-code
         - whatsapp
@@ -163,7 +169,6 @@ packages:
         - adobe-acrobat-reader
         - autodesk-fusion
         - balenaetcher
-        - bambu-studio
         - bartender
         - battle-net
         - betterdisplay
@@ -179,7 +184,6 @@ packages:
         - figma
         - filmcraft
         - flutter
-        - fork
         - freecad
         - freelens
         - gitkraken
@@ -199,10 +203,8 @@ packages:
         - meta-vr-developer-hub
         - minecraft
         - netbird-ui
-        - obs
         - obsidian
         - openmtp
-        - openscad@snapshot
         - orbstack
         - pdfcraft
         - photocraft
@@ -212,8 +214,6 @@ packages:
         - rustdesk
         - slack
         - sound-control
-        - steam
-        - t3-code
         - telegram
         - threema@beta
         - ultimaker-cura
@@ -246,14 +246,23 @@ packages:
         Windows App: 1295203466
 
     rubynnn:
+      taps:
+        - team-maro/tap
+      brews:
+        - team-maro/tap/cc-statusline
       casks:
         - adobe-creative-cloud
         - blender
+        - docker-desktop
         - figma
         - firefox
         - pika
         - scroll-reverser
         - vanilla
+      mas:
+        App For Team Meetings: 6755708624
+        Microsoft Outlook: 985367838
+        Sweet Home 3D: 669289700
 
   # Global packages and Vagrant plugins for D3strukt0r's machines; composer and pnpm run with the
   # runtimes from mise.
