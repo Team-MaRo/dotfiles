@@ -4,6 +4,12 @@
 
 packages:
   darwin:
+    # Left out of the Brewfile on Intel Macs: Homebrew has no Intel builds of them and would compile
+    # them with rust and llvm for hours. Their own installers put them into ~/.local/bin there.
+    notOnIntel:
+      - mise
+      - starship
+
     # Every Mac.
     common:
       taps:
@@ -11,6 +17,8 @@ packages:
       brews:
         - git
         - mas
+        - mise
+        - starship
       casks:
         - 1password
         - 1password-cli
@@ -48,7 +56,6 @@ packages:
         - symfony-cli/tap
       brews:
         # Shell and the tools these dotfiles set up
-        - antidote
         - bash
         - btop
         - coreutils
@@ -57,9 +64,7 @@ packages:
         - gnu-sed
         - htop
         - make
-        - mise
         - neovim
-        - starship
         - watch
         # Git and forges
         - act

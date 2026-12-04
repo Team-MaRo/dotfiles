@@ -5,6 +5,11 @@
 set -euo pipefail
 
 [[ -x {{ .homebrewPrefix }}/bin/brew ]] && eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") }}
+# Intel Macs: mise's own installer, into ~/.local/bin. Homebrew would compile it with rust and llvm.
+export PATH="$HOME/.local/bin:$PATH"
+command -v mise >/dev/null || curl -fsSL https://mise.run | sh
+{{- end }}
 if command -v mise >/dev/null; then
   mise install --yes
 fi

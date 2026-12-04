@@ -23,6 +23,8 @@ The decisions behind this are in `docs/adr/0011-packages-declared-in-repo.md` an
   Never edit it, it is overwritten on the next `chezmoi apply`.
 - `~/.config/mise/config.toml` is a symlink into the repo; `mise use -g <tool>@<version>` edits it
   in place.
+- `packages.darwin.notOnIntel` names formulae an Intel Mac gets from their own installers instead
+  of Homebrew; they are not missing there.
 
 ## Workflow
 

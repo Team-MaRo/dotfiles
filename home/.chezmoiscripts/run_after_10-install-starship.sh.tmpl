@@ -1,8 +1,9 @@
-{{- if eq .chezmoi.os "linux" -}}
+{{- if or (eq .chezmoi.os "linux") (and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") (not .ephemeral)) -}}
 #!/bin/sh
-# The prompt for machines without Homebrew (cloud environments, SteamOS): starship's own installer,
-# into ~/.local/bin so it needs no root. Runs on every apply until starship is there; a firewall
-# that blocks starship.rs leaves the shell without the prompt but doesn't fail the install.
+# The prompt for machines without Homebrew's starship (cloud environments, SteamOS, Intel Macs,
+# where Homebrew would compile it): starship's own installer, into ~/.local/bin so it needs no
+# root. Runs on every apply until starship is there; a firewall that blocks starship.rs leaves the
+# shell without the prompt but doesn't fail the install.
 set -eu
 
 command -v starship >/dev/null || [ -x "$HOME/.local/bin/starship" ] && exit 0
