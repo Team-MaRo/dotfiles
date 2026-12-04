@@ -9,8 +9,9 @@
 	forceSignAnnotated = true
 {{-   if eq .chezmoi.os "darwin" }}
 [gpg]
-	# Homebrew's gpg; GPG Suite installs a second one in /usr/local/bin.
-	program = {{ .homebrewPrefix }}/bin/gpg
+	# Homebrew's gpg by its own path: GPG Suite links a second gpg into /usr/local/bin, which is
+	# also Homebrew's bin folder on Intel Macs.
+	program = {{ .homebrewPrefix }}/opt/gnupg/bin/gpg
 {{-   end }}
 {{- else if eq .person "rubynnn" }}
 [user]
