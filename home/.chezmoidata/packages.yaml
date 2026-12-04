@@ -29,6 +29,7 @@ packages:
         - claude
         - claude-code@latest
         - discord
+        - figma
         - font-meslo-for-powerlevel10k # MesloLGS NF, the font of the iTerm2 profile
         - fork
         - google-chrome
@@ -181,7 +182,6 @@ packages:
         - devutils
         - dotnet-sdk
         - epic-games
-        - figma
         - filmcraft
         - flutter
         - freecad
@@ -254,7 +254,6 @@ packages:
         - adobe-creative-cloud
         - blender
         - docker-desktop
-        - figma
         - firefox
         - pika
         - scroll-reverser
