@@ -18,6 +18,12 @@ quoted as macOS shows them in German, with the English label in parentheses.
 2. On D3strukt0r's Macs, log out and back in once, so the U.S. keyboard layout appears in the input
    menu.
 
+## After pulling changes
+
+- A change to [`home/.chezmoi.toml.tmpl`](../../home/.chezmoi.toml.tmpl) needs `chezmoi init`
+  before `chezmoi apply` (chezmoi prints "config file template has changed"). Without it, the
+  templates fail on the key the old config file lacks.
+
 ## System settings
 
 - `Systemeinstellungen` > `Tastatur` > `Beim Drücken der fn-Taste` (Press fn key to):

@@ -1,0 +1,20 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") (not .ephemeral) -}}
+#!/bin/sh
+# mise for Intel Macs, where Homebrew would compile it with rust and llvm: mise's own installer,
+# into ~/.local/bin. Runs on every apply until mise is there; script 30 installs the runtimes at
+# the apply after. A firewall that blocks mise.run leaves the Mac without runtimes but doesn't
+# fail the apply.
+set -eu
+
+if command -v mise >/dev/null || [ -x "$HOME/.local/bin/mise" ]; then
+  exit 0
+fi
+
+installer=$(mktemp)
+trap 'rm -f "$installer"' EXIT
+if ! curl -fsSL -o "$installer" https://mise.run; then
+  echo "mise not installed: mise.run is not reachable; the next apply tries again" >&2
+  exit 0
+fi
+sh "$installer" || echo "mise not installed: its download failed; the next apply tries again" >&2
+{{ end -}}

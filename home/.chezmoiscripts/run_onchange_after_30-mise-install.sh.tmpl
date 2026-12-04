@@ -1,5 +1,7 @@
-{{- if and (not .ephemeral) (ne .chezmoi.os "windows") -}}
 {{- $config := printf "dot_config/mise/%s.toml" .person -}}
+{{- $intelMac := and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") -}}
+{{- if and (not .ephemeral) (ne .chezmoi.os "windows") (stat (joinPath .chezmoi.sourceDir $config)) -}}
+{{- if or (not $intelMac) (lookPath "mise") (stat (joinPath .chezmoi.homeDir ".local/bin/mise")) -}}
 #!/bin/bash
 # Installs the runtimes in ~/.config/mise/config.toml, a link to the person's list; runs again when
 # that list changes.
@@ -7,12 +9,12 @@
 set -euo pipefail
 
 [[ -x {{ .homebrewPrefix }}/bin/brew ]] && eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
-{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") }}
-# Intel Macs: mise's own installer, into ~/.local/bin. Homebrew would compile it with rust and llvm.
+{{- if $intelMac }}
+# Intel Macs: mise's own installer put it into ~/.local/bin (script 29).
 export PATH="$HOME/.local/bin:$PATH"
-command -v mise >/dev/null || curl -fsSL https://mise.run | sh
 {{- end }}
 if command -v mise >/dev/null; then
   mise install --yes
 fi
+{{ end -}}
 {{ end -}}

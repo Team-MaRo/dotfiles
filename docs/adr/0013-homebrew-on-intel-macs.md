@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-04
 decision-makers: [D3strukt0r]
 ---
@@ -48,7 +48,7 @@ upgrade job, a mise list per person) on 2026-12-04; the user accepted them.
   (`python.compile = false`).
 - On Intel Macs, mise and starship come from their own installers into `~/.local/bin`
   ([script 10](../../home/.chezmoiscripts/run_after_10-install-starship.sh.tmpl),
-  [script 30](../../home/.chezmoiscripts/run_onchange_after_30-mise-install.sh.tmpl)). They are
+  [script 29](../../home/.chezmoiscripts/run_after_29-install-mise.sh.tmpl)). They are
   in `packages.darwin.notOnIntel` in
   [`packages.yaml`](../../home/.chezmoidata/packages.yaml), which the
   [Brewfile](../../home/dot_config/homebrew/Brewfile.tmpl) leaves out there. uv comes from mise
@@ -68,6 +68,10 @@ upgrade job, a mise list per person) on 2026-12-04; the user accepted them.
 - Good, because apps keep upgrading every day, as on Apple Silicon.
 - Bad, because formulae on Intel stay at the version installed; a newly listed formula, and any
   outdated dependency of it, is compiled.
+- Bad, because small formulae and their dependencies still compile at installation, for a few
+  minutes (`git`, `pinentry-mac` with `gettext`, `libgpg-error`, `pcre2`). Only the long builds
+  (`llvm`, `rust`, `node`, `go`, `cmake`, `python`) are kept off Intel, by taking the runtimes
+  from mise.
 - Bad, because starship has no self-update: upgrading it on Intel means running its installer
   again. mise upgrades itself with `mise self-update`.
 - Bad, because this ends with Homebrew's Intel support. To be revisited when Homebrew stops

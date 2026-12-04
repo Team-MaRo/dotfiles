@@ -1,1 +1,2 @@
-{{ joinPath .chezmoi.sourceDir "dot_config/mise" (printf "%s.toml" .person) }}
+{{- $list := joinPath .chezmoi.sourceDir "dot_config/mise" (printf "%s.toml" .person) -}}
+{{ if stat $list }}{{ $list }}{{ end }}

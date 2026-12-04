@@ -16,11 +16,25 @@ if ! xcode-select -p >/dev/null 2>&1; then
 fi
 
 cd /usr/local
-sudo mkdir -p Homebrew bin etc include lib sbin share opt var/homebrew/locks var/homebrew/linked \
-  Cellar Caskroom Frameworks share/zsh/site-functions
-sudo chown -R "$(whoami)":admin Homebrew bin etc include lib sbin share opt var/homebrew \
-  Cellar Caskroom Frameworks
-git clone https://github.com/Homebrew/brew /usr/local/Homebrew
+# The folders themselves, not their contents: other installers keep files in bin, lib and share.
+folders=(bin etc include lib libexec sbin share var opt share/zsh share/zsh/site-functions
+  var/homebrew var/homebrew/linked Cellar Caskroom Frameworks)
+sudo mkdir -p "${folders[@]}" Homebrew
+sudo chown "$(whoami)":admin "${folders[@]}"
+sudo chmod u+rwx,g+rwx "${folders[@]}"
+sudo chmod go-w share/zsh share/zsh/site-functions
+sudo chown -R "$(whoami)":admin Homebrew
+
+if [[ -d Homebrew/.git ]]; then
+  git -C Homebrew fetch origin
+  git -C Homebrew remote set-head origin --auto
+  git -C Homebrew reset --hard origin/HEAD
+elif [[ -z "$(ls -A Homebrew)" ]]; then
+  git clone https://github.com/Homebrew/brew Homebrew
+else
+  echo "Homebrew not installed: /usr/local/Homebrew is not empty and not a git checkout; move it away, then \`chezmoi apply\` again" >&2
+  exit 1
+fi
 sudo ln -sf /usr/local/Homebrew/bin/brew /usr/local/bin/brew
 {{- end }}
 {{ end -}}
