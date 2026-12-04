@@ -109,6 +109,8 @@ working there around September 2027; what this setup does about it is in
   (`brew autoupdate`, casks only); `brew upgrade --cask` does the same by hand. Before adding a
   formula to the list, check `brew info <formula>` for an Intel build: without one, it and its
   outdated dependencies are compiled.
+- **Formulae that download a prebuilt binary** (`cc-statusline`) are left out of the daily
+  upgrades too, but are safe to upgrade by name: `brew upgrade cc-statusline`.
 - **Runtimes**: `mise upgrade`. **mise** itself: `mise self-update`. **starship**: run its
   installer again, `sh -c "$(curl -fsSL https://starship.rs/install.sh)" -- --yes --bin-dir ~/.local/bin`.
 - **When Homebrew stops working on Intel**: the casks keep running and update themselves where
