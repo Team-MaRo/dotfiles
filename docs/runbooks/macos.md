@@ -15,7 +15,8 @@ quoted as macOS shows them in German, with the English label in parentheses.
 1. Open a new terminal (so `~/.zprofile` puts Homebrew and `~/.local/bin` on the PATH), then run
    `chezmoi apply` a second time. Scripts that need a tool Homebrew installs render empty while
    chezmoi cannot find the tool, and the first apply installs it only after they were rendered.
-2. Log out and back in once, so the U.S. keyboard layout appears in the input menu.
+2. On D3strukt0r's Macs, log out and back in once, so the U.S. keyboard layout appears in the input
+   menu.
 
 ## System settings
 
