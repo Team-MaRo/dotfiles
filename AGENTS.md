@@ -42,7 +42,8 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   purpose, with a comment saying what), no lock files
   ([0011](docs/adr/0011-packages-declared-in-repo.md)). The
   [`sync-packages`](.claude/skills/sync-packages/SKILL.md) skill compares the lists with a machine
-  and updates them.
+  and updates them. Runtimes are in each person's mise list, `home/dot_config/mise/<person>.toml`
+  ([0010](docs/adr/0010-mise-for-runtimes.md)).
 - **A script for one operating system renders empty on the others**
   (`{{ if eq .chezmoi.os "darwin" }}…{{ end }}`); chezmoi skips empty scripts.
 - **Scripts and their preconditions.** A script that needs a tool checks for it in the template

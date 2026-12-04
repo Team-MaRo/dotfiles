@@ -67,7 +67,7 @@ brew bundle cleanup           # installed but not listed (dry run)
 
 In Claude Code, the `sync-packages` skill does the comparison and asks which group each new package belongs to ("I installed obs, update the package list").
 
-Runtime versions are in `~/.config/mise/config.toml` (a symlink into this repo); `mise use -g node@24` changes it in place.
+Runtime versions are in `~/.config/mise/config.toml`, a symlink to your own list in `home/dot_config/mise/`; `mise use -g node@24` changes it in place.
 
 ## Cloud environments
 

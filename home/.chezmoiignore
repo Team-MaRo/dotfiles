@@ -30,8 +30,15 @@
 .config/homebrew
 {{ end }}
 
-{{ if or (ne .person "d3strukt0r") .ephemeral }}
+{{ if .ephemeral }}
 .config/mise
+{{ end }}
+
+{{/* Each person's runtime list; ~/.config/mise/config.toml links to one of them. */}}
+.config/mise/d3strukt0r.toml
+.config/mise/rubynnn.toml
+
+{{ if or (ne .person "d3strukt0r") .ephemeral }}
 .config/nvim
 .docker
 .claude

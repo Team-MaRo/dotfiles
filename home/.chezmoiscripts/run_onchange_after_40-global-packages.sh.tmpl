@@ -2,7 +2,7 @@
 #!/bin/bash
 # Installs the global composer and pnpm packages (home/.chezmoidata/packages.yaml) with the
 # runtimes from mise; runs again when a list or the runtimes change.
-# config.toml: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# dot_config/mise/d3strukt0r.toml: {{ include "dot_config/mise/d3strukt0r.toml" | sha256sum }}
 set -euo pipefail
 
 [[ -x {{ .homebrewPrefix }}/bin/brew ]] && eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"

@@ -111,7 +111,6 @@ packages:
         - pipx
         - sentrux/tap/sentrux
         - symfony-cli/tap/symfony-cli
-        - uv
         # PHP build dependencies: mise compiles PHP from source (vfox-php's README)
         - autoconf
         - bison

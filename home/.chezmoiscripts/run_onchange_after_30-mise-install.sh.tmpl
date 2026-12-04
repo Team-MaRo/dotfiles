@@ -1,7 +1,9 @@
-{{- if and (eq .person "d3strukt0r") (not .ephemeral) (ne .chezmoi.os "windows") -}}
+{{- if and (not .ephemeral) (ne .chezmoi.os "windows") -}}
+{{- $config := printf "dot_config/mise/%s.toml" .person -}}
 #!/bin/bash
-# Installs the runtimes in ~/.config/mise/config.toml; runs again when that file changes.
-# config.toml: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# Installs the runtimes in ~/.config/mise/config.toml, a link to the person's list; runs again when
+# that list changes.
+# {{ $config }}: {{ include $config | sha256sum }}
 set -euo pipefail
 
 [[ -x {{ .homebrewPrefix }}/bin/brew ]] && eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"

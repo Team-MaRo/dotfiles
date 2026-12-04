@@ -82,7 +82,8 @@ window, an account or a licence, which stay manual steps (chapter 7).
   operating system and group), rendered into `~/.config/homebrew/Brewfile` on macOS and installed
   by the scripts in [`home/.chezmoiscripts/`](../home/.chezmoiscripts)
   ([0011](adr/0011-packages-declared-in-repo.md)).
-- **Runtimes**: [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml)
+- **Runtimes**: one list per person in [`home/dot_config/mise/`](../home/dot_config/mise);
+  `~/.config/mise/config.toml` links to the person's list
   ([0010](adr/0010-mise-for-runtimes.md)).
 - **Coding agents**: Claude Code's global instructions and settings in
   [`home/dot_claude/`](../home/dot_claude), OpenCode's in

@@ -1,6 +1,6 @@
 ---
 name: sync-packages
-description: Keep this dotfiles repo's package lists (home/.chezmoidata/packages.yaml, ~/.config/mise/config.toml, the global composer and pnpm lists) in sync with what is actually installed on the machine. Use it whenever the user says they installed or removed an app, CLI tool, cask, App Store app, runtime or global package, asks to update, sync, clean up or check the package list or Brewfile, wonders what is installed but not listed (or listed but missing), or asks why `brew bundle check` / `brew bundle cleanup` reports something, even if they don't name the file.
+description: Keep this dotfiles repo's package lists (home/.chezmoidata/packages.yaml, the person's mise list, the global composer and pnpm lists) in sync with what is actually installed on the machine. Use it whenever the user says they installed or removed an app, CLI tool, cask, App Store app, runtime or global package, asks to update, sync, clean up or check the package list or Brewfile, wonders what is installed but not listed (or listed but missing), or asks why `brew bundle check` / `brew bundle cleanup` reports something, even if they don't name the file.
 ---
 
 # Sync the package lists with the machine
@@ -21,8 +21,8 @@ The decisions behind this are in `docs/adr/0011-packages-declared-in-repo.md` an
   sits in another group (for example Rubynnn's) is not "missing" here.
 - `~/.config/homebrew/Brewfile` is generated from the YAML; `HOMEBREW_BUNDLE_FILE` points at it.
   Never edit it, it is overwritten on the next `chezmoi apply`.
-- `~/.config/mise/config.toml` is a symlink into the repo; `mise use -g <tool>@<version>` edits it
-  in place.
+- `~/.config/mise/config.toml` is a symlink to the person's list, `home/dot_config/mise/<person>.toml`;
+  `mise use -g <tool>@<version>` edits it in place.
 - `packages.darwin.notOnIntel` names formulae an Intel Mac gets from their own installers instead
   of Homebrew; they are not missing there.
 

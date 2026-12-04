@@ -33,8 +33,11 @@ How should language runtimes be installed and switched?
 Chosen option: "mise for node, PHP, Python and pnpm", the user's choice on 2026-12-01, for one
 tool and one configuration for every runtime.
 
-- [`home/dot_config/mise/config.toml`](../../home/dot_config/mise/config.toml) lists the global
-  versions. It is a symlink into the repository, and `mise use -g` writes through it (tested
+- Each person has a list of global versions in
+  [`home/dot_config/mise/`](../../home/dot_config/mise) (`d3strukt0r.toml`, `rubynnn.toml`, changed
+  on 2026-12-04 from one shared file, because PHP compiles from source and the people use
+  different runtimes). `~/.config/mise/config.toml` is a chezmoi `symlink_` entry pointing at the
+  person's list. It is a symlink into the repository, and `mise use -g` writes through it (tested
   2026-12-01), so a change made with mise lands in the repository.
 - mise compiles PHP from source through its `vfox-php` plugin, which also installs Composer. Its
   build dependencies are in the Homebrew list ([0011](0011-packages-declared-in-repo.md)). The
