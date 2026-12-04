@@ -16,15 +16,15 @@ Install the 1Password app and sign in, then turn on its CLI integration (Setting
 macOS / Linux:
 
 ```sh
-git clone https://github.com/Team-MaRo/dotfiles.git ~/Projects/dotfiles
-~/Projects/dotfiles/install.sh
+git clone https://github.com/Team-MaRo/dotfiles.git ~/.dotfiles
+~/.dotfiles/install.sh
 ```
 
 Windows (PowerShell or `cmd`):
 
 ```powershell
-git clone https://github.com/Team-MaRo/dotfiles.git $HOME\Projects\dotfiles
-~\Projects\dotfiles\install.bat
+git clone https://github.com/Team-MaRo/dotfiles.git $HOME\.dotfiles
+~\.dotfiles\install.bat
 ```
 
 Without git, run the installer straight from GitHub:
