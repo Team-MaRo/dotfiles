@@ -38,6 +38,10 @@ quoted as macOS shows them in German, with the English label in parentheses.
 
 ### Every Mac
 
+- **git identity**: set in
+  [`profile.tmpl`](../../home/dot_config/private_git/profile.tmpl) per person, not in an app.
+  `~/.gitconfig` is a link to the shared file in this repository, so a name or email set through
+  Fork's settings or `git config --global` would land there for everyone.
 - **The Unarchiver**: `Einstellungen` > `Änderungsdatum des neu erstellten Ordners` (Modification
   date of created folder): `Änderungsdatum der Archivdatei` (Modification date of the archive).
   Not scripted, because its preference file only exists once a setting was changed: after
