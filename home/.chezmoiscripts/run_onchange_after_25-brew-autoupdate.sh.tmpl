@@ -5,7 +5,7 @@
 # restarts the job with the new options.
 set -euo pipefail
 
-eval "$(/opt/homebrew/bin/brew shellenv bash)"
+eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
 
 # Homebrew only runs commands from third-party taps once they are trusted.
 brew trust --command domt4/autoupdate/autoupdate

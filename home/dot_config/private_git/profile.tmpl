@@ -10,7 +10,7 @@
 {{-   if eq .chezmoi.os "darwin" }}
 [gpg]
 	# Homebrew's gpg; GPG Suite installs a second one in /usr/local/bin.
-	program = /opt/homebrew/bin/gpg
+	program = {{ .homebrewPrefix }}/bin/gpg
 {{-   end }}
 {{- end }}
 {{- if and (eq .chezmoi.os "darwin") (stat "/Applications/Beyond Compare.app") }}

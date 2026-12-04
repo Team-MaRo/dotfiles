@@ -1,10 +1,13 @@
 typeset -U path fpath
 
-if [[ -x /opt/homebrew/bin/brew ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
-fi
+# Homebrew's default prefixes: Apple Silicon, Intel, Linux.
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  if [[ -x $_brew ]]; then
+    eval "$($_brew shellenv zsh)"
+    break
+  fi
+done
+unset _brew
 if [[ -n $HOMEBREW_PREFIX ]]; then
   # Generated from home/.chezmoidata/packages.yaml; plain `brew bundle check` and
   # `brew bundle cleanup` use it.

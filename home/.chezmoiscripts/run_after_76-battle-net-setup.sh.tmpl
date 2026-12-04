@@ -6,7 +6,7 @@ set -euo pipefail
 
 [[ -d /Applications/Battle.net.app ]] && exit 0
 
-for setup in /opt/homebrew/Caskroom/battle-net/*/Battle.net-Setup.app; do
+for setup in {{ .homebrewPrefix }}/Caskroom/battle-net/*/Battle.net-Setup.app; do
   if [[ -d $setup ]]; then
     open "$setup"
   fi

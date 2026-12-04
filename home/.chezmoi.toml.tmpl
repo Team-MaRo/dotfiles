@@ -33,6 +33,14 @@
 
 {{- $steamdeck := and (eq .chezmoi.os "linux") (hasKey .chezmoi "osRelease") (eq (get .chezmoi.osRelease "id") "steamos") -}}
 {{- $wsl := and (eq .chezmoi.os "linux") (hasKey .chezmoi "kernel") (contains "microsoft" (lower (get .chezmoi.kernel "osrelease"))) -}}
+{{- $homebrewPrefix := "" -}}
+{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") -}}
+{{-   $homebrewPrefix = "/opt/homebrew" -}}
+{{- else if eq .chezmoi.os "darwin" -}}
+{{-   $homebrewPrefix = "/usr/local" -}}
+{{- else if eq .chezmoi.os "linux" -}}
+{{-   $homebrewPrefix = "/home/linuxbrew/.linuxbrew" -}}
+{{- end -}}
 
 sourceDir = {{ .chezmoi.workingTree | quote }}
 {{- if ne .chezmoi.os "windows" }}
@@ -51,3 +59,4 @@ mode = "symlink"
   ephemeral = {{ $ephemeral }}
   steamdeck = {{ $steamdeck }}
   wsl = {{ $wsl }}
+  homebrewPrefix = {{ $homebrewPrefix | quote }}

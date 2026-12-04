@@ -1,9 +1,9 @@
-{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (stat "/opt/homebrew/opt/asimov") -}}
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (stat (joinPath .homebrewPrefix "opt/asimov")) -}}
 #!/bin/bash
 # Keeps project dependencies out of Time Machine backups (asimov's daily scan). asimov
 # runs as the user, as its README says: under sudo, Homebrew would take root ownership of its keg
 # and the daily upgrade would fail on it.
 set -euo pipefail
 
-/opt/homebrew/bin/brew services start asimov
+{{ .homebrewPrefix }}/bin/brew services start asimov
 {{ end -}}

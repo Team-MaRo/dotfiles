@@ -6,7 +6,7 @@
 set -euo pipefail
 
 [[ -x "$HOME/.local/bin/iwf" ]] && exit 0
-eval "$(/opt/homebrew/bin/brew shellenv bash)"
+eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
 
 repo=ssh://git@git.iwf.io/docker/iwf-local-dev.git
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new"

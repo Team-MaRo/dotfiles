@@ -3,7 +3,7 @@
 # Installs Homebrew with its own installer, before anything installs packages from it.
 set -euo pipefail
 
-if [[ ! -x /opt/homebrew/bin/brew ]]; then
+if [[ ! -x {{ .homebrewPrefix }}/bin/brew ]]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 {{ end -}}

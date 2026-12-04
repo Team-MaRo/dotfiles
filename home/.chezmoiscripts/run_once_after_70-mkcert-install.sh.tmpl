@@ -3,6 +3,6 @@
 # Adds mkcert's local certificate authority to the system keychain.
 set -euo pipefail
 
-eval "$(/opt/homebrew/bin/brew shellenv bash)"
+eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
 mkcert -install
 {{ end -}}

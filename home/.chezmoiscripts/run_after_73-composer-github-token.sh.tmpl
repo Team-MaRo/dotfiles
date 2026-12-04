@@ -4,7 +4,7 @@
 # until gh is logged in and the token is stored.
 set -euo pipefail
 
-eval "$(/opt/homebrew/bin/brew shellenv bash)"
+eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
 command -v mise >/dev/null || exit 0
 # Composer comes with mise's PHP, which may not be built yet.
 mise which composer >/dev/null 2>&1 || exit 0

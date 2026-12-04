@@ -148,7 +148,8 @@ What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.m
 ## 8. Cross-cutting concepts
 
 - **Profile data**: `person`, `work`, `gui`, `ephemeral`, `steamdeck`, `wsl`. Templates branch on
-  these, never on a hostname ([0003](adr/0003-one-repo-profile-by-hostname.md)).
+  these, never on a hostname ([0003](adr/0003-one-repo-profile-by-hostname.md)). Next to them,
+  `homebrewPrefix`, derived from the operating system and the chip.
 - **Links and generated files**: plain files are linked, machine-specific parts go into small
   generated files ([0004](adr/0004-symlinks-into-the-repo.md)).
 - **Secrets and private details**: looked up in 1Password at apply time, guarded by the profile

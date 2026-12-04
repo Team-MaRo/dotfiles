@@ -1,9 +1,9 @@
-{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (stat "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk") -}}
+{{- if and (eq .chezmoi.os "darwin") (eq .person "d3strukt0r") (not .ephemeral) (stat (joinPath .homebrewPrefix "opt/openjdk/libexec/openjdk.jdk")) -}}
 #!/bin/bash
 # Lets macOS' Java wrappers (/usr/bin/java, /usr/libexec/java_home) find Homebrew's openjdk.
 set -euo pipefail
 
-jdk=/opt/homebrew/opt/openjdk/libexec/openjdk.jdk
+jdk={{ .homebrewPrefix }}/opt/openjdk/libexec/openjdk.jdk
 link=/Library/Java/JavaVirtualMachines/openjdk.jdk
 if [[ "$(readlink "$link")" != "$jdk" ]]; then
   sudo mkdir -p "$(dirname "$link")"

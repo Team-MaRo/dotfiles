@@ -29,8 +29,11 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
 - **A file an app writes state into** (Docker's `config.json`) gets a `modify_` template that sets
   only the keys we care about and keeps the rest.
 - **Templates branch on the profile** (`.person`, `.work`, `.gui`, `.ephemeral`, `.steamdeck`,
-  `.wsl`, `.chezmoi.os`), never on a hostname
+  `.wsl`, `.chezmoi.os`, `.chezmoi.arch`), never on a hostname
   ([0003](docs/adr/0003-one-repo-profile-by-hostname.md)).
+- **Homebrew's prefix** comes from `.homebrewPrefix` (`/opt/homebrew` on Apple Silicon,
+  `/usr/local` on Intel), computed in `home/.chezmoi.toml.tmpl`; no template writes the path
+  itself. The plain `path.zsh` checks Homebrew's default locations instead.
 - **Secret lookups and package scripts are guarded with `not .ephemeral`**
   ([0006](docs/adr/0006-ephemeral-profile.md)); a 1Password lookup also with `lookPath "op"` and
   the account name ([0012](docs/adr/0012-private-details-from-1password.md)).
