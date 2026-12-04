@@ -1,6 +1,6 @@
 {{- /* npmrc's profile for IWF's Verdaccio registry. The token is the work account's 1Password
        item "GitLab IWF | Verdaccio" in the Employee vault. */ -}}
-{{- if lookPath "op" -}}
+{{- if and .work (not .ephemeral) (lookPath "op") -}}
 registry=https://npm.iwf.io
 //npm.iwf.io/:_authToken={{ onepasswordRead "op://Employee/j5ksxu77tnmagyvu2eevy4kvhq/credential" "iwfwebsolutions.1password.com" }}
 {{ end -}}
