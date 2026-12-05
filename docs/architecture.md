@@ -193,7 +193,8 @@ What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.m
 | Risk | Record |
 |---|---|
 | A generated file edited by hand is overwritten at the next apply | [0004](adr/0004-symlinks-into-the-repo.md) |
-| On a Windows machine without Developer Mode, chezmoi runs only from an elevated shell, and everything it starts (winget, mise) runs with administrator rights | [0014](adr/0014-symlinks-on-windows.md) |
+| On a Windows machine without Developer Mode, chezmoi links only from an elevated shell, and everything it starts (winget, mise) runs with administrator rights | [0014](adr/0014-symlinks-on-windows.md) |
+| A Windows machine without Developer Mode gets copies when its first `chezmoi init` runs from a normal shell | [0014](adr/0014-symlinks-on-windows.md) |
 | A personal fork far behind gives codespaces an old configuration | [0007](adr/0007-org-repo-personal-forks.md) |
 | The Copilot cloud agent's firewall can block get.chezmoi.io | [0006](adr/0006-ephemeral-profile.md) |
 | Hostnames of every machine are public | [0003](adr/0003-one-repo-profile-by-hostname.md) |
