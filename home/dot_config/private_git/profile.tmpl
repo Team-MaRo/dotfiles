@@ -18,6 +18,12 @@
 	name = Rubynnn
 	email = github@robines.space
 {{- end }}
+{{- if eq .chezmoi.os "windows" }}
+[core]
+	# Windows' OpenSSH, which reaches 1Password's agent; Git's bundled ssh does not.
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+	longpaths = true
+{{- end }}
 {{- if and (eq .chezmoi.os "darwin") (stat "/Applications/Beyond Compare.app") }}
 [diff]
 	tool = beyondcompare
