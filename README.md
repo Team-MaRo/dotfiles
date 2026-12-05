@@ -49,7 +49,7 @@ On a Mac, the steps before and after the installer that stay manual (disk format
 
 ## Day to day
 
-On macOS and Linux most files in `$HOME` are symlinks into this repo: edit them in place and commit. The few generated files (from templates, such as `~/.config/git/profile` or `~/.ssh/config.d/hosts`) are copies; change their source in `home/` or the 1Password item they read, then run `chezmoi apply`. `chezmoi diff` and `chezmoi apply` ask 1Password on every run, so the app has to be unlocked.
+Most files in `$HOME` are symlinks into this repo (on Windows with Developer Mode, see [docs/runbooks/windows.md](docs/runbooks/windows.md)): edit them in place and commit. The few generated files (from templates, such as `~/.config/git/profile` or `~/.ssh/config.d/hosts`) are copies; change their source in `home/` or the 1Password item they read, then run `chezmoi apply`. `chezmoi diff` and `chezmoi apply` ask 1Password on every run, so the app has to be unlocked.
 
 ```sh
 chezmoi diff      # what would change
