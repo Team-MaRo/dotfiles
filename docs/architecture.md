@@ -66,9 +66,13 @@ window, an account or a licence, which stay manual steps (chapter 7).
   [`home/dot_config/zsh/functions/`](../home/dot_config/zsh/functions), plugins listed in
   [`home/dot_zsh_plugins.txt`](../home/dot_zsh_plugins.txt) for antidote
   ([0008](adr/0008-zsh-without-framework.md)).
+- **PowerShell** (Windows): [`home/dot_config/powershell/profile.ps1`](../home/dot_config/powershell/profile.ps1),
+  loaded by PowerShell 7's own profile in the Documents folder, which a
+  [script](../home/.chezmoiscripts/run_onchange_after_15-powershell-profile.ps1.tmpl) writes.
 - **Prompt**: [`home/dot_config/starship.toml`](../home/dot_config/starship.toml)
   ([0009](adr/0009-starship-prompt.md)); starship itself from Homebrew on Apple Silicon Macs,
-  from its own installer on Intel Macs and Linux ([0013](adr/0013-homebrew-on-intel-macs.md)).
+  from its own installer on Intel Macs and Linux ([0013](adr/0013-homebrew-on-intel-macs.md)),
+  from winget on Windows.
 - **git**: [`home/dot_gitconfig`](../home/dot_gitconfig) (shared settings, and the work identity
   through `includeIf` for remotes on git.iwf.io, from
   [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated

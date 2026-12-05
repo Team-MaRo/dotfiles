@@ -34,6 +34,10 @@
 .config/winget
 {{ end }}
 
+{{ if ne .chezmoi.os "windows" }}
+.config/powershell
+{{ end }}
+
 {{ if .ephemeral }}
 .config/mise
 {{ end }}
