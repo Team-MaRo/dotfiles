@@ -1,0 +1,27 @@
+{{- $groups := list "common" .person -}}
+{{- if .work }}{{ $groups = append $groups "work" }}{{ end -}}
+{{- range .groups -}}
+{{-   if not (hasKey $.packages.windows .) -}}
+{{-     fail (printf "host group %q is not in packages.windows in home/.chezmoidata/packages.yaml" .) -}}
+{{-   end -}}
+{{- end -}}
+{{- $groups = concat $groups .groups -}}
+{{- $winget := list -}}
+{{- $msstore := list -}}
+{{- range $groups -}}
+{{-   $group := dig . dict $.packages.windows -}}
+{{-   range dig "winget" list $group -}}
+{{-     $winget = append $winget (dict "PackageIdentifier" .) -}}
+{{-   end -}}
+{{-   range dig "msstore" dict $group | values | sortAlpha -}}
+{{-     $msstore = append $msstore (dict "PackageIdentifier" .) -}}
+{{-   end -}}
+{{- end -}}
+{{- $sources := list -}}
+{{- if $winget -}}
+{{-   $sources = append $sources (dict "SourceDetails" (dict "Argument" "https://cdn.winget.microsoft.com/cache" "Identifier" "Microsoft.Winget.Source_8wekyb3d8bbwe" "Name" "winget" "Type" "Microsoft.PreIndexed.Package") "Packages" $winget) -}}
+{{- end -}}
+{{- if $msstore -}}
+{{-   $sources = append $sources (dict "SourceDetails" (dict "Argument" "https://storeedgefd.dsx.mp.microsoft.com/v9.0" "Identifier" "StoreEdgeFD" "Name" "msstore" "Type" "Microsoft.Rest") "Packages" $msstore) -}}
+{{- end -}}
+{{ dict "$schema" "https://aka.ms/winget-packages.schema.2.0.json" "Sources" $sources | toPrettyJson }}

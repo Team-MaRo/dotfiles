@@ -1,0 +1,8 @@
+{{- if and (eq .chezmoi.os "windows") (not .ephemeral) -}}
+# Installs what ~/.config/winget/packages.json lists; runs again when its content changes.
+# Only installs what is missing: upgrades are `winget upgrade` or the apps' own updaters.
+# packages.json: {{ includeTemplate "dot_config/winget/packages.json.tmpl" . | sha256sum }}
+winget import --import-file "$HOME\.config\winget\packages.json" --no-upgrade --ignore-unavailable `
+  --accept-package-agreements --accept-source-agreements
+exit $LASTEXITCODE
+{{ end -}}
