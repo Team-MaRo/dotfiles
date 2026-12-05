@@ -1,0 +1,8 @@
+{{- $config := printf "dot_config/mise/%s.toml" .person -}}
+{{- if and (eq .chezmoi.os "windows") (not .ephemeral) .symlinks (stat (joinPath .chezmoi.sourceDir $config)) (lookPath "mise") -}}
+# Installs the runtimes in ~/.config/mise/config.toml, a link to the person's list; runs again when
+# that list changes.
+# {{ $config }}: {{ include $config | sha256sum }}
+mise install --yes
+exit $LASTEXITCODE
+{{ end -}}
