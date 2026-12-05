@@ -72,7 +72,9 @@ window, an account or a licence, which stay manual steps (chapter 7).
 - **Prompt**: [`home/dot_config/starship.toml`](../home/dot_config/starship.toml)
   ([0009](adr/0009-starship-prompt.md)); starship itself from Homebrew on Apple Silicon Macs,
   from its own installer on Intel Macs and Linux ([0013](adr/0013-homebrew-on-intel-macs.md)),
-  from winget on Windows.
+  from winget on Windows. PowerShell reads a variant generated from it,
+  [`starship-pwsh.toml`](../home/dot_config/starship-pwsh.toml.tmpl), with the exit code and the
+  duration on the left.
 - **git**: [`home/dot_gitconfig`](../home/dot_gitconfig) (shared settings, and the work identity
   through `includeIf` for remotes on git.iwf.io, from
   [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated

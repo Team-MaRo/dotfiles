@@ -35,6 +35,11 @@ Chosen option: "starship", recommended by Claude on 2026-12-01 and accepted.
 - Good, because one `starship.toml` serves every shell on every operating system.
 - Bad, because there is no equivalent of powerlevel10k's instant prompt; the first prompt waits
   for starship.
+- Bad, because starship draws no right prompt in PowerShell (its documentation, checked
+  2026-12-05), which Oh My Posh did. PowerShell reads a variant generated from `starship.toml`
+  that shows the exit code and the duration of slow commands on the left; the rest of the right
+  side does not appear there (the user's choice, 2026-12-05, so that other shells keep their
+  prompt).
 - Bad, because starship reads the git status on every prompt, where powerlevel10k did it in the
   background: measured on 2026-12-01 with starship 1.27.0, a prompt took about 10 ms outside a
   repository and about 40 ms inside one (`git_status` and `directory`, from `starship timings`).
