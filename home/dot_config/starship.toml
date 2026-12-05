@@ -44,6 +44,7 @@ format = "[ $symbol]($style)"
 
 [os.symbols]
 Macos = ""
+Windows = ""
 
 [username]
 style_user = "fg:180 bg:bg"
@@ -111,6 +112,7 @@ format = "[ $number$symbol ]($style)[](fg:sep bg:bg)"
 
 [custom.venv]
 description = "The active venv, named after its project folder when the venv folder has a generic name"
+os = "unix"
 when = 'test -n "$VIRTUAL_ENV"'
 shell = ["sh"]
 command = 'name=${VIRTUAL_ENV##*/}; case $name in .venv|venv|env|virtualenv) name=${VIRTUAL_ENV%/*}; name=${name##*/} ;; esac; printf %s "$name"'

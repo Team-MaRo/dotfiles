@@ -1,0 +1,8 @@
+{{- if eq .chezmoi.os "windows" -}}
+# Makes PowerShell 7 load ~/.config/powershell/profile.ps1. Its own profile is in the Documents
+# folder, which OneDrive can move and Windows names per language, so chezmoi cannot manage it as a
+# file.
+$profileDir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell'
+New-Item -ItemType Directory -Force $profileDir | Out-Null
+Set-Content (Join-Path $profileDir 'profile.ps1') '. "$HOME\.config\powershell\profile.ps1"'
+{{ end -}}
