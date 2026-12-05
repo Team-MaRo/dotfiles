@@ -346,7 +346,6 @@ packages:
     # The devices at Rubynnn's desk.
     rubynnnDesk:
       winget:
-        - Asus.ArmouryCrate
         - Elgato.StreamDeck
         - Logitech.GHUB
 
