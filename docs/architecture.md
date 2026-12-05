@@ -150,7 +150,8 @@ Machines not in the host map on 2026-12-05, to be added when they are set up: Ma
 gaming PC, Windows laptop, Linux gaming PC and Steam Deck; Robine's Windows laptop. The Raspberry
 Pis (Pi-hole, Home Assistant, OctoPrint) are set up by hand and are outside this repository.
 
-What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.md).
+What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.md); a Windows PC:
+[docs/runbooks/windows.md](runbooks/windows.md).
 
 ## 8. Cross-cutting concepts
 

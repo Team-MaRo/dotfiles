@@ -1,0 +1,75 @@
+# Windows: manual steps
+
+What a Windows PC needs beyond the installer: settings and apps that have no command line, no
+winget package, or whose setup is bound to an account or licence. Everything else is applied by
+chezmoi, through the scripts in [`home/.chezmoiscripts/`](../../home/.chezmoiscripts). UI labels
+are quoted as Windows shows them in German, with the English label in parentheses.
+
+## Before the installer
+
+1. **1Password**: install it (`winget install --id AgileBits.1Password --exact`), sign in, and
+   turn on `Einstellungen` > `Entwickler` > `SSH-Agent verwenden` (Settings > Developer > Use the
+   SSH agent). The Windows service "OpenSSH Authentication Agent" stays disabled; 1Password's
+   agent replaces it.
+2. **Developer Mode**: `Einstellungen` > `System` > `Erweitert` > `Für Entwickler` >
+   `Entwicklermodus` (Settings > System > Advanced > For developers > Developer Mode): on. Leave
+   `Geräteportal` (Device Portal) and `Geräteerkennung` (Device Discovery) off. chezmoi then links
+   files from a normal terminal; without it, run every chezmoi command from an elevated one
+   ([0014](../adr/0014-symlinks-on-windows.md)).
+3. **git**: `winget install --id Git.Git --exact`, then the installer as in the
+   [README](../../README.md), from a new terminal.
+
+## After the installer
+
+1. Open a new terminal, so the PATH from winget (mise, starship) and the PowerShell profile take
+   effect, then run `chezmoi apply` a second time. The runtime script renders empty while chezmoi
+   cannot find mise, and the first apply installs it only after the scripts were rendered.
+2. Delete an older PowerShell profile that sets a prompt (`Microsoft.PowerShell_profile.ps1` in
+   `Dokumente\PowerShell`, e.g. with Oh My Posh): it runs after the profile from this repository
+   and overrides starship.
+3. **GitHub CLI**: `gh auth login`, and choose SSH for git, so pushes keep going through
+   1Password.
+
+## After pulling changes
+
+- A change to [`home/.chezmoi.toml.tmpl`](../../home/.chezmoi.toml.tmpl) needs `chezmoi init`
+  before `chezmoi apply`. Without Developer Mode, run it from an elevated terminal: the template
+  stops with an error rather than switch the machine to copies.
+
+## Upgrades
+
+- Apps: `winget upgrade --all`, or their own updaters; there is no schedule as on macOS.
+- Runtimes: `mise upgrade`. mise and starship themselves come from winget.
+
+## Terminal
+
+- **Font**: starship's icons need a Nerd Font, which has no winget package. Install MesloLGM Nerd
+  Font from https://www.nerdfonts.com/font-downloads, then in Windows Terminal `Einstellungen` >
+  `Standardwerte` > `Darstellung` > `Schriftart` (Settings > Defaults > Appearance > Font face):
+  `MesloLGM Nerd Font`.
+
+## Apps
+
+### Every Windows PC
+
+- **git identity**: set in
+  [`profile.tmpl`](../../home/dot_config/private_git/profile.tmpl) per person, not in an app or
+  with `git config --global`, as tutorials and VS Code suggest. `~/.gitconfig` is a link to the
+  shared file in this repository, so a name, email or editor set there would land there for
+  everyone.
+- **Microsoft 365** (Word, Excel, PowerPoint): install from https://www.microsoft365.com with the
+  account. winget's `Microsoft.Office` is the enterprise edition.
+
+### Robine's PC
+
+- **Adobe apps** (Photoshop, Illustrator, Premiere Pro, After Effects, Acrobat): install from the
+  Creative Cloud app.
+- **Cinema 4D**: install from the Maxon App.
+- **Armoury Crate**: install with ASUS's tool from the motherboard's support page. winget's
+  package only starts that tool and does not recognise the installed app, so every import would
+  start it again.
+- **Corsair iCUE**: Corsair's installer; the winget package did not install a working app (2024).
+- From their vendors' download pages: DaVinci Resolve, FL Studio, PaintTool SAI, VERO, BERNINA
+  Creator 9, AEJuice Pack Manager, NVIDIA App, Samsung Magician, the drivers for the Canon G6050
+  printer and the ASUS PCE-AXE58BT adapter.
+- **Wallpaper Engine** and games: from Steam, Epic Games and the other launchers.
