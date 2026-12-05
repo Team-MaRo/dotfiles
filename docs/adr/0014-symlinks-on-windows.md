@@ -54,7 +54,9 @@ diagnostics only run with Device Discovery and Device Portal, which are separate
 
 - Good, because chezmoi, winget and mise run from a normal terminal, without administrator rights.
 - Good, because a Windows machine without Developer Mode can still link from an elevated shell,
-  and never falls back to copies unnoticed.
+  and a machine that links never falls back to copies unnoticed.
+- Bad, because the first `chezmoi init` on a machine without Developer Mode, run from a normal
+  shell, writes copies without a warning: the guard only knows a machine that already links.
 - Bad, because Developer Mode also lets Windows install app packages from loose files and unknown
   sources, which Windows warns about when it is turned on.
 
