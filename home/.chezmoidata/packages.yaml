@@ -282,6 +282,7 @@ packages:
         - flux.flux
         - Fork.Fork
         - Git.Git
+        - GitHub.cli
         - GodotEngine.GodotEngine.Mono
         - HandBrake.HandBrake
         - jdx.mise
