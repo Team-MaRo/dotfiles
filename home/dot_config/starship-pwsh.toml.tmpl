@@ -1,0 +1,14 @@
+{{- /* starship draws no right prompt in PowerShell: this variant of starship.toml shows the exit
+       code and the duration of slow commands at the end of the left side. */ -}}
+{{- $config := include "dot_config/starship.toml" -}}
+{{- range $change := list
+      (list "$git_commit\\\n" "$git_commit\\\n$status\\\n$cmd_duration\\\n")
+      (list `format = "[ ($common_meaning$signal_name$maybe_int )$symbol ]($style)[](fg:sep bg:bg)"` `format = "[ ](fg:sep bg:bg)[($common_meaning$signal_name$maybe_int )$symbol ]($style)"`)
+      (list `format = "[ took $duration  ]($style)[](fg:sep bg:bg)"` `format = "[ ](fg:sep bg:bg)[took $duration  ]($style)"`)
+-}}
+{{-   if not (contains (index $change 0) $config) -}}
+{{-     fail (printf "starship.toml no longer contains %q; update starship-pwsh.toml.tmpl" (index $change 0)) -}}
+{{-   end -}}
+{{-   $config = replace (index $change 0) (index $change 1) $config -}}
+{{- end -}}
+{{ $config }}

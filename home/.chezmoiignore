@@ -36,6 +36,7 @@
 
 {{ if ne .chezmoi.os "windows" }}
 .config/powershell
+.config/starship-pwsh.toml
 {{ end }}
 
 {{ if .ephemeral }}
