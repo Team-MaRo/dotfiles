@@ -267,10 +267,88 @@ packages:
     # Every Windows PC.
     common:
       winget:
+        - 7zip.7zip
+        - AgileBits.1Password
+        - Anthropic.Claude
+        - Anthropic.ClaudeCode
+        - Autodesk.Fusion
+        - Bambulab.Bambustudio
+        - Brave.Brave
+        - Canonical.Ubuntu
+        - Canva.Affinity
+        - Discord.Discord
+        - Docker.DockerDesktop
+        - Figma.Figma
+        - flux.flux
+        - Fork.Fork
         - Git.Git
+        - GodotEngine.GodotEngine.Mono
+        - HandBrake.HandBrake
         - jdx.mise
+        - LocalSend.LocalSend
         - Microsoft.PowerShell
+        - Microsoft.PowerToys
+        - Microsoft.VisualStudioCode
+        - Microsoft.WSL
+        - Notion.Notion
+        - OBSProject.OBSStudio
+        - OpenSCAD.OpenSCAD
+        - OpenWhisperSystems.Signal
+        - Proton.ProtonVPN
+        - Skillbrains.Lightshot
         - Starship.Starship
+        - T3Tools.T3Code
+        - Ultimaker.Cura
+        - VideoLAN.VLC
+        - Zoom.Zoom
+      msstore:
+        JW Library: 9WZDNCRFJ3B4
+        WhatsApp: 9NKSQGP7F2NH
+
+    robine:
+      winget:
+        - Apple.iTunes
+        - Audacity.Audacity
+        - BlenderFoundation.Blender
+        - DeepL.DeepL
+        - eTeks.SweetHome3D
+        - Framer.Framer
+        - Google.Chrome
+        - Grammarly.Grammarly
+        - Huawei.HiSuite
+        - Logitech.OptionsPlus
+        - Maxon.MaxonApp
+        - Microsoft.Teams
+        - Mozilla.Firefox
+        - Natron.Natron
+        - NVAccess.NVDA
+        - Wacom.WacomTabletDriver
+      msstore:
+        Adobe Creative Cloud: XPDLPKWG9SW2WD
+        CLIP STUDIO PAINT: XPDP32QDDFL4PK
+        Hue Essentials: 9NLRL58VZCK9
+        One Calendar: 9WZDNCRDR0SF
+        One Task: 9NBLGGH2JHRG
+        Spotify: 9NCBCSZSJRSB
+        Widget Launcher: 9WZDNCRDQFBT
+
+    # Host groups, named in the host map.
+    gaming:
+      winget:
+        - Blizzard.BattleNet
+        - DeSmuMETeam.DeSmuME
+        - EpicGames.EpicGamesLauncher
+        - Mojang.MinecraftLauncher
+        - REALiX.HWiNFO
+        - Ubisoft.Connect
+        - Valve.Steam
+
+    # The devices at Robine's desk.
+    robineDesk:
+      winget:
+        - Asus.ArmouryCrate
+        - Elgato.StreamDeck
+        - Logitech.GHUB
 
   # Global packages and Vagrant plugins for Manuele's machines; composer and pnpm run with the
   # runtimes from mise.
