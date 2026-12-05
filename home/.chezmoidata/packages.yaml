@@ -1,6 +1,6 @@
 # Packages per operating system and group. Only what is wanted on purpose goes here; package
 # managers pull in dependencies themselves. Which groups a machine gets is decided by its profile
-# in the install scripts under .chezmoiscripts/ (common always, then the person, then work).
+# (common always, then the person, then work, then the groups its host map entry names).
 
 packages:
   darwin:
@@ -262,6 +262,15 @@ packages:
         App For Team Meetings: 6755708624
         Microsoft Outlook: 985367838
         Sweet Home 3D: 669289700
+
+  windows:
+    # Every Windows PC.
+    common:
+      winget:
+        - Git.Git
+        - jdx.mise
+        - Microsoft.PowerShell
+        - Starship.Starship
 
   # Global packages and Vagrant plugins for Manuele's machines; composer and pnpm run with the
   # runtimes from mise.

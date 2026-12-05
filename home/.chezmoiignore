@@ -30,6 +30,10 @@
 .config/homebrew
 {{ end }}
 
+{{ if or (ne .chezmoi.os "windows") .ephemeral }}
+.config/winget
+{{ end }}
+
 {{ if .ephemeral }}
 .config/mise
 {{ end }}

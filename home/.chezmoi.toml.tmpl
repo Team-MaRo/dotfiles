@@ -19,11 +19,13 @@
 {{- $person := "" -}}
 {{- $work := false -}}
 {{- $gui := false -}}
+{{- $groups := list -}}
 {{- if hasKey $hosts $hostname -}}
 {{-   $host := index $hosts $hostname -}}
 {{-   $person = $host.person -}}
 {{-   $work = $host.work -}}
 {{-   $gui = $host.gui -}}
+{{-   $groups = dig "groups" list $host -}}
 {{- else if and (not $ephemeral) stdinIsATTY -}}
 {{-   $person = promptChoiceOnce . "person" (printf "Who uses %s" $hostname) (list "manuele" "robine") "manuele" -}}
 {{-   $work = promptBoolOnce . "work" "Work machine" false -}}
@@ -63,6 +65,7 @@ mode = "symlink"
   person = {{ $person | quote }}
   work = {{ $work }}
   gui = {{ $gui }}
+  groups = {{ $groups | toJson }}
   ephemeral = {{ $ephemeral }}
   steamdeck = {{ $steamdeck }}
   wsl = {{ $wsl }}

@@ -14,11 +14,14 @@ The decisions behind this are in `docs/adr/0011-packages-declared-in-repo.md` an
 ## Where things live
 
 - `home/.chezmoidata/packages.yaml`: `packages.<os>.<group>` with `taps`, `brews`, `casks`, `mas`
-  (name: App Store id), and the global lists `packages.composer` and `packages.pnpm`.
-- Groups: `common` (every machine of that OS), one per person (`manuele`, `robine`), `work`. A
-  machine gets `common` + its person + `work` when its profile says so. Read the profile with
-  `chezmoi data` (`.person`, `.work`); only those groups describe this machine, so a package that
-  sits in another group (for example Robine's) is not "missing" here.
+  (name: App Store id) on macOS, `winget` (package ids) and `msstore` (name: store id) on
+  Windows, and the global lists `packages.composer` and `packages.pnpm`.
+- Groups: `common` (every machine of that OS), one per person (`manuele`, `robine`), `work`, and
+  host groups such as `gaming`. A machine gets `common` + its person + `work` when its profile
+  says so + the groups in its host map entry. Read the profile with `chezmoi data` (`.person`,
+  `.work`, `.groups`); only those groups describe this machine, so a package that sits in another
+  group (for example Robine's) is not "missing" here. A package only some of a person's machines
+  need goes into a host group, not the person's group.
 - `~/.config/homebrew/Brewfile` is generated from the YAML; `HOMEBREW_BUNDLE_FILE` points at it.
   Never edit it, it is overwritten on the next `chezmoi apply`.
 - `~/.config/mise/config.toml` is a symlink to the person's list, `home/dot_config/mise/<person>.toml`;
@@ -104,6 +107,12 @@ not commit; present a Conventional Commits message such as
 
 ## Other operating systems
 
-The lists for Windows (winget) and Linux (flatpak) follow the same shape once they exist in
-`packages.yaml`. Use the package manager's own read-only commands to compare (`winget list`,
-`flatpak list --app --user`) and the same ask-then-edit flow.
+On Windows, `~/.config/winget/packages.json` is generated from the YAML (never edit it). Compare
+with read-only commands: `winget export -o <file in a temp folder>` lists what winget can
+reinstall, by source, and `winget list` everything, including apps winget does not know. Leave out
+runtimes and libraries that apps pull in (Visual C++ redistributables, .NET runtimes,
+WindowsAppRuntime, UI.Xaml, DirectX, VCLibs) and runtimes that come from mise. Uninstalling is
+`winget uninstall --id <id> --exact`, a command for the user. The same ask-then-edit flow applies.
+
+The list for Linux (flatpak) follows the same shape once it exists in `packages.yaml`; compare
+with `flatpak list --app --user`.

@@ -80,8 +80,9 @@ window, an account or a licence, which stay manual steps (chapter 7).
 - **GPG**: [`home/private_dot_gnupg/`](../home/private_dot_gnupg) (agent with GPG Suite's
   pinentry on macOS, default key, keyserver).
 - **Packages**: [`home/.chezmoidata/packages.yaml`](../home/.chezmoidata/packages.yaml) (per
-  operating system and group), rendered into `~/.config/homebrew/Brewfile` on macOS and installed
-  by the scripts in [`home/.chezmoiscripts/`](../home/.chezmoiscripts)
+  operating system and group), rendered into `~/.config/homebrew/Brewfile` on macOS and
+  `~/.config/winget/packages.json` on Windows, and installed by the scripts in
+  [`home/.chezmoiscripts/`](../home/.chezmoiscripts)
   ([0011](adr/0011-packages-declared-in-repo.md)).
 - **Runtimes**: one list per person in [`home/dot_config/mise/`](../home/dot_config/mise);
   `~/.config/mise/config.toml` links to the person's list
@@ -149,8 +150,8 @@ What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.m
 
 ## 8. Cross-cutting concepts
 
-- **Profile data**: `person`, `work`, `gui`, `ephemeral`, `steamdeck`, `wsl`, `symlinks`.
-  Templates branch on these, never on a hostname
+- **Profile data**: `person`, `work`, `gui`, `groups`, `ephemeral`, `steamdeck`, `wsl`,
+  `symlinks`. Templates branch on these, never on a hostname
   ([0003](adr/0003-one-repo-profile-by-hostname.md)). Next to them, `homebrewPrefix`, derived from
   the operating system and the chip.
 - **Links and generated files**: plain files are linked, machine-specific parts go into small

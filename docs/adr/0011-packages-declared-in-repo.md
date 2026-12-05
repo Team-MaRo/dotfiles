@@ -41,8 +41,11 @@ Chosen option: "one YAML data file", the user's choice on 2026-12-01, because ex
 split into the wanted groups anyway, and one file covers every operating system.
 
 - [`home/.chezmoidata/packages.yaml`](../../home/.chezmoidata/packages.yaml) holds the lists per
-  operating system and group. A machine gets `common`, its person's group and, on work machines,
-  `work`.
+  operating system and group. A machine gets `common`, its person's group, on work machines
+  `work`, and the groups its entry in the host map names (`groups`, e.g. a gaming PC's games),
+  added on 2026-12-05 for apps that only some of a person's machines need. A host group missing
+  for the machine's operating system stops the apply (a typo is never an empty group); `common`,
+  the person's group and `work` may be missing.
 - The lists started from what was installed on request on 2026-12-01 (`brew leaves
   --installed-on-request`, the installed casks and App Store apps), not from an export. Libraries
   appear only where something needs them on purpose, marked as such (PHP's build dependencies,
@@ -58,8 +61,13 @@ split into the wanted groups anyway, and one file covers every operating system.
   minutes ([0010](0010-mise-for-runtimes.md)). `HOMEBREW_BUNDLE_FILE` points at it, so
   `brew bundle check --verbose` shows what is listed but missing, and `brew bundle cleanup` what
   is installed but not listed (dependencies of listed packages excluded).
-- winget and flatpak lists follow the same pattern when the Windows and Steam Deck machines are
-  set up.
+- On Windows, winget only (user's choice, 2026-12-05): chezmoi renders the groups into
+  `~/.config/winget/packages.json`
+  ([template](../../home/dot_config/winget/packages.json.tmpl)) in `winget export`'s format, and a
+  script runs `winget import --no-upgrade` whenever its content changes. Microsoft Store apps are
+  listed by their store id (`msstore`). Upgrades are `winget upgrade` or the apps' own updaters;
+  there is no schedule as on macOS.
+- flatpak lists follow the same pattern when the Steam Deck is set up.
 - Steps no package manager can do (system settings, drivers, hardware) are written down in
   `docs/`.
 
