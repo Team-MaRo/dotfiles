@@ -1,5 +1,9 @@
 $ErrorActionPreference = 'Stop'
 
+# Inherited by the PowerShell that chezmoi starts for its scripts. Without PowerShell 7 that is
+# Windows PowerShell, whose default policy refuses script files.
+$env:PSExecutionPolicyPreference = 'Bypass'
+
 $repo = 'Team-MaRo/dotfiles'
 
 $command = Get-Command chezmoi -ErrorAction SilentlyContinue
