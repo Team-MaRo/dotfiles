@@ -96,6 +96,7 @@ Chosen option: "...", because ...
 - [0006](0006-ephemeral-profile.md) Cloud environments without a terminal or password manager: an ephemeral profile
 - [0007](0007-org-repo-personal-forks.md) GitHub's dotfiles setting only listing own repositories: organisation repository, personal forks (proposed)
 - [0013](0013-homebrew-on-intel-macs.md) Homebrew without Intel builds: casks from Homebrew, runtimes and tools from their vendors
+- [0014](0014-symlinks-on-windows.md) Symlinks on Windows without Developer Mode: detected when chezmoi's config is written, chezmoi run from an elevated shell (proposed)
 
 **Shell and tools** (all proposed)
 

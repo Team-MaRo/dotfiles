@@ -43,8 +43,14 @@
 {{-   $homebrewPrefix = "/home/linuxbrew/.linuxbrew" -}}
 {{- end -}}
 
+{{- /* Windows creates symlinks only with Developer Mode or from an elevated shell. */ -}}
+{{- $symlinks := true -}}
+{{- if eq .chezmoi.os "windows" -}}
+{{-   $symlinks = eq "True" (output "powershell" "-NoProfile" "-Command" "(Get-ItemProperty HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock -ErrorAction SilentlyContinue).AllowDevelopmentWithoutDevLicense -eq 1 -or ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)" | trim) -}}
+{{- end -}}
+
 sourceDir = {{ .chezmoi.workingTree | quote }}
-{{- if ne .chezmoi.os "windows" }}
+{{- if $symlinks }}
 mode = "symlink"
 {{- end }}
 
@@ -60,4 +66,5 @@ mode = "symlink"
   ephemeral = {{ $ephemeral }}
   steamdeck = {{ $steamdeck }}
   wsl = {{ $wsl }}
+  symlinks = {{ $symlinks }}
   homebrewPrefix = {{ $homebrewPrefix | quote }}

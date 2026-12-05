@@ -23,7 +23,7 @@ chapter 10.
 - Cloud environments run the installer without a terminal
   ([0006](adr/0006-ephemeral-profile.md)).
 - Windows creates symlinks only with Developer Mode or administrator rights
-  ([0004](adr/0004-symlinks-into-the-repo.md)).
+  ([0004](adr/0004-symlinks-into-the-repo.md), [0014](adr/0014-symlinks-on-windows.md)).
 
 ## 3. Context and scope
 
@@ -149,9 +149,10 @@ What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.m
 
 ## 8. Cross-cutting concepts
 
-- **Profile data**: `person`, `work`, `gui`, `ephemeral`, `steamdeck`, `wsl`. Templates branch on
-  these, never on a hostname ([0003](adr/0003-one-repo-profile-by-hostname.md)). Next to them,
-  `homebrewPrefix`, derived from the operating system and the chip.
+- **Profile data**: `person`, `work`, `gui`, `ephemeral`, `steamdeck`, `wsl`, `symlinks`.
+  Templates branch on these, never on a hostname
+  ([0003](adr/0003-one-repo-profile-by-hostname.md)). Next to them, `homebrewPrefix`, derived from
+  the operating system and the chip.
 - **Links and generated files**: plain files are linked, machine-specific parts go into small
   generated files ([0004](adr/0004-symlinks-into-the-repo.md)).
 - **Secrets and private details**: looked up in 1Password at apply time, guarded by the profile
@@ -184,7 +185,7 @@ What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.m
 | Risk | Record |
 |---|---|
 | A generated file edited by hand is overwritten at the next apply | [0004](adr/0004-symlinks-into-the-repo.md) |
-| Windows machines get copies until Developer Mode is detected | [0004](adr/0004-symlinks-into-the-repo.md) |
+| A Windows machine without Developer Mode gets copies whenever `chezmoi init` runs outside an elevated shell | [0014](adr/0014-symlinks-on-windows.md) |
 | A personal fork far behind gives codespaces an old configuration | [0007](adr/0007-org-repo-personal-forks.md) |
 | The Copilot cloud agent's firewall can block get.chezmoi.io | [0006](adr/0006-ephemeral-profile.md) |
 | Hostnames of every machine are public | [0003](adr/0003-one-repo-profile-by-hostname.md) |
