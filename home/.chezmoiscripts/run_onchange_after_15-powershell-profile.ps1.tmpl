@@ -4,5 +4,9 @@
 # file.
 $profileDir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell'
 New-Item -ItemType Directory -Force $profileDir | Out-Null
-Set-Content (Join-Path $profileDir 'profile.ps1') '. "$HOME\.config\powershell\profile.ps1"'
+$profileFile = Join-Path $profileDir 'profile.ps1'
+$line = '. "$HOME\.config\powershell\profile.ps1"'
+if (-not ((Test-Path $profileFile) -and (Select-String -Path $profileFile -SimpleMatch $line -Quiet))) {
+    Add-Content $profileFile $line
+}
 {{ end -}}
