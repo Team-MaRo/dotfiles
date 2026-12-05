@@ -50,6 +50,9 @@
 {{- if eq .chezmoi.os "windows" -}}
 {{-   $symlinks = eq "True" (output "powershell" "-NoProfile" "-Command" "(Get-ItemProperty HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock -ErrorAction SilentlyContinue).AllowDevelopmentWithoutDevLicense -eq 1 -or ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)" | trim) -}}
 {{- end -}}
+{{- if and (not $symlinks) (eq (toString .chezmoi.config.mode) "symlink") -}}
+{{-   fail "chezmoi links files on this machine, but this shell cannot create symlinks: turn on Developer Mode or run it from an elevated terminal (docs/adr/0014-symlinks-on-windows.md)" -}}
+{{- end -}}
 
 sourceDir = {{ .chezmoi.workingTree | quote }}
 {{- if $symlinks }}
