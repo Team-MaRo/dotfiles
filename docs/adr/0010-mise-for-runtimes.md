@@ -49,6 +49,10 @@ tool and one configuration for every runtime.
   `.zprofile`). mise documents this pairing.
 - A script runs `mise install` whenever the configuration changes, and then installs the global
   composer and pnpm packages from the package lists.
+- On Windows (added 2026-12-05 for Robine's PC), mise comes from winget, a PowerShell script runs
+  `mise install`, and the PowerShell profile runs `mise activate pwsh`. Its configuration link
+  needs symlinks ([0014](0014-symlinks-on-windows.md)); where chezmoi cannot create them, the link
+  and the script are skipped.
 
 ### Consequences
 
