@@ -47,6 +47,9 @@ are quoted as Windows shows them in German, with the English label in parenthese
   Font from https://www.nerdfonts.com/font-downloads, then in Windows Terminal `Einstellungen` >
   `Standardwerte` > `Darstellung` > `Schriftart` (Settings > Defaults > Appearance > Font face):
   `MesloLGM Nerd Font`.
+- **Default profile**: `Einstellungen` > `Start` > `Standardprofil` (Settings > Startup > Default
+  profile): `PowerShell`, not `Windows PowerShell`. Only PowerShell 7 loads the profile from this
+  repository.
 
 ## Apps
 
