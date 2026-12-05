@@ -29,7 +29,7 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
 - **A file an app writes state into** (Docker's `config.json`) gets a `modify_` template that sets
   only the keys we care about and keeps the rest.
 - **Templates branch on the profile** (`.person`, `.work`, `.gui`, `.ephemeral`, `.steamdeck`,
-  `.wsl`, `.chezmoi.os`, `.chezmoi.arch`), never on a hostname
+  `.wsl`, `.symlinks`, `.chezmoi.os`, `.chezmoi.arch`), never on a hostname
   ([0003](docs/adr/0003-one-repo-profile-by-hostname.md)).
 - **Homebrew's prefix** comes from `.homebrewPrefix` (`/opt/homebrew` on Apple Silicon,
   `/usr/local` on Intel), computed in `home/.chezmoi.toml.tmpl`; no template writes the path

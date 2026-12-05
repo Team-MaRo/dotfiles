@@ -34,6 +34,10 @@
 .config/mise
 {{ end }}
 
+{{ if not .symlinks }}
+.config/mise/config.toml
+{{ end }}
+
 {{/* Each person's runtime list; ~/.config/mise/config.toml links to one of them. */}}
 .config/mise/manuele.toml
 .config/mise/robine.toml

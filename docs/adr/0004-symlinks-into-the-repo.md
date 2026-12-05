@@ -40,8 +40,9 @@ Chosen option: "symlink mode with plain edited files", the user's requirement on
 - A file that people or apps edit stays plain. Its machine-specific part goes into a small
   generated file it sources or includes, e.g. `~/.zshrc` sources `~/.config/zsh/host.zsh`,
   `~/.gitconfig` includes `~/.config/git/profile`.
-- Windows uses copies until Developer Mode is detected, because creating symlinks there needs it
-  or administrator rights.
+- Windows uses copies where it cannot create symlinks, because creating them there needs
+  Developer Mode or administrator rights; how that is detected is in
+  [0014](0014-symlinks-on-windows.md).
 
 ### Consequences
 
