@@ -346,7 +346,6 @@ packages:
     # The devices at Robine's desk.
     robineDesk:
       winget:
-        - Asus.ArmouryCrate
         - Elgato.StreamDeck
         - Logitech.GHUB
 
