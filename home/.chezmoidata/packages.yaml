@@ -36,6 +36,7 @@ packages:
         - gpg-suite
         - iterm2
         - localsend
+        - macs-fan-control
         - notion
         - obs
         - onedrive
@@ -198,7 +199,6 @@ packages:
         - librewolf
         - lm-studio
         - logi-options+
-        - macs-fan-control
         - meta-quest-remote-desktop
         - meta-vr-developer-hub
         - minecraft
@@ -255,9 +255,11 @@ packages:
         - blender
         - docker-desktop
         - firefox
+        - microsoft-teams
         - pika
         - scroll-reverser
         - vanilla
+        - xppen-pentablet
       mas:
         App For Team Meetings: 6755708624
         Microsoft Outlook: 985367838
