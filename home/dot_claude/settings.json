@@ -122,7 +122,8 @@
     "cc-plugin-you-should-know@builtin": true,
     "iwf-tools@iwf-marketplace": true,
     "mattpocock-skills@mattpocock": true,
-    "phpantom@phpantom": true
+    "phpantom@phpantom": true,
+    "gopls-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
