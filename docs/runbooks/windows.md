@@ -67,7 +67,6 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 - **Adobe apps** (Photoshop, Illustrator, Premiere Pro, After Effects, Acrobat): install from the
   Creative Cloud app.
-- **Cinema 4D**: install from the Maxon App.
 - **Armoury Crate**: install with ASUS's tool from the motherboard's support page. winget's
   package only starts that tool and does not recognise the installed app, so every import would
   start it again.
