@@ -57,6 +57,9 @@ quoted as macOS shows them in German, with the English label in parentheses.
 - **iTerm2**: leave the regular "Default" profile untouched. The "Dotfiles" profile from this
   repository, which a script makes the default, lists only what differs from iTerm2's factory
   profile and takes everything else from "Default".
+- **Betterbird** has no Homebrew cask: download it from https://www.betterbird.eu/downloads/,
+  move it to `/Applications`, then remove the quarantine flag, which blocks the start because of
+  its signature: `xattr -dr com.apple.quarantine /Applications/Betterbird.app`.
 - **uBlock Origin**, in every browser: `Dashboard` > `Filter lists` > `Import`, add
   `https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts`.
 
@@ -71,9 +74,6 @@ quoted as macOS shows them in German, with the English label in parentheses.
   ([`run_after_90-gpg-secret-keys.sh.tmpl`](../../home/.chezmoiscripts/run_after_90-gpg-secret-keys.sh.tmpl))
   reads them from the 1Password documents it names, once 1Password is signed in. Whether the
   import asks for each key's passphrase is not yet tested.
-- **Betterbird** has no Homebrew cask: download it from https://www.betterbird.eu/downloads/,
-  move it to `/Applications`, then remove the quarantine flag, which blocks the start because of
-  its signature: `xattr -dr com.apple.quarantine /Applications/Betterbird.app`.
 - **qBittorrent**: Homebrew disabled its cask because the app fails macOS's Gatekeeper check.
   Download it from https://www.qbittorrent.org/download, move it to `/Applications`, then remove
   the quarantine flag: `xattr -dr com.apple.quarantine /Applications/qbittorrent.app`.
@@ -90,6 +90,8 @@ quoted as macOS shows them in German, with the English label in parentheses.
 ### Robine's Mac
 
 - **Adobe Acrobat DC**: install from the Creative Cloud app.
+- **articy:draft X** has no Homebrew cask or App Store version: download it from
+  https://www.articy.com and sign in with its licence.
 - **Pika**: `Settings` > `Open at login`.
 - **Docker Desktop**: `Settings` > `Advanced` > `Choose how to configure the installation of
   Docker's CLI tools`: `System`. With `User`, Docker Desktop adds its PATH lines to
