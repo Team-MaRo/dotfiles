@@ -40,6 +40,8 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 - Apps: `winget upgrade --all`, or their own updaters; there is no schedule as on macOS.
 - Runtimes: `mise upgrade`. mise and starship themselves come from winget.
+- **Logitech G HUB** updates itself, and winget never notices, so `winget upgrade --all` would
+  offer it again every time: `winget pin add --id Logitech.GHUB --exact`.
 
 ## Terminal
 
