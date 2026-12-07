@@ -69,6 +69,10 @@ Library
 Library/Application Support/iTerm2
 {{ end }}
 
+{{ if or (ne .chezmoi.os "linux") (not .gui) .ephemeral }}
+.local/share/konsole
+{{ end }}
+
 {{ if ne .person "manuele" }}
 .config/zsh/functions/questtime
 {{ end }}
