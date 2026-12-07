@@ -44,6 +44,12 @@ tool and one configuration for every runtime.
   plugin's `COMPOSER_HOME` inside each PHP version is unset, so global packages stay in
   Composer's default home across PHP upgrades.
 - pnpm comes from mise directly: Node 25 no longer ships corepack.
+- The Steam Deck gets no PHP and no Rust (user's choices, 2026-12-06 and 2026-12-07): SteamOS
+  has no C compiler, so PHP would have to be built with libraries from Homebrew for one machine
+  that is not used for PHP work, and Rust cannot link without one. A generated file in mise's
+  `conf.d` ([template](../../home/dot_config/mise/conf.d/host.toml.tmpl)) disables both there,
+  so the person's list stays the same on every machine; the composer packages are installed only
+  where mise has Composer.
 - Interactive shells run `mise activate zsh` (`.zshrc`); login shells, which GUI apps and IDEs
   read their environment from, put mise's shims on the PATH (`mise activate zsh --shims` in
   `.zprofile`). mise documents this pairing.

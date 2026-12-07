@@ -95,8 +95,9 @@ window, an account or a licence, which stay manual steps (chapter 7).
   by the scripts in [`home/.chezmoiscripts/`](../home/.chezmoiscripts)
   ([0011](adr/0011-packages-declared-in-repo.md)).
 - **Runtimes**: one list per person in [`home/dot_config/mise/`](../home/dot_config/mise);
-  `~/.config/mise/config.toml` links to the person's list
-  ([0010](adr/0010-mise-for-runtimes.md)).
+  `~/.config/mise/config.toml` links to the person's list, and a generated
+  [`conf.d/host.toml`](../home/dot_config/mise/conf.d/host.toml.tmpl) holds what differs per
+  machine ([0010](adr/0010-mise-for-runtimes.md)).
 - **Coding agents**: Claude Code's global instructions and settings in
   [`home/dot_claude/`](../home/dot_claude), OpenCode's in
   [`home/dot_config/opencode/`](../home/dot_config/opencode) (instructions, settings, commands,
