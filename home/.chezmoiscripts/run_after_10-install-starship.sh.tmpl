@@ -1,9 +1,13 @@
-{{- if or (eq .chezmoi.os "linux") (and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") (not .ephemeral)) -}}
+{{- $brew := stat (joinPath .homebrewPrefix "bin/brew") -}}
+{{- $linux := and (eq .chezmoi.os "linux") (or .ephemeral (not $brew)) -}}
+{{- $intelMac := and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") (not .ephemeral) -}}
+{{- if or $linux $intelMac -}}
 #!/bin/sh
-# The prompt for machines without Homebrew's starship (cloud environments, SteamOS, Intel Macs,
-# where Homebrew would compile it): starship's own installer, into ~/.local/bin so it needs no
-# root. Runs on every apply until starship is there; a firewall that blocks starship.rs leaves the
-# shell without the prompt but doesn't fail the install.
+# The prompt for machines without Homebrew's starship (cloud environments, Linux without Homebrew,
+# Intel Macs, where Homebrew would compile it): starship's own installer, into ~/.local/bin so it
+# needs no root. Linux with Homebrew (the Steam Deck) gets it from the Brewfile. Runs on every apply
+# until starship is there; a firewall that blocks starship.rs leaves the shell without the prompt
+# but doesn't fail the install.
 set -eu
 
 command -v starship >/dev/null || [ -x "$HOME/.local/bin/starship" ] && exit 0
