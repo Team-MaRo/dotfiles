@@ -111,6 +111,10 @@ window, an account or a licence, which stay manual steps (chapter 7).
   JSON, not the settings window. Whether a running iTerm2 picks up an edit made through the
   symlink, or only after a restart, is not yet tested.
 - **Docker**: [`home/dot_docker/modify_private_config.json`](../home/dot_docker/modify_private_config.json) sets
+- **Konsole** (Linux): the profile
+  [`home/private_dot_local/private_share/konsole/Dotfiles.profile`](../home/private_dot_local/private_share/konsole/Dotfiles.profile)
+  starts zsh as a login shell with the Nerd Font, and a script makes it Konsole's default. The
+  login shell itself stays bash ([0015](adr/0015-steamos-without-root.md)).
   only the credential store; Docker and OrbStack keep writing the rest of the file.
 - **Neovim**: [`home/dot_config/nvim/`](../home/dot_config/nvim), AstroNvim with lazy.nvim;
   `lazy-lock.json` is a symlink like the rest, so plugin updates land in the repository.
@@ -157,7 +161,8 @@ gaming PC, Windows laptop and Linux gaming PC; Robine's Windows laptop. The Rasp
 (Pi-hole, Home Assistant, OctoPrint) are set up by hand and are outside this repository.
 
 What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.md); a Windows PC:
-[docs/runbooks/windows.md](runbooks/windows.md).
+[docs/runbooks/windows.md](runbooks/windows.md); the Steam Deck and other Linux machines:
+[docs/runbooks/linux.md](runbooks/linux.md).
 
 ## 8. Cross-cutting concepts
 
