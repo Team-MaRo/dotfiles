@@ -1,0 +1,9 @@
+{{- if and .steamdeck (not .ephemeral) -}}
+#!/bin/sh
+# OpenSSH's own agent as a systemd user socket, for SteamOS, where 1Password's Flatpak has no SSH
+# agent. ~/.config/environment.d/ssh-agent.conf points every app of the session at it, Flatpaks
+# included, from the next login on.
+set -eu
+
+systemctl --user enable --now ssh-agent.socket
+{{ end -}}
