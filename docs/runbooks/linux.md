@@ -59,6 +59,16 @@ with the English label in parentheses.
 - Runtimes: `mise upgrade`.
 - Emulators: EmuDeck's own update.
 
+## 1Password CLI
+
+- `chezmoi apply`, `diff` and `update` sign in to 1Password on every run and ask for the master
+  password, so they need a terminal: run them from Konsole, not from an app's command runner.
+- When `op` asks for the password and then reports "You are not currently signed in"
+  (`op signin --debug` shows "session is no longer valid" after the requests succeeded), register
+  the CLI again, with the Secret Key:
+  `op account forget my && op account add --address my.1password.com`. Seen on 2026-12-07; why
+  1Password dropped the earlier registration is not known.
+
 ## Terminal
 
 - **Konsole**: the "Dotfiles" profile is a link into this repository, so a change made in
