@@ -2,4 +2,6 @@
 # OpenSSH's agent (ssh-agent.socket, enabled by a chezmoi script) for every app of the session,
 # Flatpaks included: 1Password's Flatpak on SteamOS has no SSH agent. Read at login.
 SSH_AUTH_SOCK=${XDG_RUNTIME_DIR}/ssh-agent.socket
+# KDE's dialog for the key's passphrase where ssh has no terminal to ask in.
+SSH_ASKPASS=/usr/bin/ksshaskpass
 {{ end -}}
