@@ -40,8 +40,12 @@ Chosen option: "1Password, read at apply time", recommended by Claude on 2026-12
   people's machines and cloud environments never call `op`, and by `lookPath "op"`, so a new
   machine without the 1Password CLI skips the file instead of failing the whole apply. The
   install steps in [README.md](../../README.md) put 1Password first.
-- A lookup names the 1Password account (`my.1password.com`): the work laptop is signed in to a
-  personal and a work account.
+- A lookup names the 1Password account: the work laptop is signed in to a personal and a work
+  account. Templates name it `my` (changed on 2026-12-06 from `my.1password.com`): chezmoi
+  compares the name with the exact URL `op account list` reports, which is
+  `https://my.1password.com` for a CLI signed in on its own (the Steam Deck, whose Flatpak app has
+  no CLI integration), and `my` matches the account's shorthand and the URL's first part on every
+  machine. `op` itself, as in the GPG script, takes `my.1password.com`.
 - Not covered, by the user's decision of 2026-12-01: addresses in an office network (the work
   printer's internal IP), which cannot be reached from outside, and the name of a client's
   remote-access service. They stay in the repository.

@@ -1,5 +1,5 @@
 {{- /* Host entries with addresses that stay out of this public repository. Skipped while the
        1Password CLI is missing; the next `chezmoi apply` after installing it writes them. */ -}}
 {{- if and (eq .person "manuele") (not .ephemeral) (lookPath "op") }}
-{{ onepasswordRead "op://Private/SSH config hosts/notesPlain" "my.1password.com" }}
+{{ onepasswordRead "op://Private/SSH config hosts/notesPlain" "my" }}
 {{- end }}
