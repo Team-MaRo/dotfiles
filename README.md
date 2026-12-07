@@ -39,7 +39,7 @@ irm https://raw.githubusercontent.com/Team-MaRo/dotfiles/HEAD/install.ps1 | iex
 
 The installer puts chezmoi into `~/.local/bin` if it isn't installed yet, then applies this checkout. A machine that isn't in the host map ([AGENTS.md, "Adding a machine"](AGENTS.md#adding-a-machine)) gets a few questions in an interactive terminal, and the minimal cloud profile otherwise.
 
-On a Mac, the steps before and after the installer that stay manual (disk format, a second `chezmoi apply`, settings and apps without a command line) are in [docs/runbooks/macos.md](docs/runbooks/macos.md); on Windows (Developer Mode, a second `chezmoi apply`, apps without a winget package) in [docs/runbooks/windows.md](docs/runbooks/windows.md).
+On a Mac, the steps before and after the installer that stay manual (disk format, a second `chezmoi apply`, settings and apps without a command line) are in [docs/runbooks/macos.md](docs/runbooks/macos.md); on Windows (Developer Mode, a second `chezmoi apply`, apps without a winget package) in [docs/runbooks/windows.md](docs/runbooks/windows.md); on Linux and the Steam Deck (signing in to the 1Password CLI, the SSH passphrase, EmuDeck) in [docs/runbooks/linux.md](docs/runbooks/linux.md).
 
 ### What to expect
 
@@ -79,7 +79,7 @@ GitHub's dotfiles setting only lists repositories you own: fork this repository 
 
 - [docs/architecture.md](docs/architecture.md): how the repository works, in arc42's chapters.
 - [docs/adr/](docs/adr/README.md): the decisions and why they were made.
-- [docs/runbooks/](docs/runbooks/): manual steps per operating system ([macOS](docs/runbooks/macos.md), [Windows](docs/runbooks/windows.md)).
+- [docs/runbooks/](docs/runbooks/): manual steps per operating system ([macOS](docs/runbooks/macos.md), [Windows](docs/runbooks/windows.md), [Linux](docs/runbooks/linux.md)).
 
 ## Contributing
 

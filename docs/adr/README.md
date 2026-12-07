@@ -97,6 +97,7 @@ Chosen option: "...", because ...
 - [0007](0007-org-repo-personal-forks.md) GitHub's dotfiles setting only listing own repositories: organisation repository, personal forks (proposed)
 - [0013](0013-homebrew-on-intel-macs.md) Homebrew without Intel builds: casks from Homebrew, runtimes and tools from their vendors
 - [0014](0014-symlinks-on-windows.md) Symlinks on Windows: Developer Mode, detected when chezmoi's config is written (proposed)
+- [0015](0015-steamos-without-root.md) A Linux desktop without root that resets with updates: SteamOS's zsh, Homebrew and Flatpak, OpenSSH's agent (proposed)
 
 **Shell and tools** (all proposed)
 
