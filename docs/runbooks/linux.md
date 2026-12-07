@@ -11,12 +11,13 @@ with the English label in parentheses.
 
 1. **Homebrew**, once per machine. Its installer needs `sudo` to create `/home/linuxbrew`, so the
    `deck` user needs a password first (`passwd`). Then follow https://brew.sh, and
-   `brew install gcc glibc`: Homebrew's programs on the Steam Deck run with their loader and
-   `libgcc_s`, so neither may be uninstalled (both are in the package list). `brew doctor`
-   reports `bin/gcc` as a file Homebrew did not create: a chezmoi script links it to Homebrew's
-   gcc, so formulae without a bottle install. Everything Homebrew
-   installs stays in `/home`, which SteamOS updates keep. Not repeated on 2026-12-06: the Steam
-   Deck's Homebrew dates from about 2024.
+   `brew install gcc`: Homebrew's programs on the Steam Deck load its `libgcc_s`, so gcc may never
+   be uninstalled. Homebrew's glibc is not installed on a new Deck (Homebrew refuses it where the
+   system's glibc is newer); on the Steam Deck set up in 2024 it is Homebrew's loader and stays,
+   and `packages.linux.steamdeck` lists it for that machine. `brew doctor` reports `bin/gcc` as a
+   file Homebrew did not create: a chezmoi script links it to Homebrew's gcc, so formulae without
+   a bottle install. Everything Homebrew installs stays in `/home`, which SteamOS updates keep.
+   Not repeated on 2026-12-06: the Steam Deck's Homebrew dates from about 2024.
 2. **1Password**: install the Flatpak from 1Password's own remote,
    `flatpak install https://downloads.1password.com/linux/flatpak/1Password.flatpakref`, and
    sign in. Its Flatpak has no SSH agent and no CLI integration.
