@@ -249,6 +249,7 @@ packages:
       taps:
         - team-maro/tap
       brews:
+        # Claude Code's status line; Manuele's Mac runs his build from the project's checkout.
         - team-maro/tap/cc-statusline
       casks:
         - adobe-creative-cloud
@@ -271,13 +272,12 @@ packages:
   linux:
     # Every Linux machine.
     common:
+      taps:
+        - team-maro/tap
       brews:
-        # Every Homebrew program on Linux runs with Homebrew's loader (glibc) and libgcc_s (gcc);
-        # no formula declares them, so `brew uses` does not list them.
-        - gcc
-        - glibc
         - mise
         - starship
+        - team-maro/tap/cc-statusline # Claude Code's status line
       casks:
         - 1password-cli
         - claude-code@latest
@@ -337,6 +337,15 @@ packages:
         # 3D printing
         - com.prusa3d.PrusaSlicer
         - com.ultimaker.cura
+
+    # The Steam Deck (profile flag `steamdeck`).
+    steamdeck:
+      brews:
+        # Its Homebrew programs run with Homebrew's loader (glibc) and libgcc_s (gcc); no formula
+        # declares them, so `brew uses` does not list them. Homebrew refuses its glibc where the
+        # system's is newer, so they are not in `common`.
+        - gcc
+        - glibc
 
     # Host groups, named in the host map.
     # Game launchers and tools; emulators come from EmuDeck, which installs and updates them itself.

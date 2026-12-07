@@ -1,6 +1,7 @@
 {{- $packages := index .packages .chezmoi.os -}}
 {{- $groups := list "common" .person -}}
 {{- if .work }}{{ $groups = append $groups "work" }}{{ end -}}
+{{- if .steamdeck }}{{ $groups = append $groups "steamdeck" }}{{ end -}}
 {{- range .groups -}}
 {{-   if not (hasKey $packages .) -}}
 {{-     fail (printf "host group %q is not in packages.%s in home/.chezmoidata/packages.yaml" . $.chezmoi.os) -}}
@@ -28,13 +29,15 @@ cask {{ . | quote }}
 {{-   range $name, $id := dig "mas" dict $group }}
 mas {{ $name | quote }}, id: {{ $id }}
 {{-   end }}
-{{-   range dig "flatpaks" list $group }}
-{{-     if kindIs "string" . }}
+{{-   if $.gui }}
+{{-     range dig "flatpaks" list $group }}
+{{-       if kindIs "string" . }}
 flatpak {{ . | quote }}
-{{-     else }}
+{{-       else }}
 flatpak {{ .id | quote }}
-{{-       with dig "remote" "" . }}, remote: {{ . | quote }}{{ end }}
-{{-       with dig "url" "" . }}, url: {{ . | quote }}{{ end }}
+{{-         with dig "remote" "" . }}, remote: {{ . | quote }}{{ end }}
+{{-         with dig "url" "" . }}, url: {{ . | quote }}{{ end }}
+{{-       end }}
 {{-     end }}
 {{-   end }}
 {{- end }}
