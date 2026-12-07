@@ -48,11 +48,13 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
 - **A script for one operating system renders empty on the others**
   (`{{ if eq .chezmoi.os "darwin" }}…{{ end }}`); chezmoi skips empty scripts.
 - **Scripts and their preconditions.** A script that needs a tool checks for it in the template
-  (`lookPath "mkcert"`, `stat` on a Homebrew path), so it renders empty and runs at the next
-  apply once the tool exists: templates are rendered before Homebrew installs anything. A
-  precondition only known at run time (a login, a key in the keyring) makes the script
-  `run_after_`: it runs on every apply and exits early while the precondition is missing or the
-  work is done. Scripts that ask for `sudo` are `run_once_` or `run_onchange_`. All scripts sit
+  (`lookPath "mkcert"`, `stat` on a Homebrew path), so it renders empty while the tool is
+  missing and runs once it exists. chezmoi renders a script when it reaches it, so a `stat` sees
+  what an earlier script of the same apply installed; `lookPath` only finds a tool whose folder
+  was on the PATH of the shell that started chezmoi, which on a new machine means the next
+  apply, from a new terminal. A precondition only known at run time (a login, a key in the
+  keyring) makes the script `run_after_`: it runs on every apply and exits early while the
+  precondition is missing or the work is done. Scripts that ask for `sudo` are `run_once_` or `run_onchange_`. All scripts sit
   in one folder, `.chezmoiscripts/`, with the operating system checked inside: chezmoi runs them
   in path order, so a subfolder per OS would run after every script in the root, whatever its
   number. The number sets the order.

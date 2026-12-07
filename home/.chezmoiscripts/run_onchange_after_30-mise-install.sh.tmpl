@@ -3,8 +3,8 @@
 {{- if and (not .ephemeral) (ne .chezmoi.os "windows") (stat (joinPath .chezmoi.sourceDir $config)) $mise -}}
 #!/bin/bash
 # Installs the runtimes in ~/.config/mise/config.toml, a link to the person's list; runs again when
-# that list changes. Renders empty until mise exists (from Homebrew, or its own installer into
-# ~/.local/bin on Intel Macs), so the apply after mise's installation runs it.
+# that list changes. Renders empty while mise is missing; scripts 20 (Homebrew) and 29 (mise's own
+# installer into ~/.local/bin on Intel Macs) install it before chezmoi reaches this one.
 # {{ $config }}: {{ include $config | sha256sum }}
 set -euo pipefail
 

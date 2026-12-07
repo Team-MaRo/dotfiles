@@ -23,7 +23,7 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 1. Open a new terminal, so the PATH from winget (mise, starship) and the PowerShell profile take
    effect, then run `chezmoi apply` a second time. The runtime script renders empty while chezmoi
-   cannot find mise, and the first apply installs it only after the scripts were rendered.
+   cannot find mise, and the terminal that ran the installer did not have it on its PATH yet.
 2. Delete an older PowerShell profile that sets a prompt (`Microsoft.PowerShell_profile.ps1` in
    `Dokumente\PowerShell`, e.g. with Oh My Posh): it runs after the profile from this repository
    and overrides starship.

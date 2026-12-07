@@ -37,8 +37,8 @@ with the English label in parentheses.
 1. **Log out and back in** once: the session then has OpenSSH's agent
    (`~/.config/environment.d/ssh-agent.conf`).
 2. Open Konsole, which now starts the "Dotfiles" profile with zsh, then run `chezmoi apply` a
-   second time. The runtime scripts render empty while chezmoi cannot find mise, and the first
-   apply installs it only after they were rendered.
+   second time. A script that looks a tool up on the PATH renders empty when the first apply
+   ran from a shell without that tool's folder on its PATH.
 3. Check signing in a throwaway repository:
    `cd "$(mktemp -d)" && git init -q && git commit --allow-empty -m "test: signing" && git log --show-signature -1`.
    gpg asks for the key's passphrase in a dialog.
