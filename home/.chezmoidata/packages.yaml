@@ -272,6 +272,10 @@ packages:
     # Every Linux machine.
     common:
       brews:
+        # Every Homebrew program on Linux runs with Homebrew's loader (glibc) and libgcc_s (gcc);
+        # no formula declares them, so `brew uses` does not list them.
+        - gcc
+        - glibc
         - mise
         - starship
       casks:

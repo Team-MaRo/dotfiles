@@ -120,4 +120,6 @@ On Linux the Brewfile also lists the Flatpak apps, so the macOS commands above w
 with their remotes, without writing a file. `flatpak list --app --columns=application,installation,origin`
 shows each app's installation: emulators installed by EmuDeck (user installation) stay off the
 list, EmuDeck updates them. Uninstalling is `flatpak uninstall --delete-data <app id>`, a command
-for the user.
+for the user. Never propose removing `gcc` or `glibc` on Linux: every Homebrew program loads
+Homebrew's loader and `libgcc_s` from them, but no formula declares it, so `brew uses --installed`
+shows nothing (removing gcc broke starship and mise on the Steam Deck on 2026-12-07).
