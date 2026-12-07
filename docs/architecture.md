@@ -83,8 +83,10 @@ window, an account or a licence, which stay manual steps (chapter 7).
   Windows its OpenSSH and long paths), the global ignore
   [`home/dot_config/private_git/ignore`](../home/dot_config/private_git/ignore).
 - **SSH**: [`home/private_dot_ssh/config`](../home/private_dot_ssh/config) includes the generated
-  files in `~/.ssh/config.d/`: the 1Password agent per operating system, and the hosts from
-  1Password ([0012](adr/0012-private-details-from-1password.md)).
+  files in `~/.ssh/config.d/`: the 1Password agent per operating system (on SteamOS, whose
+  1Password Flatpak has no agent, OpenSSH's agent as a systemd user socket, made known to the
+  session's apps by `~/.config/environment.d/ssh-agent.conf`), and the hosts from 1Password
+  ([0012](adr/0012-private-details-from-1password.md)).
 - **GPG**: [`home/private_dot_gnupg/`](../home/private_dot_gnupg) (agent with GPG Suite's
   pinentry on macOS, default key, keyserver).
 - **Packages**: [`home/.chezmoidata/packages.yaml`](../home/.chezmoidata/packages.yaml) (per
