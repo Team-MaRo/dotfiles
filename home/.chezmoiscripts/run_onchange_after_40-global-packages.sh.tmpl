@@ -1,15 +1,19 @@
-{{- if and (eq .person "manuele") (not .ephemeral) (ne .chezmoi.os "windows") -}}
+{{- $mise := or (lookPath "mise") (stat (joinPath .homebrewPrefix "bin/mise")) (stat (joinPath .chezmoi.homeDir ".local/bin/mise")) -}}
+{{- if and (eq .person "manuele") (not .ephemeral) (ne .chezmoi.os "windows") $mise -}}
 #!/bin/bash
 # Installs the global composer and pnpm packages (home/.chezmoidata/packages.yaml) with the
-# runtimes from mise; runs again when a list or the runtimes change.
+# runtimes from mise; runs again when a list or the runtimes change. Renders empty until mise
+# exists, like script 30. Composer only where mise has PHP (not on the Steam Deck).
 # dot_config/mise/manuele.toml: {{ include "dot_config/mise/manuele.toml" | sha256sum }}
 set -euo pipefail
 
 [[ -x {{ .homebrewPrefix }}/bin/brew ]] && eval "$({{ .homebrewPrefix }}/bin/brew shellenv bash)"
-command -v mise >/dev/null || exit 0
+export PATH="$HOME/.local/bin:$PATH"
 
-mise exec -- composer global config --no-plugins allow-plugins.phpstan/extension-installer true
-mise exec -- composer global require --no-interaction{{ range .packages.composer }} {{ . | quote }}{{ end }}
+if mise which composer >/dev/null 2>&1; then
+  mise exec -- composer global config --no-plugins allow-plugins.phpstan/extension-installer true
+  mise exec -- composer global require --no-interaction{{ range .packages.composer }} {{ . | quote }}{{ end }}
+fi
 
 # pnpm refuses global installs while its bin folder is not on the PATH.
 export PNPM_HOME={{ if eq .chezmoi.os "darwin" }}"$HOME/Library/pnpm"{{ else }}"$HOME/.local/share/pnpm"{{ end }}
