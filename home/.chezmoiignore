@@ -43,6 +43,11 @@
 .config/mise
 {{ end }}
 
+{{ if not .steamdeck }}
+.config/environment.d
+.config/mise/conf.d
+{{ end }}
+
 {{ if not .symlinks }}
 .config/mise/config.toml
 {{ end }}
