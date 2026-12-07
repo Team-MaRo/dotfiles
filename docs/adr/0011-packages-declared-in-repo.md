@@ -67,7 +67,13 @@ split into the wanted groups anyway, and one file covers every operating system.
   script runs `winget import --no-upgrade` whenever its content changes. Microsoft Store apps are
   listed by their store id (`msstore`). Upgrades are `winget upgrade` or the apps' own updaters;
   there is no schedule as on macOS.
-- flatpak lists follow the same pattern when the Steam Deck is set up.
+- On Linux (added 2026-12-06 for the Steam Deck), Homebrew for command-line tools and fonts,
+  Flatpak for apps, both in the same Brewfile: `brew bundle` installs `flatpak` entries on Linux,
+  system-wide, from Flathub unless an entry names its remote. The script runs only where Homebrew
+  is already installed; there is no root to install it on SteamOS. Upgrades are `brew upgrade` and
+  `flatpak update` by hand; `brew autoupdate` uses launchd and stays on macOS. Emulators on the
+  Steam Deck are left to EmuDeck, which installs and updates them itself (user's choice,
+  2026-12-06).
 - Steps no package manager can do (system settings, drivers, hardware) are written down in
   `docs/`.
 
