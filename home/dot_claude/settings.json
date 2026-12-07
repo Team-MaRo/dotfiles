@@ -10,7 +10,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -50,7 +50,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -60,7 +60,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -70,7 +70,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -80,7 +80,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -90,7 +90,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
@@ -100,7 +100,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.config/iterm2/cc-status"
+            "command": "[ ! -x ~/.config/iterm2/cc-status ] || ~/.config/iterm2/cc-status"
           }
         ]
       }
