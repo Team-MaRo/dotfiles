@@ -341,10 +341,12 @@ packages:
     # The Steam Deck (profile flag `steamdeck`).
     steamdeck:
       brews:
-        # Its Homebrew programs run with Homebrew's loader (glibc) and libgcc_s (gcc); no formula
-        # declares them, so `brew uses` does not list them. Homebrew refuses its glibc where the
-        # system's is newer, so they are not in `common`.
+        # Its Homebrew programs run with Homebrew's libgcc_s (gcc) and loader (glibc); no formula
+        # declares them, so `brew uses` does not list them.
         - gcc
+        # Installed in 2025, while SteamOS's glibc was older than Homebrew's; Homebrew's loader
+        # points to it. Homebrew refuses its glibc where the system's is newer (SteamOS 3.9 has
+        # 2.43, Homebrew 2.39): on a newly set up Deck, leave this entry out.
         - glibc
 
     # Host groups, named in the host map.

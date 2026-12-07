@@ -42,10 +42,10 @@ split into the wanted groups anyway, and one file covers every operating system.
 
 - [`home/.chezmoidata/packages.yaml`](../../home/.chezmoidata/packages.yaml) holds the lists per
   operating system and group. A machine gets `common`, its person's group, on work machines
-  `work`, on the Steam Deck `steamdeck`, and the groups its entry in the host map names (`groups`, e.g. a gaming PC's games),
-  added on 2026-12-05 for apps that only some of a person's machines need. A host group missing
-  for the machine's operating system stops the apply (a typo is never an empty group); `common`,
-  the person's group, `work` and `steamdeck` may be missing.
+  `work`, on the Steam Deck `steamdeck`, and the groups its entry in the host map names
+  (`groups`, e.g. a gaming PC's games), added on 2026-12-05 for apps that only some of a person's
+  machines need. A host group missing for the machine's operating system stops the apply (a typo
+  is never an empty group); `common`, the person's group, `work` and `steamdeck` may be missing.
 - The lists started from what was installed on request on 2026-12-01 (`brew leaves
   --installed-on-request`, the installed casks and App Store apps), not from an export. Libraries
   appear only where something needs them on purpose, marked as such (PHP's build dependencies,

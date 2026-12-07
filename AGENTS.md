@@ -54,10 +54,10 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   was on the PATH of the shell that started chezmoi, which on a new machine means the next
   apply, from a new terminal. A precondition only known at run time (a login, a key in the
   keyring) makes the script `run_after_`: it runs on every apply and exits early while the
-  precondition is missing or the work is done. Scripts that ask for `sudo` are `run_once_` or `run_onchange_`. All scripts sit
-  in one folder, `.chezmoiscripts/`, with the operating system checked inside: chezmoi runs them
-  in path order, so a subfolder per OS would run after every script in the root, whatever its
-  number. The number sets the order.
+  precondition is missing or the work is done. Scripts that ask for `sudo` are `run_once_` or
+  `run_onchange_`. All scripts sit in one folder, `.chezmoiscripts/`, with the operating system
+  checked inside: chezmoi runs them in path order, so a subfolder per OS would run after every
+  script in the root, whatever its number. The number sets the order.
 - **Readable over clever.** Use a tool's documented setup (`eval "$(starship init zsh)"`,
   `antidote load`) instead of hand-rolled caching or other optimisation tricks, even when they
   would save milliseconds (user rule, 2026-12-01). An optimisation idea goes into the list

@@ -117,9 +117,12 @@ WindowsAppRuntime, UI.Xaml, DirectX, VCLibs) and runtimes that come from mise. U
 
 On Linux the Brewfile also lists the Flatpak apps, so the macOS commands above work without
 `mas`; `brew bundle dump --flatpak --file=-` prints the installed Flatpaks as Brewfile lines,
-with their remotes, without writing a file. `flatpak list --app --columns=application,installation,origin`
-shows each app's installation: emulators installed by EmuDeck (user installation) stay off the
-list, EmuDeck updates them. Uninstalling is `flatpak uninstall --delete-data <app id>`, a command
-for the user. Never propose removing `gcc` or `glibc` on the Steam Deck (group `steamdeck`): its Homebrew
-programs load Homebrew's loader and `libgcc_s` from them, but no formula declares it, so `brew uses --installed`
-shows nothing (removing gcc broke starship and mise on the Steam Deck on 2026-12-07).
+with their remotes, without writing a file.
+`flatpak list --app --columns=application,installation,origin` shows each app's installation:
+emulators installed by EmuDeck (user installation) stay off the list, EmuDeck updates them.
+Uninstalling is `flatpak uninstall --delete-data <app id>`, a command for the user. Never propose
+removing `gcc`, or `glibc` where it is installed, on the Steam Deck (group `steamdeck`): its
+Homebrew programs load `libgcc_s` and Homebrew's loader from them, but no formula declares it, so
+`brew uses --installed` shows nothing (removing gcc broke starship and mise on the Steam Deck on
+2026-12-07). Never propose adding `glibc` where it is missing: Homebrew refuses it where the
+system's glibc is newer.
