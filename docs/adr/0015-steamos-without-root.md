@@ -66,7 +66,8 @@ key without one.
 - **SSH**: the personal key in `~/.ssh` under OpenSSH's default name, with a passphrase.
   OpenSSH's agent runs as a systemd user socket, `~/.config/environment.d/` points the whole
   session at it, so Flatpaks with SSH access (SmartGit) use it too, and `AddKeysToAgent` asks for
-  the passphrase once per session.
+  the passphrase once per session. Where ssh has no terminal (a command run from Claude Code or a
+  script), KDE's `ksshaskpass` asks in a dialog (added 2026-12-07).
 - **1Password CLI**: from Homebrew, signed in on its own (`op account add`), so `chezmoi apply`
   asks for the master password when its session has expired. Templates name the account so that
   this standalone CLI matches it ([0012](0012-private-details-from-1password.md)).
