@@ -152,9 +152,9 @@ The machines and their profiles are the host map in
 [`home/.chezmoi.toml.tmpl`](../home/.chezmoi.toml.tmpl); adding one is described in
 [AGENTS.md, "Adding a machine"](../AGENTS.md#adding-a-machine).
 
-Machines not in the host map on 2026-12-05, to be added when they are set up: Manuele's Windows
-gaming PC, Windows laptop, Linux gaming PC and Steam Deck; Robine's Windows laptop. The Raspberry
-Pis (Pi-hole, Home Assistant, OctoPrint) are set up by hand and are outside this repository.
+Machines not in the host map on 2026-12-06, to be added when they are set up: Manuele's Windows
+gaming PC, Windows laptop and Linux gaming PC; Robine's Windows laptop. The Raspberry Pis
+(Pi-hole, Home Assistant, OctoPrint) are set up by hand and are outside this repository.
 
 What a Mac needs beyond the installer: [docs/runbooks/macos.md](runbooks/macos.md); a Windows PC:
 [docs/runbooks/windows.md](runbooks/windows.md).

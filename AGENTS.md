@@ -79,7 +79,8 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
 
 ## Adding a machine
 
-1. Read its hostname there: `scutil --get LocalHostName` on macOS, `hostname` elsewhere.
+1. Read its hostname there: `scutil --get LocalHostName` on macOS, `hostname` elsewhere
+   (`uname -n` on SteamOS, which has no `hostname` command).
 2. Add it lower-cased to the host map in
    [`home/.chezmoi.toml.tmpl`](home/.chezmoi.toml.tmpl) with its profile, and with `groups` when
    it gets package groups beyond its person's ([0011](docs/adr/0011-packages-declared-in-repo.md)),
