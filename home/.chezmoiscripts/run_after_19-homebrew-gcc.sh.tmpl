@@ -1,0 +1,16 @@
+{{- if and .steamdeck (not .ephemeral) (stat (joinPath .homebrewPrefix "bin/brew")) -}}
+#!/bin/bash
+# Homebrew installs a formula without a bottle (cc-statusline) as a source build, which needs a C
+# compiler named `gcc` in /usr/bin or Homebrew's bin. SteamOS has none, and Homebrew's gcc names
+# its compiler gcc-<version>: link the newest as `gcc`. Runs on every apply, so the link follows
+# gcc upgrades.
+set -euo pipefail
+
+bin={{ .homebrewPrefix }}/bin
+newest=$(ls "$bin" | grep -E '^gcc-[0-9]+$' | sort -t- -k2 -n | tail -1)
+[[ -n $newest ]] || exit 0
+# A gcc that is not our link belongs to Homebrew.
+[[ -e $bin/gcc && ! -L $bin/gcc ]] && exit 0
+[[ $(readlink "$bin/gcc") == "$newest" ]] && exit 0
+ln -sfn "$newest" "$bin/gcc"
+{{ end -}}

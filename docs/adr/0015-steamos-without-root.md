@@ -60,7 +60,9 @@ key without one.
   `packages.linux` and installed by `brew bundle` ([0011](0011-packages-declared-in-repo.md)).
   The package script runs only where Homebrew already exists; installing Homebrew needs `sudo`
   once and stays a manual step ([runbook](../runbooks/linux.md)). starship and mise come from
-  Homebrew, as on Apple Silicon Macs.
+  Homebrew, as on Apple Silicon Macs. A formula without a bottle counts as a source build, for
+  which Homebrew wants a `gcc`; a script links Homebrew's own gcc under that name (added
+  2026-12-07, for cc-statusline, which only downloads a prebuilt binary).
 - **SSH**: the personal key in `~/.ssh` under OpenSSH's default name, with a passphrase.
   OpenSSH's agent runs as a systemd user socket, `~/.config/environment.d/` points the whole
   session at it, so Flatpaks with SSH access (SmartGit) use it too, and `AddKeysToAgent` asks for
