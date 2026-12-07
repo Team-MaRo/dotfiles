@@ -1,0 +1,10 @@
+{{- if and (eq .chezmoi.os "linux") .gui (not .ephemeral) (lookPath "kwriteconfig6") -}}
+#!/bin/sh
+# Makes the "Dotfiles" profile (~/.local/share/konsole/Dotfiles.profile) Konsole's default, like
+# script 50 for iTerm2. Checked on every apply: choosing another default in Konsole writes over it.
+set -eu
+
+if [ "$(kreadconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile)" != Dotfiles.profile ]; then
+  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Dotfiles.profile
+fi
+{{ end -}}
