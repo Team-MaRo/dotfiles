@@ -7,7 +7,7 @@
 set -euo pipefail
 
 bin={{ .homebrewPrefix }}/bin
-newest=$(ls "$bin" | grep -E '^gcc-[0-9]+$' | sort -t- -k2 -n | tail -1)
+newest=$(ls "$bin" | grep -E '^gcc-[0-9]+$' | sort -t- -k2 -n | tail -1 || true)
 [[ -n $newest ]] || exit 0
 # A gcc that is not our link belongs to Homebrew.
 [[ -e $bin/gcc && ! -L $bin/gcc ]] && exit 0
