@@ -80,7 +80,8 @@ window, an account or a licence, which stay manual steps (chapter 7).
   through `includeIf` for remotes on git.iwf.io, from
   [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated
   [`profile`](../home/dot_config/private_git/profile.tmpl) (identity, signing, diff tool, and on
-  Windows its OpenSSH and long paths), the global ignore
+  Windows its OpenSSH and long paths, on Linux desktops the global ignore's path for Flatpak
+  apps), the global ignore
   [`home/dot_config/private_git/ignore`](../home/dot_config/private_git/ignore).
 - **SSH**: [`home/private_dot_ssh/config`](../home/private_dot_ssh/config) includes the generated
   files in `~/.ssh/config.d/`: the 1Password agent per operating system (on SteamOS, whose
@@ -110,11 +111,11 @@ window, an account or a licence, which stay manual steps (chapter 7).
   made the default profile by a script. iTerm2 treats dynamic profiles as read-only: change the
   JSON, not the settings window. Whether a running iTerm2 picks up an edit made through the
   symlink, or only after a restart, is not yet tested.
-- **Docker**: [`home/dot_docker/modify_private_config.json`](../home/dot_docker/modify_private_config.json) sets
 - **Konsole** (Linux): the profile
   [`home/private_dot_local/private_share/konsole/Dotfiles.profile`](../home/private_dot_local/private_share/konsole/Dotfiles.profile)
   starts zsh as a login shell with the Nerd Font, and a script makes it Konsole's default. The
   login shell itself stays bash ([0015](adr/0015-steamos-without-root.md)).
+- **Docker**: [`home/dot_docker/modify_private_config.json`](../home/dot_docker/modify_private_config.json) sets
   only the credential store; Docker and OrbStack keep writing the rest of the file.
 - **Neovim**: [`home/dot_config/nvim/`](../home/dot_config/nvim), AstroNvim with lazy.nvim;
   `lazy-lock.json` is a symlink like the rest, so plugin updates land in the repository.

@@ -18,6 +18,12 @@
 	name = Rubynnn
 	email = github@robines.space
 {{- end }}
+{{- if and (eq .chezmoi.os "linux") .gui }}
+[core]
+	# Flatpak apps (SmartGit, VS Code) point XDG_CONFIG_HOME into their sandbox, where git's default
+	# path for the global ignore does not exist.
+	excludesFile = ~/.config/git/ignore
+{{- end }}
 {{- if eq .chezmoi.os "windows" }}
 [core]
 	# Windows' OpenSSH, which reaches 1Password's agent; Git's bundled ssh does not.
