@@ -87,9 +87,9 @@ window, an account or a licence, which stay manual steps (chapter 7).
 - **GPG**: [`home/private_dot_gnupg/`](../home/private_dot_gnupg) (agent with GPG Suite's
   pinentry on macOS, default key, keyserver).
 - **Packages**: [`home/.chezmoidata/packages.yaml`](../home/.chezmoidata/packages.yaml) (per
-  operating system and group), rendered into `~/.config/homebrew/Brewfile` on macOS and
-  `~/.config/winget/packages.json` on Windows, and installed by the scripts in
-  [`home/.chezmoiscripts/`](../home/.chezmoiscripts)
+  operating system and group), rendered into `~/.config/homebrew/Brewfile` on macOS and Linux
+  (with the Flatpak apps on Linux) and `~/.config/winget/packages.json` on Windows, and installed
+  by the scripts in [`home/.chezmoiscripts/`](../home/.chezmoiscripts)
   ([0011](adr/0011-packages-declared-in-repo.md)).
 - **Runtimes**: one list per person in [`home/dot_config/mise/`](../home/dot_config/mise);
   `~/.config/mise/config.toml` links to the person's list

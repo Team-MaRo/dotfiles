@@ -26,7 +26,7 @@
 .gnupg/gpg-agent.conf
 {{ end }}
 
-{{ if or (ne .chezmoi.os "darwin") .ephemeral }}
+{{ if or (not (has .chezmoi.os (list "darwin" "linux"))) .ephemeral }}
 .config/homebrew
 {{ end }}
 

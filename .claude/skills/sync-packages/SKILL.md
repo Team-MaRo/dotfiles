@@ -14,8 +14,9 @@ The decisions behind this are in `docs/adr/0011-packages-declared-in-repo.md` an
 ## Where things live
 
 - `home/.chezmoidata/packages.yaml`: `packages.<os>.<group>` with `taps`, `brews`, `casks`, `mas`
-  (name: App Store id) on macOS, `winget` (package ids) and `msstore` (name: store id) on
-  Windows, and the global lists `packages.composer` and `packages.pnpm`.
+  (name: App Store id) on macOS, `brews`, `casks` and `flatpaks` (app id, or a map with `id`,
+  `remote` and `url` for apps outside Flathub) on Linux, `winget` (package ids) and `msstore`
+  (name: store id) on Windows, and the global lists `packages.composer` and `packages.pnpm`.
 - Groups: `common` (every machine of that OS), one per person (`manuele`, `robine`), `work`, and
   host groups such as `gaming`. A machine gets `common` + its person + `work` when its profile
   says so + the groups in its host map entry. Read the profile with `chezmoi data` (`.person`,
@@ -114,5 +115,9 @@ runtimes and libraries that apps pull in (Visual C++ redistributables, .NET runt
 WindowsAppRuntime, UI.Xaml, DirectX, VCLibs) and runtimes that come from mise. Uninstalling is
 `winget uninstall --id <id> --exact`, a command for the user. The same ask-then-edit flow applies.
 
-The list for Linux (flatpak) follows the same shape once it exists in `packages.yaml`; compare
-with `flatpak list --app --user`.
+On Linux the Brewfile also lists the Flatpak apps, so the macOS commands above work without
+`mas`; `brew bundle dump --flatpak --file=-` prints the installed Flatpaks as Brewfile lines,
+with their remotes, without writing a file. `flatpak list --app --columns=application,installation,origin`
+shows each app's installation: emulators installed by EmuDeck (user installation) stay off the
+list, EmuDeck updates them. Uninstalling is `flatpak uninstall --delete-data <app id>`, a command
+for the user.

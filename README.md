@@ -58,7 +58,7 @@ chezmoi update    # git pull + apply
 chezmoi edit <file> # edit the source of a managed file
 ```
 
-Packages are listed in [`home/.chezmoidata/packages.yaml`](home/.chezmoidata/packages.yaml): add one to its group there and run `chezmoi apply`. On macOS, Homebrew's own commands compare the list with the machine:
+Packages are listed in [`home/.chezmoidata/packages.yaml`](home/.chezmoidata/packages.yaml): add one to its group there and run `chezmoi apply`. On macOS and Linux, Homebrew's own commands compare the list with the machine (on Linux including the Flatpak apps):
 
 ```sh
 brew bundle check --verbose   # listed but not installed

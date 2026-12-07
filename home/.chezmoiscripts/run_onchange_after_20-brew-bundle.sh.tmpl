@@ -1,7 +1,10 @@
-{{- if and (eq .chezmoi.os "darwin") (not .ephemeral) -}}
+{{- $linuxbrew := and (eq .chezmoi.os "linux") (stat (joinPath .homebrewPrefix "bin/brew")) -}}
+{{- if and (or (eq .chezmoi.os "darwin") $linuxbrew) (not .ephemeral) -}}
 #!/bin/bash
 # Installs what ~/.config/homebrew/Brewfile lists; runs again when its content changes.
-# Only installs what is missing: upgrades run on their own schedule (25-brew-autoupdate).
+# Only installs what is missing: upgrades run on their own schedule (25-brew-autoupdate) on macOS,
+# by hand on Linux. On Linux it runs where Homebrew is already installed, and the Brewfile also
+# lists the Flatpak apps.
 # Brewfile: {{ includeTemplate "dot_config/homebrew/Brewfile.tmpl" . | sha256sum }}
 set -euo pipefail
 
