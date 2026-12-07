@@ -1,8 +1,8 @@
 {{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64") (not .ephemeral) -}}
 #!/bin/sh
 # mise for Intel Macs, where Homebrew would compile it with rust and llvm: mise's own installer,
-# into ~/.local/bin. Runs on every apply until mise is there; script 30 installs the runtimes at
-# the apply after. A firewall that blocks mise.run leaves the Mac without runtimes but doesn't
+# into ~/.local/bin. Runs on every apply until mise is there; script 30 then installs the
+# runtimes. A firewall that blocks mise.run leaves the Mac without runtimes but doesn't
 # fail the apply.
 set -eu
 
