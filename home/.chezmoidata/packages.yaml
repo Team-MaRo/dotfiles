@@ -265,6 +265,91 @@ packages:
         Microsoft Outlook: 985367838
         Sweet Home 3D: 669289700
 
+  # Homebrew for command-line tools and fonts, Flatpak for apps (system-wide, from Flathub unless
+  # an entry names its remote). A flatpak entry is its app id, or a map with `id` and brew bundle's
+  # `remote` (a remote name or a .flatpakref URL) and `url` (where a named remote is added from).
+  linux:
+    # Every Linux machine.
+    common:
+      brews:
+        - mise
+        - starship
+      casks:
+        - 1password-cli
+        - claude-code@latest
+        - font-meslo-for-powerlevel10k # MesloLGS NF, the font of the Konsole profile
+      flatpaks:
+        - com.github.tchx84.Flatseal
+        - id: com.onepassword.OnePassword
+          remote: https://downloads.1password.com/linux/flatpak/1Password.flatpakref
+        - org.kde.kwalletmanager
+
+    manuele:
+      # SteamOS ships jq, btop and htop.
+      brews:
+        # Shell and the tools these dotfiles set up
+        - fzf
+        - neovim
+        # Git and forges
+        - gh
+        - git-lfs
+        - lazygit
+        # Files, media, data
+        - yq
+      flatpaks:
+        # Browsers, mail and chat
+        - com.brave.Browser
+        - com.discordapp.Discord
+        - com.slack.Slack
+        - eu.betterbird.Betterbird
+        - org.signal.Signal
+        - org.telegram.desktop
+        - us.zoom.Zoom
+        # Development
+        - com.jetbrains.PhpStorm
+        - com.syntevo.SmartGit
+        - com.visualstudio.code
+        # Network and security
+        - ch.protonmail.protonmail-bridge
+        - com.bktus.gpgfrontend
+        - com.protonvpn.www
+        - com.rustdesk.RustDesk
+        # Files, documents, notes
+        - com.calibre_ebook.calibre
+        - md.obsidian.Obsidian
+        - me.kozec.syncthingtk
+        - org.libreoffice.LibreOffice
+        - org.localsend.localsend_app
+        - org.qbittorrent.qBittorrent
+        # Media and design
+        - com.mastermindzh.tidal-hifi
+        - com.spotify.Client
+        - fr.handbrake.ghb
+        - org.audacityteam.Audacity
+        - org.blender.Blender
+        - org.gimp.GIMP
+        - org.inkscape.Inkscape
+        - org.videolan.VLC
+        # 3D printing
+        - com.prusa3d.PrusaSlicer
+        - com.ultimaker.cura
+
+    # Host groups, named in the host map.
+    # Game launchers and tools; emulators come from EmuDeck, which installs and updates them itself.
+    gaming:
+      flatpaks:
+        - com.github.Matoking.protontricks
+        - com.github.mtkennerly.ludusavi
+        - com.heroicgameslauncher.hgl
+        - com.moonlight_stream.Moonlight
+        - com.usebottles.bottles
+        - io.github.philipk.boilr
+        - id: moe.launcher.an-anime-game-launcher
+          remote: launcher.moe
+          url: https://gol.launcher.moe/gol.launcher.moe.flatpakrepo
+        - net.davidotek.pupgui2
+        - net.lutris.Lutris
+
   windows:
     # Every Windows PC.
     common:
