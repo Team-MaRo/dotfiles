@@ -2,15 +2,13 @@
   "$schema": "https://opencode.ai/config.json",
   // Versions pinned deliberately (supply-chain hygiene: review before updating).
   // dcp: settings in dcp.jsonc (autoUpdate off, compress asks first).
-  //   dcp fails to load silently on opencode 1.17.x (upstream issue #585); if
-  //   /dcp disappears after a cache wipe, reapply: npm install --prefix \
-  //   ~/.cache/opencode/packages/@tarquinen/opencode-dcp@3.1.14 \
-  //   @tarquinen/opencode-dcp@3.1.14 @opencode-ai/plugin@1.15.5
+  //   On opencode v2 the TUI may report "RPC is unavailable: dcp" while the
+  //   server part works (upstream issue #688).
   // notifier: settings in opencode-notifier.json — keep "node-notifier" there,
   // the default osascript path has a command-injection bug (upstream issue #85).
   "plugin": [
-    "@tarquinen/opencode-dcp@3.1.14",
-    "@mohak34/opencode-notifier@0.2.8"
+    "@tarquinen/opencode-dcp@3.2.2",
+    "@mohak34/opencode-notifier@1.3.4"
   ],
   // Gate mutating git commands: the model may propose them, the user approves
   // (enforces the "never modify git state unless told" rule mechanically).
