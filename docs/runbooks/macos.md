@@ -84,7 +84,6 @@ quoted as macOS shows them in German, with the English label in parentheses.
 - **OrbStack**: open the app once to finish its setup.
 - **JetBrains Toolbox**: sign in, install PhpStorm and Android Studio from it.
 - **NetBird**: sign in from the menu-bar app (single sign-on in the browser).
-- **GitKraken**: sign in; its settings come from the account.
 - **TextSniper**: `Settings` > `Launch at Login`. The App Store app cannot be set from outside.
 
 ### Robine's Mac
