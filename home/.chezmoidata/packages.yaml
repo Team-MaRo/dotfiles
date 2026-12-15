@@ -247,9 +247,6 @@ packages:
         Windows App: 1295203466
 
     robine:
-      brews:
-        # Claude Code's status line; Manuele's Mac runs his build from the project's checkout.
-        - team-maro/tap/cc-statusline
       casks:
         - adobe-creative-cloud
         - blender
@@ -258,6 +255,8 @@ packages:
         - microsoft-teams
         - pika
         - scroll-reverser
+        # Claude Code's status line; Manuele's Mac runs his build from the project's checkout.
+        - team-maro/tap/cc-statusline
         - vanilla
         - xppen-pentablet
       mas:
@@ -276,11 +275,11 @@ packages:
       brews:
         - mise
         - starship
-        - team-maro/tap/cc-statusline # Claude Code's status line
       casks:
         - 1password-cli
         - claude-code@latest
         - font-meslo-for-powerlevel10k # MesloLGS NF, the font of the Konsole profile
+        - team-maro/tap/cc-statusline # Claude Code's status line
       flatpaks:
         - com.github.tchx84.Flatseal
         - id: com.onepassword.OnePassword

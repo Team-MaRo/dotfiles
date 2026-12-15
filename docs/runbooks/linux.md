@@ -15,9 +15,7 @@ with the English label in parentheses.
    be uninstalled. Homebrew's glibc is not installed on a new Deck (Homebrew refuses it where the
    system's glibc is newer); on Manuele's Steam Deck, where it was installed in 2025, it is
    Homebrew's loader and stays, and `packages.linux.steamdeck` lists it for that machine.
-   `brew doctor` reports `bin/gcc` as a file Homebrew did not create: a chezmoi script links it
-   to Homebrew's gcc, so formulae without a bottle install. Everything Homebrew installs stays in
-   `/home`, which SteamOS updates keep.
+   Everything Homebrew installs stays in `/home`, which SteamOS updates keep.
    Not repeated on 2026-12-06: the Steam Deck, bought in December 2024, already had Homebrew.
 2. **1Password**: install the Flatpak from 1Password's own remote,
    `flatpak install https://downloads.1password.com/linux/flatpak/1Password.flatpakref`, and
