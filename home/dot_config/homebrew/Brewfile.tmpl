@@ -24,7 +24,7 @@ brew {{ . | quote }}
 {{-     end }}
 {{-   end }}
 {{-   range dig "casks" list $group }}
-cask {{ . | quote }}
+cask {{ . | quote }}{{ if contains "/" . }}, trusted: true{{ end }}
 {{-   end }}
 {{-   range $name, $id := dig "mas" dict $group }}
 mas {{ $name | quote }}, id: {{ $id }}
