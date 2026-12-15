@@ -1,4 +1,6 @@
 [tools]
+# Claude Code's status line; on the Mac it comes from Homebrew.
+"github:Team-MaRo/cc-statusline" = { version = "latest", os = ["windows"] }
 go = "latest"
 "go:github.com/bootdotdev/bootdev" = "latest"
 node = "lts"
