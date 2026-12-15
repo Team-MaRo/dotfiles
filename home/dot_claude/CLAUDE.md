@@ -134,6 +134,11 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
 - What I report from a device — a screenshot, what the hardware actually did — outranks reasoning from specs or docs. If you think the spec contradicts my fix, say so in one sentence and build my version anyway, or build both and let the device decide; never spend more than one round defending a prediction against a screenshot. Change one variable per device round, so the result says which one mattered.
 - Before starting a dev server (Vite, Flutter, or anything else), check whether one is already running for the project — its port, `lsof -nP -iTCP -sTCP:LISTEN`, the process list — and use that one. If it doesn't answer, say so and ask rather than starting a second.
 - Text for Jira or Confluence is Markdown with no line breaks within a paragraph. When it fits in the terminal window, put it in the chat; when it is longer, write it to a `.md` file and give me the path — copying from the terminal garbles content taller than the window, so I paste those via TextEdit.
+- In the IWF space, every text you write for others to read says that it is from Claude, so nobody has to guess who "ich" is.
+  That means anywhere IWF people read it: GitHub `iwf-web`, `git.iwf.io`, Jira, Confluence, mail, chat. It covers comments, reviews, issues, PR/MR descriptions, tickets and pages, whether you post the text or hand it to me to paste.
+  Start it with a line of its own in the text's language: `**🤖 Claude:**`. My own words in the same post go under `**Manuele:**`.
+  "Ich"/"I" in such a text is Claude, so never claim something for me that you did or think.
+  Include the line in every draft without being asked. Commit messages, code and code comments stay without it.
 - "Not verified" is not a result when I could have checked it: read the code, run the query or the test first, and report what came out. List something as unverified only when checking is not possible from here (no access, it would need a risky or outward-facing action), and say which.
 - Read a Jira ticket with all its fields (`fields: ["*all"]`), never a hand-picked list: custom fields hold acceptance criteria, developer notes and mockup links. Read every non-null field and open the links in them (mockups, Confluence pages) before planning.
 
