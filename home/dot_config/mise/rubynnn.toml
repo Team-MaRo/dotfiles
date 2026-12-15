@@ -1,6 +1,7 @@
 [tools]
 # Claude Code's status line; on the Mac it comes from Homebrew.
 "github:Team-MaRo/cc-statusline" = { version = "latest", os = ["windows"] }
+fzf = "latest" # `cd <Tab>` (zsh-interactive-cd) picks a folder with it
 go = "latest"
 "go:github.com/bootdotdev/bootdev" = "latest"
 node = "lts"
