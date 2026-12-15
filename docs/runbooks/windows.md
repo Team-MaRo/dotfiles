@@ -67,6 +67,11 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 ### Robine's PC
 
+- **Claude Code's status line**: mise installs `cc-statusline`, but the Claude settings on Robine's
+  machines are not in this repository. Add the `statusLine` block for Windows from the
+  [project's README](https://github.com/Team-MaRo/cc-statusline#wire-into-claude-code) to
+  `%USERPROFILE%\.claude\settings.json`, and start Claude Code from PowerShell, whose profile puts
+  mise's tools on the PATH.
 - **Adobe apps** (Photoshop, Illustrator, Premiere Pro, After Effects, Acrobat): install from the
   Creative Cloud app.
 - **Armoury Crate**: install with ASUS's tool from the motherboard's support page. winget's
