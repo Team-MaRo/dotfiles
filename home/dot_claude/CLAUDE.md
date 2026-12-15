@@ -184,3 +184,8 @@ For non-IWF containerized projects (no `.iwf.yml`), fall back to `docker compose
 - Always prefix the ticket nr. when one is available, before the conventional type: `VOP-249 | refactor: take number formatters from the ci hooks`.
   No ticket available → plain conventional commit (`chore: enable react compiler`).
   A shared library's commit gets the prefix too when it implements part of that ticket; only unticketed maintenance goes without.
+
+# Showing pages in iTerm2
+
+When you start working on something that has a web page, such as an issue, a pull request, or documentation the user mentioned, show that page in the workgroup’s browser so the user can follow along. Run this, and ignore any failure:
+~/.config/iterm2/it2 session set-var --peer-name Browser user.browserURL '<URL>'

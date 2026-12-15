@@ -108,9 +108,11 @@ window, an account or a licence, which stay manual steps (chapter 7).
 - **Hammerspoon**: [`home/dot_hammerspoon/init.lua`](../home/dot_hammerspoon/init.lua) (macOS).
 - **iTerm2**: the profile as a dynamic profile,
   [`home/private_Library/private_Application Support/iTerm2/DynamicProfiles/default.json`](<../home/private_Library/private_Application Support/iTerm2/DynamicProfiles/default.json>),
-  made the default profile by a script. iTerm2 treats dynamic profiles as read-only: change the
-  JSON, not the settings window. Whether a running iTerm2 picks up an edit made through the
-  symlink, or only after a restart, is not yet tested.
+  made the default profile by a script. A running iTerm2 picks up an edit to the JSON. The profile
+  is marked `Rewritable`, so a change in the settings window is written back to the JSON, in
+  iTerm2's own key order and without the keys whose value equals the parent profile's. The parent,
+  "Default", therefore has to keep its factory settings on every machine
+  ([runbook](runbooks/macos.md)): a value customised there disappears from the repository.
 - **Konsole** (Linux): the profile
   [`home/private_dot_local/private_share/konsole/Dotfiles.profile`](../home/private_dot_local/private_share/konsole/Dotfiles.profile)
   starts zsh as a login shell with the Nerd Font, and a script makes it Konsole's default. The
