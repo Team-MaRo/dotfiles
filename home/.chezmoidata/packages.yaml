@@ -172,7 +172,6 @@ packages:
       casks:
         - adobe-acrobat-reader
         - autodesk-fusion
-        - balenaetcher
         - bartender
         - battle-net
         - betterdisplay
@@ -185,6 +184,7 @@ packages:
         - devutils
         - dotnet-sdk
         - epic-games
+        - etcher
         - filmcraft
         - flutter
         - freecad
@@ -200,7 +200,7 @@ packages:
         - librewolf
         - lm-studio
         - logi-options+
-        - meta-quest-remote-desktop
+        - meta-quest-virtual-display
         - meta-vr-developer-hub
         - minecraft
         - netbird-ui
