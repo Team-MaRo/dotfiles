@@ -14,6 +14,7 @@ packages:
     common:
       taps:
         - domt4/autoupdate # `brew autoupdate`: the daily upgrade job
+        - team-maro/tap
       brews:
         - git
         - mas
@@ -46,6 +47,7 @@ packages:
         - stats
         - steam
         - t3-code
+        - team-maro/tap/betterbird # not in Homebrew's own casks: Apple did not sign it
         - the-unarchiver
         - visual-studio-code
         - whatsapp
@@ -245,8 +247,6 @@ packages:
         Windows App: 1295203466
 
     robine:
-      taps:
-        - team-maro/tap
       brews:
         # Claude Code's status line; Manuele's Mac runs his build from the project's checkout.
         - team-maro/tap/cc-statusline

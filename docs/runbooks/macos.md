@@ -34,7 +34,7 @@ quoted as macOS shows them in German, with the English label in parentheses.
 - On Manuele's Mac, `Systemeinstellungen` > `Allgemein` > `Time Machine` > `Optionen…`
   (Options): exclude `/Applications`. The button only appears once a backup volume is added
   (`Backup-Volume hinzufügen …`). Homebrew casks and App Store apps come back from the
-  package list; apps installed by hand (Betterbird) are not in the backup and have to be
+  package list; apps installed by hand (qBittorrent) are not in the backup and have to be
   downloaded again. Not scripted: `tmutil` needs Full Disk Access for the terminal, which only
   System Settings can grant.
 - Grant the permissions macOS asks for at the first start of an app (`Bedienungshilfen`
@@ -57,9 +57,9 @@ quoted as macOS shows them in German, with the English label in parentheses.
 - **iTerm2**: leave the regular "Default" profile untouched. The "Dotfiles" profile from this
   repository, which a script makes the default, lists only what differs from iTerm2's factory
   profile and takes everything else from "Default".
-- **Betterbird** has no Homebrew cask: download it from https://www.betterbird.eu/downloads/,
-  move it to `/Applications`, then remove the quarantine flag, which blocks the start because of
-  its signature: `xattr -dr com.apple.quarantine /Applications/Betterbird.app`.
+- **Betterbird**, where it was once installed by hand: quit it and move the app to the trash before
+  `chezmoi apply`, since Homebrew does not replace an app it did not install. The mail is in
+  `~/Library/Thunderbird` and stays.
 - **uBlock Origin**, in every browser: `Dashboard` > `Filter lists` > `Import`, add
   `https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts`.
 
