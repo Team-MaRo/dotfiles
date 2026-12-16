@@ -1,4 +1,6 @@
 [tools]
+# Mac only: it compiles with Rust, which the Steam Deck does not have.
+"cargo:matrix-commander" = { version = "latest", os = ["macos"] }
 node = "lts"
 php = "latest"
 python = "latest"
