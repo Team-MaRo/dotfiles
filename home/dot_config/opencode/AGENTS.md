@@ -30,6 +30,10 @@ the committing rules now live in the git-committing skill._
   Reading git (status, log, diff, show, blame) is always fine.
 - The agent makes every commit, never the user — so never tell the user to commit, only present the message.
   Commit only on the user's explicit go: staged files are not approval, even when everything is staged.
+- The user always stages everything (never a subset or parts of a file), so staged means "reviewed", not "the next commit".
+  Splitting is the agent's job: commit each part with explicit paths (`git commit -m "…" -- <file> …`), plan splits at file granularity while writing, decide split or not and state it with the messages.
+- Only the user's words "commit" / "push", or a yes to a question naming them, are the go; a branch, release or version they name says where the work goes, not that you may commit.
+  "Push" means run `git push` yourself; a force-push only when their words cover that push (like "amend and push"), with `--force-with-lease=<branch>:<old sha>`.
 - **Never `git stash`** — it can silently wipe uncommitted/untracked work in progress that can't be recovered.
   If you think a stash is needed, stop and ask instead.
 - Mutating git commands are also gated by permission prompts (and `git stash` is hard-denied).
@@ -95,6 +99,7 @@ the committing rules now live in the git-committing skill._
 - Don't fabricate values, keys, fixtures, or config to make something "work".
   If a needed value/endpoint/key doesn't exist, surface that rather than inventing it.
 - Find the project's own commands (package scripts / Makefile / task runner / README) and use those rather than assuming a generic command.
+- A test that writes on a live system first asserts that the code under test is actually loaded (non-empty file, `function_exists()`, otherwise exit) and runs against a throwaway user or record, never a real person's account; reading checks first, writes last.
 - If your context was compacted/compressed during a task, don't trust your memory of the original instructions — re-open the durable sources (the command definition, the working/plan file, the ticket) and re-check the required deliverable before finishing.
 
 ## Reuse and fit in
@@ -112,6 +117,8 @@ the committing rules now live in the git-committing skill._
   Measured design values and exported artwork are facts and may be carried over as-is.
 - Small components, one responsibility each.
   The user reviews by staging files, so file-level granularity is how a change is read.
+- "The same everywhere" across repositories means the same layout, not copies: each repo's file holds only what applies to it (its own branch names, only the paths and package types it has).
+  What is truly identical belongs in a shared, central place; never drop a useful comment for uniformity.
 - Use the project's established patterns for cross-cutting concerns (data fetching, state, logging, auth, errors);
   don't hand-roll a one-off when a shared mechanism exists.
 - Keep changes minimal and on-scope.
@@ -125,6 +132,15 @@ the committing rules now live in the git-committing skill._
   Hand over the exact command (for `! <command>` or a separate terminal); never run it.
 - "How do I X?" asks for instructions, not for it to be done.
   Give the exact command with a short reason per flag; run it only when the user says "do it"/"run it" or it is a read-only check needed to answer.
+- Commands the user has to run are guided in the chat, one step at a time with the output to expect, waiting for their result before the next step.
+  A file may hold the full set as a backup, never the guidance itself.
+- Before asking the user about the state of a site or system, check it read-only yourself (MCP abilities, kubectl, `gh`, public pages); ask only for decisions or what exists only on their devices or accounts.
+- When the user says some open items need no more mentioning, leave them out of later answers — but never write them down as a "do not list again" list anywhere.
+- When the user asks how options differ, explain them in the reply and let them answer in chat: a question dialog hides the text written before it.
+  Use one only when each question and option stands on its own, with every explanation inside the option descriptions.
+- Values the user copies into a web form (anything longer than a few words) go in the chat, each in its own fenced code block under a short label — never in a Markdown table (the terminal wraps cells and the copy brings borders along) and never in a file.
+- When pointing the user to a UI (menus, buttons, settings) or quoting its text, use the wording exactly as it appears on their screen, in that interface's language — German in a de_CH wp-admin, English on GitHub.
+  If you can't tell which language they see, give both; page text is quoted in the site's own language.
 - What the user reports from a device — a screenshot, what the hardware actually did — outranks reasoning from specs or docs.
   If the spec seems to contradict their fix, say so in one sentence and build their version anyway, or build both and let the device decide; never spend more than one round defending a prediction against a screenshot.
   Change one variable per device round, so the result says which one mattered.
@@ -132,6 +148,8 @@ the committing rules now live in the git-committing skill._
   If it doesn't answer, say so and ask rather than starting a second.
 - Reply in English, even when tickets, UI, screenshots or domain terms are German.
   German stays only where it is literal content: quoted text, translation values, identifiers.
+- The user is in Europe/Zurich: clock times in chat are Zurich local time, without UTC labels, and dates are written the Swiss way: `03.12.` or `03.12.2026` (day, month, year with dots), never month first and never with dashes.
+  Where a command needs UTC or another date format, convert it and hand over the finished value; repo docs and notes keep their own formats.
 - Never run a build (`yarn build`, `pnpm build`, `vite build`, …).
   Verify frontend changes with lint, the type check and tests; the user keeps dev servers running in their own tabs, and a build overwrites what they serve.
 - A proposed edit to an existing document (Confluence, a wiki page) shows the before and the after of the passage verbatim, says where it is (section, table, row, column) and what changed.
@@ -228,12 +246,32 @@ and you've stated clearly what was verified and what (if anything) is still unve
 - Before adding a library, check the project's package manifest (`package.json`, `composer.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, …) and prefer what's already declared.
   Adding a new one is fine when it genuinely reduces complexity or makes the code more readable — don't hand-roll something gnarly just to avoid a dependency.
 - Prefer the native mechanism of the tool already in use over another program (e.g. `terraform.tfvars` rather than direnv or a sourced env file); mention an alternative only if the native one can't do the job, and never re-propose one the user declined.
+- In the user's personal repos (Team-MaRo, D3strukt0r), GitHub Actions are referenced by their major version (`actions/checkout@v7`), never a commit SHA or an exact release tag; in IWF repos the choice is still open, so follow what the repo already does.
+- A project's version changes only with a release the user asked for: a new project starts at 0.1.0 and stays there; test builds keep the same version.
+
+## Upstream contributions
+
+- Search first (issues and PRs, open and closed, several phrasings; discussions or feedback portal), then an issue with the project's template, then the PR referencing it ("Closes #N"), in the project's commit style and following its template and CONTRIBUTING. A CLA is the user's to sign.
+- `gh pr create --body-file` skips the project's PR template: read it and CONTRIBUTING first and build the body from them.
+- Mention the right maintainers (and the code's author where useful) in the post itself, unless the project forbids pings; fix a forgotten mention by editing the body, never by a comment.
+- When something already posted is wrong, edit it in place: no added paragraph, no extra comment, no comment explaining a CI failure maintainers can see.
+- A kept workaround names its upstream issue and goes once the fix is released; a fork exists only to hold a PR and is deleted once it is merged or closed.
+
+## The user's Mac, accounts and private data
+
+- Secrets are never printed: in 1Password read only explicitly named fields (an "everything not CONCEALED" filter lets OTP seeds through); check secrets by length or hash only; mask app settings by key name (`token`, `password`, `secret`, `key`, `salt`).
+- In personal projects use only the personal 1Password account (`--account my.1password.com`); never touch the work account or any employer system.
+- Never write the EICAR test string to a file on the Mac (Sophos logs it); pipe it into the target instead.
+- `~/Desktop` and `~/Documents` sync to iCloud: exports with personal data or secrets go into their own folder under `~/Projects/` or a scratch folder — never there, never into a repo's working tree, never directly in `~`.
+- Coreutils are GNU, `sed` is BSD (`sed -i ''`); the shell is zsh (no word splitting of `$VAR`, `?` and unmatched globs fail, `path` is `PATH`).
+- No home address or last names of the user on public pages; propose them only where a law clearly requires it, and say which.
 
 ## Keeping docs in sync
 
 - When you change something a project's `AGENTS.md` / `README` / contributing docs describe, update that doc in the same change so it stays accurate.
 - Knowledge about a project (decisions and their reasons, gotchas, runbooks) goes into the project's own docs, wherever it keeps them (README, `AGENTS.md`, `docs/`, a wiki) — not into notes that live only on one machine.
   In a new repo, or one with no convention against it, use `docs/`; in a work repo without such docs, ask before adding one.
+- Open todos, plans that are never committed, and what must not become public go into a gitignored `notes/` folder in the project (its `notes/README.md` says how the notes are kept and holds their index), never into tool-specific memory that isn't backed up. Personal working rules belong in this file.
 
 ## Writing plans for Claude
 

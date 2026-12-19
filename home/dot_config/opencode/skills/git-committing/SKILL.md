@@ -28,6 +28,12 @@ description: Use when the user asks you to commit or prepare a commit — author
   (ticket prefix included). Say **what** changed, not why; staying general is fine.
   Title only, never a body/description — if a title can't convey everything a commit contains,
   the commit is too big: split it.
+- But group related changes: a batch pushed together is one commit (all minor upgrades of a wave,
+  not one per component); split only where one part could be reverted alone and the parts are
+  unrelated features. No docs-only commits: a small doc change rides along with the next code
+  commit; docs waiting on their own go out together as one commit, never split by topic.
+- Never a real person's name in a commit message: use their username or their role. App and
+  domain names that contain a name stay.
 - **IWF repos** (remote `git.iwf.io` or `github.com/iwf-web`): prefix the ticket nr. whenever one is
   available, before the conventional type — `VOP-249 | refactor: take number formatters from the ci
   hooks`; no ticket → plain conventional commit (`chore: enable react compiler`). A shared library's

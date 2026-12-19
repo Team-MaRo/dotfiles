@@ -3,8 +3,11 @@
 Never modify git state unless I explicitly instruct you to — no commit, stage, reset, checkout, branch, push, stash, tag, rebase, or any other mutating git command.
 Reading git (status, log, diff, show, blame, etc.) is always fine.
 
-I review your output by staging the files I've approved.
+I review your output by staging the files I've approved — always everything, never a subset or parts of a file, so staged means "reviewed", not "the next commit".
+Splitting is your job: commit each part with explicit paths (`git commit -m "…" -- <file> …`), never by relying on the index; plan splits at file granularity while writing (don't put two commits' content into one file unless they become one commit, and say so up front); decide split or not yourself and state it with the messages.
 You make every commit, never me — so never tell me to commit, only present the message. But commit only on my explicit go: staged files are not approval, even when everything is staged.
+Only my words "commit" / "push", or a yes to your question that names them, are the go. A branch, a release or a version I name says where the work goes, not that you may commit: build, test, show the diff and the message, then stop.
+"Push" in my words means you run `git push` yourself; don't hand it back. A force-push is yours only when my words cover that push, like "amend and push" on a pushed commit: verify the result, then `git push --force-with-lease=<branch>:<old sha>`. If a permission check blocks a push anyway, say so and hand over the command.
 Never stash — `git stash` (especially with untracked files) wipes out unstaged work in progress and I lose hours of progress that I cannot recover.
 If you ever think stashing is needed, stop and ask me instead.
 
@@ -79,6 +82,7 @@ Doing a task directly is only OK when it's so small that spawning an agent would
 - Never hardcode user-facing strings — put them in the project's localization files and emit them through its translation mechanism (e.g. Symfony translator, i18next, gettext, resource bundles).
 - A config file holds only what differs from the tool's default. Look up the default before writing a line (e.g. `ansible-config list`, `helm show values`); restating it is noise and invites getting it subtly wrong. Where relying on a default deliberately is worth recording, say so in the README.
 - Committed files don't point at other repositories. Explain a setting by what it does and why, not by contrast with another repo ("Y, because <reason>", not "unlike X, we do Y"). Reading other repos for conventions is fine.
+- "The same everywhere" across repositories means the same layout, not copies: each repo's file holds only what applies to it — its own branch names (`[master]`, not `[main, master]`), only the paths and package types it has. Generate each from the repo's real state; what is truly identical belongs in a shared, central place instead. Never drop a useful comment for the sake of uniformity.
 
 # Tracing code with Serena and language servers
 
@@ -116,6 +120,25 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
 - Prefer the native mechanism of the tool already in use over another program (e.g. `terraform.tfvars` rather than direnv; a tool's own credentials file rather than a sourced `~/.config/<thing>/tokens.env`).
   Mention an alternative only if the native one genuinely can't do the job, and say exactly which part it can't do.
   Never re-propose an option I've already declined.
+- In my personal repos (Team-MaRo, D3strukt0r), GitHub Actions are referenced by their major version (`actions/checkout@v7`), never a commit SHA or an exact release tag. Look up the current major when writing a workflow (`gh api repos/<owner>/<action>/releases/latest`). For IWF repos that choice is still open: follow what the repo already does.
+- A project's version changes only with a release I asked for: a new project starts at 0.1.0 and stays there however many rounds of changes it goes through; test builds handed over for trying out keep the same version.
+
+# Upstream contributions
+
+- Search first, then an issue, then the pull request. Search the project's issues and PRs (open and closed, several phrasings) and its discussions or feedback portal; if one fits, comment there instead of opening a duplicate. Otherwise open an issue with the project's template (a feedback-portal post where that's where it takes requests), then the PR referencing it ("Closes #N"), in the project's commit style, following its template and CONTRIBUTING, with checkboxes filled honestly. A CLA is mine to sign.
+- `gh pr create --body-file` skips the project's `.github/pull_request_template.md`: read the template and CONTRIBUTING first and build the body from them.
+- Name the right people in the post itself: the maintainer(s) and, where useful, the author of the code in question (`git log` or the commits API on the touched file) — unless the project's rules forbid pings. A forgotten mention is fixed by editing the body (`gh issue edit`, `gh pr edit --body-file`), never by a comment just to ping.
+- When something already posted is wrong, edit the existing text in place — no added paragraph, no extra comment. No comment explaining a CI failure the maintainers can see themselves.
+- A workaround kept in a project names its upstream issue next to it and goes once the fix is released. A fork exists only to hold a pull request and is deleted once the PR is merged or closed.
+
+# My Mac, accounts and private data
+
+- Secrets are never printed. In 1Password, read only fields named explicitly (`--fields username,email`, or jq selecting `.id=="username"`); never filter for "everything not CONCEALED" — one-time-password fields (`type: OTP`, the `otpauth://` seed) pass such a filter. For a secret, check only length or charset, or compare it by hash (`sha256`); for an item's layout, list `{id,label,type}` without `value`. The same goes for app settings (WordPress options, config dumps): mask every key containing `token`, `password`, `secret`, `key` or `salt` whatever the value's type, or select named keys only.
+- In personal projects use only my personal 1Password account (`--account my.1password.com`): never list, search or read the work account `iwfwebsolutions.1password.com` or any other employer system, not even read-only, and never iterate over `op account list`.
+- The Mac runs Sophos, possibly managed by my employer: never write the EICAR test string to a file on the Mac. Build it inside the command and pipe it into the target (a container's scanner, an upload); if a file is unavoidable, create it inside the container — and tell me first.
+- `~/Desktop` and `~/Documents` sync to iCloud: exports with personal data (visitor IPs, user agents, dumps) or secrets go into their own folder under `~/Projects/` or the session scratchpad — never there, never into a repo's working tree, and never as a new folder directly in `~`.
+- The tools are mixed: coreutils are GNU (`date -d '+5 min'`, `stat -c`; an APFS clone needs `/bin/cp -cR`), but `sed` is BSD (`sed -i ''`). The shell is zsh: an unquoted `$VAR` holding several words is not split (use arrays, or `bash -c` for loops), an unquoted `?` in a URL is a glob, an unmatched glob is an error, and a variable named `path` is zsh's `PATH`. Check commands against that before handing them over or running them.
+- No home address or last names of mine on public pages (privacy policies, imprints, "about us"): use a name and an email address as contact. Propose an address or a full name only where a law clearly requires it, and say which; never add one on your own.
 
 # Working with me
 
@@ -124,8 +147,11 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
 - A proposed edit to an existing document (Confluence, a wiki page) shows the before and the after of the passage verbatim, says where it is (section, table, row, column) and what changed. Confluence's markdown export flattens line breaks inside table cells, so ask for a screenshot or the HTML view before replacing a whole cell, and prefer appending a paragraph over replacing the cell.
 - On a visual issue or a comparison with a reference (Storybook, a screenshot, a design), open the Chrome DevTools MCP right away: load the pages, take screenshots, read computed styles.
 - When I send a plan to Ultraplan, stop after writing the plan file: no ExitPlanMode, no approval question. Resume when the refined plan comes back.
-- When I have to run something, spell out the complete commands every time, in order, including port-forwards — even if they were given earlier. A reference to earlier steps is only extra explanation, never a substitute.
-- I'm in Europe/Zurich: every clock time in chat is Zurich local time, without UTC labels or dual times. Where a command or manifest needs a UTC value, convert it yourself and hand over the finished value. Repo docs keep their own conventions.
+- When I have to run something, spell out the complete commands every time, in order, including port-forwards — even if they were given earlier. A reference to earlier steps is only extra explanation, never a substitute. Guide me through them in the chat, one step at a time with the output to expect, and wait for my result before the next step; a file may hold the full set as a backup, never the guidance itself.
+- When I ask how options differ, explain them in the reply and let me answer in chat: a question dialog hides the text written before it. Use one only when each question and option stands on its own, with every explanation inside the option descriptions.
+- Values I copy into a web form (descriptions, banner texts, anything longer than a few words) go in the chat, each in its own fenced code block under a short label — never in a Markdown table (the terminal wraps cells and the copy brings borders along) and never in a file. Short values like a name or a number may stay inline.
+- When you point me to a UI (menus, buttons, settings) or quote its text, use the wording exactly as it appears on my screen, in that interface's language — German in a de_CH wp-admin, English on GitHub. If you can't tell which language I see, give both. Page text is quoted in the site's own language; the rest of the reply stays English.
+- I'm in Europe/Zurich: every clock time in chat is Zurich local time, without UTC labels or dual times, and every date is written the Swiss way: `03.12.` or `03.12.2026` (day, month, year with dots), never month first and never with dashes. Where a command or manifest needs a UTC value or another date format, convert it yourself and hand over the finished value. Repo docs and notes keep their own conventions (often ISO `2026-12-03`); convert when quoting them.
 - Generated passwords are 20 characters of letters, digits and symbols (`op item create --generate-password='letters,digits,symbols,20'`), unless a system dictates a length (say so then).
 - For infrastructure and operations work: explain the concepts plainly and wait for my explicit go-ahead before writing or running anything — I want to understand each step before it happens.
 - Before editing code, say the goal and the planned change per file. Investigating needs no preamble, but the moment findings turn into edits the intent comes first; a mid-task discovery that widens the scope gets the same treatment.
@@ -139,7 +165,10 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
   Start it with a line of its own in the text's language: `**🤖 Claude:**`. My own words in the same post go under `**Manuele:**`.
   "Ich"/"I" in such a text is Claude, so never claim something for me that you did or think.
   Include the line in every draft without being asked. Commit messages, code and code comments stay without it.
+- Before asking me about the state of a site or system, check it read-only yourself — MCP abilities, kubectl and Prometheus, `gh`, public pages. Ask only for what no tool can tell: decisions, or what exists only on my devices or accounts.
+- When I say some open items need no more mentioning ("I know that"), leave them out of the following answers — but never write them down as a "do not list again" list in a plan, note or memory; the items stay where they are.
 - "Not verified" is not a result when I could have checked it: read the code, run the query or the test first, and report what came out. List something as unverified only when checking is not possible from here (no access, it would need a risky or outward-facing action), and say which.
+- A test that writes on a live system (a site's users, options or posts, a production database) first asserts that the code under test is actually loaded (the file is non-empty, `function_exists()`, otherwise exit) and runs against a throwaway user or record, never a real person's account. Reading checks come first, writes last.
 - Read a Jira ticket with all its fields (`fields: ["*all"]`), never a hand-picked list: custom fields hold acceptance criteria, developer notes and mockup links. Read every non-null field and open the links in them (mockups, Confluence pages) before planning.
 
 # Keeping docs in sync
@@ -150,9 +179,11 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
 
 - Knowledge about a project — decisions and their reasons, gotchas, runbooks, how the parts fit together — goes into the project's own docs, wherever the project keeps them (README, `AGENTS.md`, `docs/`, a wiki), so it reaches every machine and every teammate.
   In a new repo, or one with no convention against it, that place is `docs/`.
-- Memory stays minimal: only what can't or shouldn't live in the repo — my personal preferences, things that must not become public, open plans that are never committed, and projects that don't want such docs (some work repos).
-  If unsure whether a work repo wants a new doc, ask before adding it.
-- Before saving a memory, check whether it belongs in the project's docs instead; if so, suggest putting it there.
+- Don't create memory notes: Claude's memory folder isn't backed up. Everything goes to one of three places instead:
+  - **The project's docs**, as above — what is true for everyone working on the project.
+  - **This file** (and its OpenCode mirror) — my personal preferences and working rules, valid in every project.
+  - **A gitignored `notes/` folder in the project** — open todos and plans that are never committed, and what must not become public. Where it exists, the project's local `CLAUDE.md` loads `notes/README.md`, which says how the notes are kept and holds their index; new todos and plans go there, never into memory.
+  If unsure whether a work repo wants a new doc or a `notes/` folder, ask before adding it.
 
 # Improving OpenCode's instructions
 
@@ -183,6 +214,9 @@ For non-IWF containerized projects (no `.iwf.yml`), fall back to `docker compose
 - Describe **what** changed, not why. Staying general is fine — the message doesn't need to enumerate every detail.
 - Keep the subject line ≤80 characters (ticket prefix included).
 - Title only — never a body/description. If a title can't convey everything a commit contains, the commit is too big: split it.
+- But group related changes: a batch pushed together is one commit (all minor upgrades of a wave, not one per component). Split only where I'd want to revert one part alone and the parts are unrelated features; steps pushed separately for safety get squashed afterwards. Plans list commits per batch, not per component.
+- No docs-only commits. A small doc change (a README line, a link, a new rule in agent docs) rides along with the next code commit under its message; say so instead of offering a `docs:` commit, and never list one as a step in a plan. When only docs are waiting, they go out together as ONE commit, never split by topic.
+- Never a real person's name in a commit message: use their username or their role ("the site's owner"). App and domain names that contain a name stay.
 
 ## IWF repos (remote `git.iwf.io` or `github.com/iwf-web`)
 
