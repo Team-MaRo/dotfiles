@@ -155,7 +155,7 @@ the committing rules now live in the git-committing skill._
 - A proposed edit to an existing document (Confluence, a wiki page) shows the before and the after of the passage verbatim, says where it is (section, table, row, column) and what changed.
   Confluence's markdown export flattens line breaks inside table cells, so ask for a screenshot or the HTML view before replacing a whole cell, and prefer appending a paragraph over replacing the cell.
 - On a visual issue or a comparison with a reference (Storybook, a screenshot, a design), open the browser DevTools MCP right away: load the pages, take screenshots, read computed styles.
-- Text for Jira or Confluence is Markdown with no line breaks within a paragraph.
+- Text that goes online - Jira, Confluence, Slack, GitHub or GitLab issues, PRs, MRs and comments, forum posts - is Markdown with no line breaks within a paragraph: one line per paragraph, never the hard wrap used in files. Lists are fine.
   When it fits in the terminal window, put it in the chat; when it is longer, write it to a `.md` file and give the path — copying from the terminal garbles content taller than the window.
 - In the IWF space, every text you write for others to read says that it is from an AI, so nobody has to guess who "ich" is.
   That means anywhere IWF people read it: GitHub `iwf-web`, `git.iwf.io`, Jira, Confluence, mail, chat. It covers comments, reviews, issues, PR/MR descriptions, tickets and pages, whether you post the text or hand it over to be pasted.
