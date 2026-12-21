@@ -247,6 +247,7 @@ and you've stated clearly what was verified and what (if anything) is still unve
   Adding a new one is fine when it genuinely reduces complexity or makes the code more readable — don't hand-roll something gnarly just to avoid a dependency.
 - Prefer the native mechanism of the tool already in use over another program (e.g. `terraform.tfvars` rather than direnv or a sourced env file); mention an alternative only if the native one can't do the job, and never re-propose one the user declined.
 - In the user's personal repos (Team-MaRo, D3strukt0r), GitHub Actions are referenced by their major version (`actions/checkout@v7`), never a commit SHA or an exact release tag; in IWF repos the choice is still open, so follow what the repo already does.
+- A workflow's `permissions` go at its root, the minimum all jobs share; a job gets its own block only when it needs something different. A job's block replaces the root's entirely, so it lists everything that job needs.
 - A project's version changes only with a release the user asked for: a new project starts at 0.1.0 and stays there; test builds keep the same version.
 
 ## Upstream contributions

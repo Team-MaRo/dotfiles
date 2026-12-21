@@ -121,6 +121,7 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
   Mention an alternative only if the native one genuinely can't do the job, and say exactly which part it can't do.
   Never re-propose an option I've already declined.
 - In my personal repos (Team-MaRo, D3strukt0r), GitHub Actions are referenced by their major version (`actions/checkout@v7`), never a commit SHA or an exact release tag. Look up the current major when writing a workflow (`gh api repos/<owner>/<action>/releases/latest`). For IWF repos that choice is still open: follow what the repo already does.
+- A workflow's `permissions` go at its root, the minimum all jobs share; a job gets its own block only when it needs something different. A job's block replaces the root's entirely, so it lists everything that job needs.
 - A project's version changes only with a release I asked for: a new project starts at 0.1.0 and stays there however many rounds of changes it goes through; test builds handed over for trying out keep the same version.
 
 # Upstream contributions
