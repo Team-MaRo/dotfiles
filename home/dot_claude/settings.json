@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_HORIZONTAL_SCROLL": "0"
+  },
   "attribution": {
     "commit": "",
     "pr": ""
