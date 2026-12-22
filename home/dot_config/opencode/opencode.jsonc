@@ -92,7 +92,24 @@
       }
     }
   },
-  "formatter": true,
+  // One script for every project: it runs what the project itself has configured
+  // (PHP-CS-Fixer, ESLint, Prettier), in the container for IWF projects. OpenCode
+  // stops at the first formatter that succeeds, so its own prettier must be off.
+  "formatter": {
+    "prettier": {
+      "disabled": true
+    },
+    "project-config": {
+      "command": ["bash", "{env:HOME}/.config/opencode/format-file.sh", "$FILE"],
+      "extensions": [
+        ".php",
+        ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts",
+        ".html", ".htm", ".css", ".scss", ".sass", ".less", ".vue", ".svelte",
+        ".json", ".jsonc", ".yaml", ".yml", ".toml", ".xml", ".md", ".mdx",
+        ".graphql", ".gql"
+      ]
+    }
+  },
   "lsp": {
     "php intelephense": {
       "disabled": true
