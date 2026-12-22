@@ -125,15 +125,23 @@
       "command": ["uvx", "--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context=claude-code", "--project-from-cwd", "--open-web-dashboard", "False"],
       "enabled": true
     },
+    // Two accounts on the same URL: the name tells them apart on Atlassian's consent
+    // page, and without a port each, mcp-remote takes one's sign-in for the other's.
     "atlassian-iwf": {
       "type": "local",
-      "command": ["npx", "mcp-remote", "https://mcp.atlassian.com/v1/mcp/authv2"],
+      "command": [
+        "npx", "mcp-remote", "https://mcp.atlassian.com/v2/mcp", "39581",
+        "--static-oauth-client-metadata", "{\"client_name\":\"OpenCode - atlassian-iwf\"}"
+      ],
       "environment": { "MCP_REMOTE_CONFIG_DIR": "{env:HOME}/.mcp-auth/iwf" },
       "enabled": true
     },
     "atlassian-publica": {
       "type": "local",
-      "command": ["npx", "mcp-remote", "https://mcp.atlassian.com/v1/mcp/authv2"],
+      "command": [
+        "npx", "mcp-remote", "https://mcp.atlassian.com/v2/mcp", "39582",
+        "--static-oauth-client-metadata", "{\"client_name\":\"OpenCode - atlassian-publica\"}"
+      ],
       "environment": { "MCP_REMOTE_CONFIG_DIR": "{env:HOME}/.mcp-auth/publica" },
       "enabled": true
     },
