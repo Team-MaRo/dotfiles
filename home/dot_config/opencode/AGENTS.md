@@ -93,6 +93,8 @@ the committing rules now live in the git-committing skill._
 ## Verify your work (every time, not optionally)
 
 - After changing code, run the project's checks — typecheck, linter and tests as applicable, never a build (see Working with the user) — and fix everything you introduced.
+  Nothing reports errors by itself after an edit: OpenCode runs no language server, and the formatter only fixes style.
+  In IWF projects run the checks in the container, e.g. `iwf run "phpstan"` or `iwf yarn lint`.
   A clean check is the floor.
 - Distinguish a pre-existing baseline failure from one you introduced.
   Fix yours; never report green when the baseline is red — state it instead.
