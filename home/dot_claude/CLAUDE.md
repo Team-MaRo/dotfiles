@@ -76,6 +76,7 @@ Doing a task directly is only OK when it's so small that spawning an agent would
 
 - Default to no comment. Write one only for code that stays confusing after reading it — a workaround for library behaviour, a non-obvious ordering constraint, a spec quirk. The reasoning behind a decision goes into the commit message, not above the code.
 - Don't write authorship/date metadata in doc comments (e.g. `@author`/`@since` in PHP, equivalent tags in other languages).
+- PHP services with injected dependencies (controllers, handlers, listeners, fixtures, …) list their constructor parameters one per line with a trailing comma, even a single one. Entities, value objects and messages may stay on one line.
 - Before writing new code, check sibling and nearby files for something similar to reuse, and match the existing code style.
 - Another project's code (a spike, a sibling repo, a prototype) is inspiration, not a source: take its decisions — measurements, traps, ordering — and write the implementation fresh against this project's conventions, never `cp` or near-verbatim ports. Measured design values and exported artwork are facts and may be carried over as-is.
 - Small components, one responsibility each — I review by staging files, so file-level granularity is how I read a change.
@@ -123,6 +124,7 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
 - In my personal repos (Team-MaRo, D3strukt0r), GitHub Actions are referenced by their major version (`actions/checkout@v7`), never a commit SHA or an exact release tag. Look up the current major when writing a workflow (`gh api repos/<owner>/<action>/releases/latest`). For IWF repos that choice is still open: follow what the repo already does.
 - A workflow's `permissions` go at its root, the minimum all jobs share; a job gets its own block only when it needs something different. A job's block replaces the root's entirely, so it lists everything that job needs.
 - A project's version changes only with a release I asked for: a new project starts at 0.1.0 and stays there however many rounds of changes it goes through; test builds handed over for trying out keep the same version.
+- The npm registry belongs to the machine, not the project: `~/.npmrc` is a symlink that the `npmrc` CLI switches between the profiles in `~/.npmrcs`. Never commit a `registry=` line in a project's `.npmrc`, it silently overrides the profile; scoped lines (`@fortawesome:registry=…`) are fine, and CI sets its registry with `npm config set registry …`.
 
 # Upstream contributions
 
@@ -144,6 +146,7 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
 # Working with me
 
 - Reply in English, even when tickets, UI, screenshots or domain terms are German. German stays only where it is literal content: quoted text, translation values, identifiers.
+- German texts quote with straight double quotes ("…"), never guillemets («…»).
 - Never run a build (`yarn build`, `pnpm build`, `vite build`, …). Verify frontend changes with lint, the type check and tests; I keep dev servers running in my own tabs, and a build overwrites what they serve.
 - A proposed edit to an existing document (Confluence, a wiki page) shows the before and the after of the passage verbatim, says where it is (section, table, row, column) and what changed. Confluence's markdown export flattens line breaks inside table cells, so ask for a screenshot or the HTML view before replacing a whole cell, and prefer appending a paragraph over replacing the cell.
 - On a visual issue or a comparison with a reference (Storybook, a screenshot, a design), open the Chrome DevTools MCP right away: load the pages, take screenshots, read computed styles.
@@ -206,6 +209,11 @@ For IWF projects — recognizable by a `.iwf.yml` in the project root — use th
 - `iwf composer <command>` — run a Composer command
 - `iwf yarn <command>` — run a Yarn command
 - `iwf run "<command>"` — run an arbitrary command in the container shell, e.g. `iwf run "phpstan && rm -rf var/cache/test* var/share/test* var/storage/test* && vendor/bin/paratest"`
+
+Never `docker restart` an IWF fpm container: the image removes tools after its first start that a second start needs, so nginx answers 502.
+Recreate it together with nginx, which caches its address: `iwf stack restart fpm nginx`; for a changed PHP ini, reload in place with `docker exec -u root <project>-fpm pkill -USR2 -f "php-fpm: master"`.
+
+Read and comment on merge requests on `git.iwf.io` with the `glab` CLI.
 
 For non-IWF containerized projects (no `.iwf.yml`), fall back to `docker compose exec` (or `docker exec`).
 

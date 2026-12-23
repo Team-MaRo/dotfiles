@@ -57,6 +57,9 @@ the committing rules now live in the git-committing skill._
 - Non-IWF containerized projects (no `.iwf.yml`): fall back to `docker compose exec` (or `docker exec`).
 - In IWF projects a plugin blocks host-level `php`/`composer`/`yarn` outright.
   A blocked command is not an error to work around — rerun it through the `iwf` CLI.
+- Never `docker restart` an IWF fpm container: the image removes tools after its first start that a second start needs, so nginx answers 502.
+  Recreate it together with nginx, which caches its address: `iwf stack restart fpm nginx`; for a changed PHP ini, reload in place with `docker exec -u root <project>-fpm pkill -USR2 -f "php-fpm: master"`.
+- Read and comment on merge requests on `git.iwf.io` with the `glab` CLI.
 
 ## Verify, don't guess
 
@@ -150,6 +153,7 @@ the committing rules now live in the git-committing skill._
   If it doesn't answer, say so and ask rather than starting a second.
 - Reply in English, even when tickets, UI, screenshots or domain terms are German.
   German stays only where it is literal content: quoted text, translation values, identifiers.
+- German texts quote with straight double quotes ("…"), never guillemets («…»).
 - The user is in Europe/Zurich: clock times in chat are Zurich local time, without UTC labels, and dates are written the Swiss way: `03.12.` or `03.12.2026` (day, month, year with dots), never month first and never with dashes.
   Where a command needs UTC or another date format, convert it and hand over the finished value; repo docs and notes keep their own formats.
 - Never run a build (`yarn build`, `pnpm build`, `vite build`, …).
@@ -221,6 +225,8 @@ and you've stated clearly what was verified and what (if anything) is still unve
 - Default to no comment. Write one only for code that stays confusing after reading it — a workaround for library behaviour, a non-obvious ordering constraint, a spec quirk.
   The reasoning behind a decision goes into the commit message, not above the code.
   Skip boilerplate metadata tags (authorship/date) — version control already tracks that.
+- PHP services with injected dependencies (controllers, handlers, listeners, fixtures, …) list their constructor parameters one per line with a trailing comma, even a single one.
+  Entities, value objects and messages may stay on one line.
 - No hardcoded user-facing strings in apps that have an i18n/translation layer — route them through it.
 
   ```
@@ -250,6 +256,7 @@ and you've stated clearly what was verified and what (if anything) is still unve
 - Prefer the native mechanism of the tool already in use over another program (e.g. `terraform.tfvars` rather than direnv or a sourced env file); mention an alternative only if the native one can't do the job, and never re-propose one the user declined.
 - In the user's personal repos (Team-MaRo, D3strukt0r), GitHub Actions are referenced by their major version (`actions/checkout@v7`), never a commit SHA or an exact release tag; in IWF repos the choice is still open, so follow what the repo already does.
 - A workflow's `permissions` go at its root, the minimum all jobs share; a job gets its own block only when it needs something different. A job's block replaces the root's entirely, so it lists everything that job needs.
+- The npm registry belongs to the machine, not the project: the `npmrc` CLI switches `~/.npmrc` between profiles. Never commit a `registry=` line in a project's `.npmrc`, it silently overrides the profile; scoped lines (`@fortawesome:registry=…`) are fine.
 - A project's version changes only with a release the user asked for: a new project starts at 0.1.0 and stays there; test builds keep the same version.
 
 ## Upstream contributions
