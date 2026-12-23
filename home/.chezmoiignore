@@ -62,9 +62,11 @@
 .claude
 .config/opencode
 .hammerspoon
+Library/LaunchAgents/dev.d3strukt0r.ssd-wear.plist
 {{ end }}
 
 {{ if ne .chezmoi.os "darwin" }}
+.claude/skills/free-storage
 .hammerspoon
 .docker
 Library

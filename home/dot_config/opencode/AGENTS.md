@@ -34,6 +34,7 @@ the committing rules now live in the git-committing skill._
   Splitting is the agent's job: commit each part with explicit paths (`git commit -m "…" -- <file> …`), plan splits at file granularity while writing, decide split or not and state it with the messages.
 - Only the user's words "commit" / "push", or a yes to a question naming them, are the go; a branch, release or version they name says where the work goes, not that you may commit.
   "Push" means run `git push` yourself; a force-push only when their words cover that push (like "amend and push"), with `--force-with-lease=<branch>:<old sha>`.
+- Assign every pull or merge request you open to the user (`gh pr create --assignee @me`, `glab mr create --assignee mv`), unless the repo doesn't let them be assigned.
 - **Never `git stash`** — it can silently wipe uncommitted/untracked work in progress that can't be recovered.
   If you think a stash is needed, stop and ask instead.
 - Mutating git commands are also gated by permission prompts (and `git stash` is hard-denied).

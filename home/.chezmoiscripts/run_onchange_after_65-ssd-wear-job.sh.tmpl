@@ -1,0 +1,15 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .person "manuele") (not .ephemeral) -}}
+#!/bin/bash
+# Loads the launchd job that stores the SSD's wear once a day, for the free-storage skill. A run
+# missed while the Mac slept is made up when it wakes. Runs again when the job changes.
+# Job: {{ include "private_Library/LaunchAgents/dev.d3strukt0r.ssd-wear.plist.tmpl" | sha256sum }}
+set -euo pipefail
+
+job="gui/$UID/dev.d3strukt0r.ssd-wear"
+
+# bootout returns before the job is gone, and bootstrap fails while it still exists.
+launchctl bootout "$job" 2>/dev/null || true
+while launchctl print "$job" >/dev/null 2>&1; do sleep 1; done
+
+launchctl bootstrap "gui/$UID" "$HOME/Library/LaunchAgents/dev.d3strukt0r.ssd-wear.plist"
+{{ end -}}
