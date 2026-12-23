@@ -99,12 +99,16 @@ window, an account or a licence, which stay manual steps (chapter 7).
   `~/.config/mise/config.toml` links to the person's list, and a generated
   [`conf.d/host.toml`](../home/dot_config/mise/conf.d/host.toml.tmpl) holds what differs per
   machine ([0010](adr/0010-mise-for-runtimes.md)).
-- **Coding agents**: Claude Code's global instructions and settings in
+- **Coding agents**: Claude Code's global instructions, settings and skills in
   [`home/dot_claude/`](../home/dot_claude), OpenCode's in
   [`home/dot_config/opencode/`](../home/dot_config/opencode) (instructions, settings, commands,
   skills, a plugin, and the Context7 key from 1Password). The two instruction files mirror their
   shared rules. Only the listed files are managed; the rest of `~/.claude` and
   `~/.config/opencode` is the apps' own state.
+- **Storage** (macOS): the skill
+  [`free-storage`](../home/dot_claude/skills/free-storage/SKILL.md) measures what fills the disk and
+  checks projects before they are deleted; a daily launchd job stores the SSD's wear in
+  `~/.local/state/free-storage/` for it.
 - **Hammerspoon**: [`home/dot_hammerspoon/init.lua`](../home/dot_hammerspoon/init.lua) (macOS).
 - **iTerm2**: the profile as a dynamic profile,
   [`home/private_Library/private_Application Support/iTerm2/DynamicProfiles/default.json`](<../home/private_Library/private_Application Support/iTerm2/DynamicProfiles/default.json>),

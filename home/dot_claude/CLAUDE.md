@@ -8,6 +8,7 @@ Splitting is your job: commit each part with explicit paths (`git commit -m "…
 You make every commit, never me — so never tell me to commit, only present the message. But commit only on my explicit go: staged files are not approval, even when everything is staged.
 Only my words "commit" / "push", or a yes to your question that names them, are the go. A branch, a release or a version I name says where the work goes, not that you may commit: build, test, show the diff and the message, then stop.
 "Push" in my words means you run `git push` yourself; don't hand it back. A force-push is yours only when my words cover that push, like "amend and push" on a pushed commit: verify the result, then `git push --force-with-lease=<branch>:<old sha>`. If a permission check blocks a push anyway, say so and hand over the command.
+Every pull or merge request you open is assigned to me (`gh pr create --assignee @me`, `glab mr create --assignee mv`), unless the repo doesn't let me be assigned.
 Never stash — `git stash` (especially with untracked files) wipes out unstaged work in progress and I lose hours of progress that I cannot recover.
 If you ever think stashing is needed, stop and ask me instead.
 
