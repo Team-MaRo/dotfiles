@@ -115,6 +115,9 @@ setup's Steam Deck notes and were not repeated on 2026-12-06.
   swappiness at 60: its recommended 1 keeps SteamOS from using zram. To undo a changed value,
   `sudo rm /etc/tmpfiles.d/swappiness.conf` and `sudo sysctl vm.swappiness=60`.
 - **Waydroid** (Android apps, https://github.com/ryanrudolfoba/steamos-waydroid-installer): the
-  installer puts it into the system partition, so a SteamOS update removes it, while Android's
-  data in `~/waydroid` stays. `Waydroid-Updater` on the desktop installs it again; check first that
-  the project supports the installed SteamOS version.
+  installer puts it into the system partition, so a SteamOS update removes it. Android's images in
+  `~/waydroid` and its apps' data in `~/.local/share/waydroid` stay. To install it again, clone the
+  project's branch for the installed SteamOS version (its README lists them) and run
+  `steamos-waydroid-installer.sh`. It accepts one exact kernel (`COMPAT_KERNEL` in the script,
+  compare with `uname -r`) and stops before changing anything on another one. An older
+  `Waydroid-Updater` on the desktop fails, because the `main` branch no longer holds the installer.
