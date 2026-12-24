@@ -87,7 +87,8 @@ with the English label in parentheses.
 
 ### Steam Deck
 
-These steps come from the dotbot setup's Steam Deck notes and were not repeated on 2026-12-06.
+The steps for KDE Wallet, VS Code and Signal, EmuDeck and Decky Loader come from the dotbot
+setup's Steam Deck notes and were not repeated on 2026-12-06.
 
 - **KDE Wallet**: set it up first, by starting Brave, before apps that keep passwords in it.
 - **VS Code** and **Signal** use KDE Wallet only when told to: copy
@@ -96,5 +97,24 @@ These steps come from the dotbot setup's Steam Deck notes and were not repeated 
   Signal, `flatpak override --user --env=SIGNAL_PASSWORD_STORE=gnome-libsecret org.signal.Signal`.
 - **EmuDeck** (https://www.emudeck.com/): installs and updates the emulators, which are therefore
   not in the package list. Its export and import tools move saves and settings between machines.
+  It also offers **GyroDSU** (https://github.com/kmicki/SteamDeckGyroDSU), the Deck's motion
+  sensor for emulators, which runs as the user service `sdgyrodsu`.
 - **Decky Loader** (https://decky.xyz/): needs `sudo`; its plugins are installed from its store
   in Game Mode.
+- **Genshin Impact** (Epic Games version, in Heroic): set its Wine version to **dwproton**.
+  ProtonUp-Qt installs it for "Heroic Proton Flatpak", but lists it only in advanced mode
+  (`Über` (About)). In the game's environment variables, set `WINE_ENABLE_TIMEOUT_FIX=1`, which
+  GE-Proton does not know. When the launcher starts but the game closes without a window and
+  `driverError.log` in the game's folder says `initDriver Failed: Error [4,643,0]`, the game did
+  not get a configuration file from its server in time: start it again a few times, then look for
+  a newer dwproton. Seen on 2026-12-24 after the update to 7.3.0 with GE-Proton11-12;
+  dwproton-11.0-20 started it. Do not use scripts that patch the anti-cheat, they risk the account.
+- **CryoUtilities** (https://github.com/CryoByte33/steam-deck-utilities): not needed on a new
+  Deck. Its last release (January 2024) predates SteamOS's compressed swap in memory (zram), so it
+  shows the swap size as "Unknown". Do not use `Resize`, `Recommended` or `Stock`, and leave
+  swappiness at 60: its recommended 1 keeps SteamOS from using zram. To undo a changed value,
+  `sudo rm /etc/tmpfiles.d/swappiness.conf` and `sudo sysctl vm.swappiness=60`.
+- **Waydroid** (Android apps, https://github.com/ryanrudolfoba/steamos-waydroid-installer): the
+  installer puts it into the system partition, so a SteamOS update removes it, while Android's
+  data in `~/waydroid` stays. `Waydroid-Updater` on the desktop installs it again; check first that
+  the project supports the installed SteamOS version.
