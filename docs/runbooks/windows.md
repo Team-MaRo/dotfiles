@@ -7,16 +7,24 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 ## Before the installer
 
-1. **1Password**: install it (`winget install --id AgileBits.1Password --exact`), sign in, and
+1. **Host map**: on a machine that already has this repository, add the PC's name (`hostname`) as in
+   [AGENTS.md, "Adding a machine"](../../AGENTS.md#adding-a-machine), and push it. Without an
+   entry, the installer asks for the person but not for package groups, so `gaming` and the like
+   are left out.
+2. **1Password**: install it (`winget install --id AgileBits.1Password --exact`), sign in, and
    turn on `Einstellungen` > `Entwickler` > `SSH-Agent verwenden` (Settings > Developer > Use the
    SSH agent). The Windows service "OpenSSH Authentication Agent" stays disabled; 1Password's
    agent replaces it.
-2. **Developer Mode**: `Einstellungen` > `System` > `Erweitert` > `Für Entwickler` >
+3. **Developer Mode**: `Einstellungen` > `System` > `Erweitert` > `Für Entwickler` >
    `Entwicklermodus` (Settings > System > Advanced > For developers > Developer Mode): on. Leave
    `Geräteportal` (Device Portal) and `Geräteerkennung` (Device Discovery) off. chezmoi then links
    files from a normal terminal; without it, run every chezmoi command from an elevated one
    ([0014](../adr/0014-symlinks-on-windows.md)).
-3. **git**: `winget install --id Git.Git --exact`, then the installer as in the
+4. **WSL**: from an elevated terminal, `winget install --id Microsoft.WSL --exact`, then restart.
+   In the installer's normal terminal it fails with `0x80073d28` instead of asking for
+   administrator rights (https://github.com/microsoft/WSL/issues/41645), and chezmoi then stops at
+   the app list on every apply.
+5. **git**: `winget install --id Git.Git --exact`, then the installer as in the
    [README](../../README.md), from a new terminal.
 
 ## After the installer
@@ -64,6 +72,11 @@ are quoted as Windows shows them in German, with the English label in parenthese
   everyone.
 - **Microsoft 365** (Word, Excel, PowerPoint): install from https://www.microsoft365.com with the
   account. winget's `Microsoft.Office` is the enterprise edition.
+
+### Gaming PCs
+
+- **Battle.net**: winget asks for an `install root` during the installer. Enter
+  `C:\Program Files (x86)`; it adds the folder `Blizzard.BattleNet` itself.
 
 ### Rubynnn's PC
 

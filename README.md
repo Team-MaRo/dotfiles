@@ -13,6 +13,8 @@ Install the 1Password app and sign in, then turn on its CLI integration (Setting
 
 ### Run the installer
 
+Until the `chezmoi` branch is merged into `master`, add `-b chezmoi` to the `git clone` commands below: `master` still has the previous setup. The commands without git only work after the merge.
+
 macOS / Linux:
 
 ```sh
