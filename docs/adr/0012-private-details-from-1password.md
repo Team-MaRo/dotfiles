@@ -50,6 +50,12 @@ Chosen option: "1Password, read at apply time", recommended by Claude on 2026-12
   `https://my.1password.com`, as the account's shorthand. It would be lost on a machine that
   reports both a shorthand `my` and the URL without `https://`. `op` itself, as in the GPG
   script, takes `my.1password.com`.
+- On Windows a lookup names no account (2026-12-27). The 1Password app there refuses an `op` call
+  that follows another within about a second ("cannot connect to 1Password app"), and chezmoi
+  runs `op account list` right before the read to look a name up. The shared template
+  [`onepassword-read.tmpl`](../../home/.chezmoitemplates/onepassword-read.tmpl) also pauses before
+  each read, and `onepassword.prompt` is off. A Windows PC signed in to more than one account
+  would need the name again.
 - Not covered, by the user's decision of 2026-12-01: addresses in an office network (the work
   printer's internal IP), which cannot be reached from outside, and the name of a client's
   remote-access service. They stay in the repository.

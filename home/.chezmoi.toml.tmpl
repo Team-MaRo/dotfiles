@@ -61,6 +61,17 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 {{- if $symlinks }}
 mode = "symlink"
 {{- end }}
+{{- if eq .chezmoi.os "windows" }}
+
+# Windows PowerShell refuses script files by default.
+[interpreters.ps1]
+  command = "powershell"
+  args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]
+
+# A separate `op signin` before the first read makes 1Password for Windows refuse that read.
+[onepassword]
+  prompt = false
+{{- end }}
 
 [diff]
   # Scripts that run on every apply would fill every diff.

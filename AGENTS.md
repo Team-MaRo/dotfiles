@@ -36,8 +36,10 @@ docker run --rm -v "$PWD":/dotfiles:ro -e CODESPACES=true mcr.microsoft.com/devc
   itself. The plain `path.zsh` checks Homebrew's default locations instead. What differs on Intel
   Macs is in [0013](docs/adr/0013-homebrew-on-intel-macs.md).
 - **Secret lookups and package scripts are guarded with `not .ephemeral`**
-  ([0006](docs/adr/0006-ephemeral-profile.md)); a 1Password lookup also with `lookPath "op"` and
-  the account name ([0012](docs/adr/0012-private-details-from-1password.md)).
+  ([0006](docs/adr/0006-ephemeral-profile.md)); a 1Password lookup also with `lookPath "op"`. A
+  lookup in the personal account goes through
+  [`onepassword-read.tmpl`](home/.chezmoitemplates/onepassword-read.tmpl), any other names its
+  account ([0012](docs/adr/0012-private-details-from-1password.md)).
 - **Packages** go into [`home/.chezmoidata/packages.yaml`](home/.chezmoidata/packages.yaml): only
   what is wanted on purpose, never dependencies (a library only when something needs it on
   purpose, with a comment saying what), no lock files
