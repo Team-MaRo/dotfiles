@@ -183,7 +183,6 @@ packages:
         - deckcraft
         - devutils
         - dotnet-sdk
-        - epic-games
         - etcher
         - filmcraft
         - flutter

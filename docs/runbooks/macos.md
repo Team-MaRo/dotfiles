@@ -77,6 +77,9 @@ quoted as macOS shows them in German, with the English label in parentheses.
 - **qBittorrent**: Homebrew disabled its cask because the app fails macOS's Gatekeeper check.
   Download it from https://www.qbittorrent.org/download, move it to `/Applications`, then remove
   the quarantine flag: `xattr -dr com.apple.quarantine /Applications/qbittorrent.app`.
+- **Epic Games Launcher**: download it from https://store.epicgames.com/download. The new
+  launcher lives in `~/Applications`; Homebrew's `epic-games` cask still has the old launcher, which
+  replaces itself with the new one and leaves Homebrew with a record of an app that is gone.
 - **Battle.net**: Homebrew only downloads the installer. `chezmoi apply` opens it
   ([`run_after_76-battle-net-setup.sh.tmpl`](../../home/.chezmoiscripts/run_after_76-battle-net-setup.sh.tmpl));
   click through it once.
