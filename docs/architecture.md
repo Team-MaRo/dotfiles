@@ -89,7 +89,8 @@ window, an account or a licence, which stay manual steps (chapter 7).
   session's apps by `~/.config/environment.d/ssh-agent.conf`), and the hosts from 1Password
   ([0012](adr/0012-private-details-from-1password.md)).
 - **GPG**: [`home/private_dot_gnupg/`](../home/private_dot_gnupg) (agent with GPG Suite's
-  pinentry on macOS, default key, keyserver).
+  pinentry on macOS, default key, keyserver). On Windows, git uses Gpg4win's gpg, whose keyring
+  is in `%APPDATA%\gnupg`; `~/.gnupg` does not apply to it.
 - **Packages**: [`home/.chezmoidata/packages.yaml`](../home/.chezmoidata/packages.yaml) (per
   operating system and group), rendered into `~/.config/homebrew/Brewfile` on macOS and Linux
   (with the Flatpak apps on Linux) and `~/.config/winget/packages.json` on Windows, and installed

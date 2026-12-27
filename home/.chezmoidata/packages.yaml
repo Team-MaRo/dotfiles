@@ -405,6 +405,11 @@ packages:
         JW Library: 9WZDNCRFJ3B4
         WhatsApp: 9NKSQGP7F2NH
 
+    d3strukt0r:
+      winget:
+        - AgileBits.1Password.CLI
+        - GnuPG.Gpg4win
+
     rubynnn:
       winget:
         - Apple.iTunes

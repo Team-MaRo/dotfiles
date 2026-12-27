@@ -12,6 +12,10 @@
 	# Homebrew's gpg by its own path: GPG Suite links a second gpg into /usr/local/bin, which is
 	# also Homebrew's bin folder on Intel Macs.
 	program = {{ .homebrewPrefix }}/opt/gnupg/bin/gpg
+{{-   else if eq .chezmoi.os "windows" }}
+[gpg]
+	# Gpg4win's, which shares its keyring with Kleopatra; Git's bundled gpg has its own.
+	program = C:/Program Files/GnuPG/bin/gpg.exe
 {{-   end }}
 {{- else if eq .person "rubynnn" }}
 [user]

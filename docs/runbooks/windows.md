@@ -37,6 +37,10 @@ are quoted as Windows shows them in German, with the English label in parenthese
    and overrides starship.
 3. **GitHub CLI**: `gh auth login`, and choose SSH for git, so pushes keep going through
    1Password.
+4. **GPG key** (D3strukt0r): turn on the 1Password app's CLI integration (Settings > Developer),
+   then run `chezmoi apply` from a new terminal and approve the request. The import script
+   ([`run_after_90-gpg-secret-keys.ps1.tmpl`](../../home/.chezmoiscripts/run_after_90-gpg-secret-keys.ps1.tmpl))
+   puts the key into Gpg4win's keyring in `%APPDATA%\gnupg`, where git and Kleopatra find it.
 
 ## After pulling changes
 
