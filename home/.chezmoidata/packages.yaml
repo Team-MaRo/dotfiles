@@ -441,11 +441,13 @@ packages:
       winget:
         - Blizzard.BattleNet
         - DeSmuMETeam.DeSmuME
-        - EpicGames.EpicGamesLauncher
         - Mojang.MinecraftLauncher
         - REALiX.HWiNFO
         - Ubisoft.Connect
         - Valve.Steam
+      msstore:
+        # winget's EpicGames.EpicGamesLauncher is the old launcher.
+        Epic Games Store: XP99VR1BPSBQJ2
 
     # The devices at Rubynnn's desk.
     rubynnnDesk:

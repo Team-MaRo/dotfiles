@@ -55,6 +55,9 @@ are quoted as Windows shows them in German, with the English label in parenthese
 - Runtimes: `mise upgrade`. mise and starship themselves come from winget.
 - **Logitech G HUB** updates itself, and winget never notices, so `winget upgrade --all` would
   offer it again every time: `winget pin add --id Logitech.GHUB --exact`.
+- **Epic Games Launcher**: winget takes the new launcher for the old one, whose version number is
+  higher, so `winget upgrade --all` would install the old one:
+  `winget pin add --id EpicGames.EpicGamesLauncher --exact`.
 
 ## Terminal
 
@@ -97,6 +100,6 @@ are quoted as Windows shows them in German, with the English label in parenthese
   start it again.
 - **Corsair iCUE**: Corsair's installer; the winget package did not install a working app (2024).
 - From their vendors' download pages: DaVinci Resolve, FL Studio, PaintTool SAI, VERO, BERNINA
-  Creator 9, AEJuice Pack Manager, NVIDIA App, Samsung Magician, the drivers for the Canon G6050
-  printer and the ASUS PCE-AXE58BT adapter.
+  Creator 9, AEJuice Pack Manager, NVIDIA App, Samsung Magician and the drivers for the Canon G6050
+  printer.
 - **Wallpaper Engine** and games: from Steam, Epic Games and the other launchers.
