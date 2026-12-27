@@ -18,7 +18,8 @@
 .npmrcs
 {{ end }}
 
-{{ if or (ne .person "d3strukt0r") .ephemeral }}
+{{/* On Windows, Gpg4win's gpg reads %APPDATA%\gnupg instead. */}}
+{{ if or (ne .person "d3strukt0r") (eq .chezmoi.os "windows") .ephemeral }}
 .gnupg
 {{ end }}
 
