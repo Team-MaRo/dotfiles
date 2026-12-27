@@ -451,6 +451,8 @@ packages:
     rubynnnDesk:
       winget:
         - Elgato.StreamDeck
+        # Drivers for the Intel AX210 Wi-Fi card (ASUS PCE-AX3000); ASUS stopped updating them.
+        - Intel.IntelDriverAndSupportAssistant
         - Logitech.GHUB
 
   # Global packages and Vagrant plugins for D3strukt0r's machines; composer and pnpm run with the
