@@ -1,6 +1,8 @@
 [tools]
 # Mac only: it compiles with Rust, which the Steam Deck does not have.
 "cargo:matrix-commander" = { version = "latest", os = ["macos"] }
+# Claude Code's status line; on the Steam Deck it comes from Homebrew.
+"github:Team-MaRo/cc-statusline" = { version = "latest", os = ["windows"] }
 node = "lts"
 php = "latest"
 python = "latest"
