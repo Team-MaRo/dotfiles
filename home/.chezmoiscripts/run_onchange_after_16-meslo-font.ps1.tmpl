@@ -1,0 +1,17 @@
+{{- if and (eq .chezmoi.os "windows") .gui (not .ephemeral) -}}
+# Registers the font files from .chezmoiexternal.toml for this user; a font only copied into the
+# folder is not installed.
+$fontDir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
+$key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
+# Not New-Item -Force: on an existing registry key it deletes the fonts already registered there.
+if (-not (Test-Path $key)) {
+    New-Item $key | Out-Null
+}
+foreach ($style in 'Regular', 'Bold', 'Italic', 'Bold Italic') {
+    $file = Join-Path $fontDir "MesloLGS NF $style.ttf"
+    if (-not (Test-Path $file)) {
+        throw "Font file missing: $file"
+    }
+    New-ItemProperty $key -Name "MesloLGS NF $style (TrueType)" -Value $file -PropertyType String -Force | Out-Null
+}
+{{ end -}}

@@ -13,3 +13,10 @@
   url = "https://iterm2.com/shell_integration/zsh"
   refreshPeriod = "168h"
 {{- end }}
+{{- if and (eq .chezmoi.os "windows") .gui }}
+# MesloLGS NF for Windows Terminal; script 16 registers it. No winget package has it.
+["AppData/Local/Microsoft/Windows/Fonts"]
+  type = "archive"
+  url = "https://github.com/romkatv/powerlevel10k-media/releases/download/v2.3.3/meslo-lgs-nf.tar.gz"
+  include = ["*.ttf"]
+{{- end }}

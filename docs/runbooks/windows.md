@@ -53,10 +53,10 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 ## Terminal
 
-- **Font**: starship's icons need a Nerd Font, which has no winget package. Install MesloLGM Nerd
-  Font from https://www.nerdfonts.com/font-downloads, then in Windows Terminal `Einstellungen` >
-  `Standardwerte` > `Darstellung` > `Schriftart` (Settings > Defaults > Appearance > Font face):
-  `MesloLGM Nerd Font`.
+- **Font**: chezmoi installs MesloLGS NF, which has starship's icons. Choose it in Windows Terminal:
+  `Einstellungen` > `Standardwerte` > `Darstellung` > `Schriftart` (Settings > Defaults >
+  Appearance > Font face): `MesloLGS NF`. If it is not in the list, sign out of Windows and in
+  again.
 - **Default profile**: `Einstellungen` > `Start` > `Standardprofil` (Settings > Startup > Default
   profile): `PowerShell`, not `Windows PowerShell`. Only PowerShell 7 loads the profile from this
   repository.
