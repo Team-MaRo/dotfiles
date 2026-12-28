@@ -1,11 +1,10 @@
 {{- if and (eq .person "d3strukt0r") (eq .chezmoi.os "windows") (not .ephemeral) (lookPath "claude") -}}
 # Adds Claude Code's MCP servers at user scope (in ~/.claude.json, which Claude Code owns).
-claude mcp get serena >$null 2>$null
+claude mcp remove --scope user serena >$null 2>$null
+# Serena does not support Python 3.15 yet.
+claude mcp add --scope user serena -- uvx --python 3.14 --from git+https://github.com/oraios/serena serena start-mcp-server --context=claude-code --project-from-cwd --open-web-dashboard False
 if ($LASTEXITCODE -ne 0) {
-    claude mcp add --scope user serena -- uvx --from git+https://github.com/oraios/serena serena start-mcp-server --context=claude-code --project-from-cwd
-    if ($LASTEXITCODE -ne 0) {
-        exit $LASTEXITCODE
-    }
+    exit $LASTEXITCODE
 }
 {{- if and (has "gaming" .groups) (stat "C:/Program Files/NVIDIA Corporation/NVIDIA App") }}
 

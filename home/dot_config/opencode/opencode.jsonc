@@ -67,7 +67,8 @@
     "servers": {
       "serena": {
         "type": "local",
-        "command": ["uvx", "--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context=claude-code", "--project-from-cwd", "--open-web-dashboard", "False"]
+        // Serena does not support Python 3.15 yet.
+        "command": ["uvx", "--python", "3.14", "--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context=claude-code", "--project-from-cwd", "--open-web-dashboard", "False"]
       },
       // Two accounts on the same URL: the name tells them apart on Atlassian's consent
       // page, and without a port each, mcp-remote takes one's sign-in for the other's.

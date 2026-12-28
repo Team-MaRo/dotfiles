@@ -3,9 +3,10 @@
 # Adds Claude Code's MCP servers at user scope (in ~/.claude.json, which Claude Code owns).
 set -euo pipefail
 
-claude mcp get serena >/dev/null 2>&1 \
-  || claude mcp add --scope user serena -- uvx --from git+https://github.com/oraios/serena \
-    serena start-mcp-server --context=claude-code --project-from-cwd
+claude mcp remove --scope user serena >/dev/null 2>&1 || true
+# Serena does not support Python 3.15 yet.
+claude mcp add --scope user serena -- uvx --python 3.14 --from git+https://github.com/oraios/serena \
+  serena start-mcp-server --context=claude-code --project-from-cwd --open-web-dashboard False
 {{- if lookPath "op" }}
 
 # Claude Code keeps its own copy of the key, so the server is added again whenever the key in
