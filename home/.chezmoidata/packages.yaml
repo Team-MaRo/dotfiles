@@ -408,16 +408,33 @@ packages:
 
     d3strukt0r:
       winget:
+        - Audacity.Audacity
+        - Balena.Etcher
         - Betterbird.Betterbird
+        - BlenderFoundation.Blender
+        - File-New-Project.EarTrumpet
         - FiloSottile.mkcert
         - GnuPG.Gpg4win
         - Hashicorp.Vagrant
+        - JetBrains.Toolbox
+        - LedgerHQ.LedgerLive
+        - LibreWolf.LibreWolf
+        - LizardByte.Sunshine
         - Oracle.VirtualBox
+        - Playnite.Playnite
+        - Postman.Postman
+        - ppy.osu
         - Proton.ProtonMailBridge
+        - RaspberryPiFoundation.RaspberryPiImager
         - Rufus.Rufus
         - SlackTechnologies.Slack
+        - Telegram.TelegramDesktop
+        - Unity.UnityHub
         - Ventoy.Ventoy
         - WinSCP.WinSCP
+      # Not in winget: the MSI file of the latest GitHub release.
+      github:
+        RustDesk: { repo: rustdesk/rustdesk, asset: rustdesk-*-x86_64.msi }
 
     rubynnn:
       winget:

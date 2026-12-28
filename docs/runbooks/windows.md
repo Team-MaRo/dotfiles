@@ -91,11 +91,6 @@ are quoted as Windows shows them in German, with the English label in parenthese
   `steam` list of [`packages.yaml`](../../home/.chezmoidata/packages.yaml) that is missing;
   confirm it there.
 
-### D3strukt0r's PC
-
-- **RustDesk**: https://github.com/rustdesk/rustdesk/releases/latest (`x86_64.exe`). Its developers
-  withdrew it from winget.
-
 ### Rubynnn's PC
 
 - **Claude Code's status line**: mise installs `cc-statusline`, but the Claude settings on Rubynnn's

@@ -1,0 +1,50 @@
+{{- if and (eq .chezmoi.os "windows") (not .ephemeral) -}}
+{{-   $apps := dict -}}
+{{-   range concat (list "common" .person) .groups -}}
+{{-     $apps = merge $apps (dig . "github" dict $.packages.windows) -}}
+{{-   end -}}
+{{-   if $apps -}}
+# Installs apps that are not in winget from the MSI file of their latest GitHub release. They update
+# themselves. Late in the order, so a failed download holds up little else.
+$uninstall = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+
+function Install-GitHubRelease($name, $repo, $asset) {
+    if (Get-ItemProperty $uninstall -ErrorAction SilentlyContinue | Where-Object DisplayName -Like "$name*") {
+        return
+    }
+    $release = curl.exe --fail --silent --show-error "https://api.github.com/repos/$repo/releases/latest" | ConvertFrom-Json
+    $file = $release.assets | Where-Object name -Like $asset | Select-Object -First 1
+    if (-not $file) {
+        throw "${name}: no file $asset in the latest release of $repo"
+    }
+    Write-Host "${name}: installing $($release.tag_name) from GitHub"
+    $msi = Join-Path $env:TEMP $file.name
+    try {
+        curl.exe --fail --silent --show-error --location --output $msi $file.browser_download_url
+        # Not Get-FileHash: Windows PowerShell cannot load it when PowerShell 7 started chezmoi.
+        if ($LASTEXITCODE -ne 0 -or "sha256:$((certutil.exe -hashfile $msi SHA256)[1])" -ne $file.digest) {
+            throw "${name}: the download failed or does not match GitHub's checksum"
+        }
+        $process = Start-Process msiexec.exe "/i `"$msi`" /qn /norestart" -Verb RunAs -Wait -PassThru
+        # 3010: installed, needs a restart.
+        if ($process.ExitCode -notin 0, 3010) {
+            throw "${name}: the installer failed with exit code $($process.ExitCode)"
+        }
+    } finally {
+        Remove-Item $msi -ErrorAction SilentlyContinue
+    }
+}
+
+try {
+{{-     range $name, $app := $apps }}
+    Install-GitHubRelease {{ $name | squote }} {{ $app.repo | squote }} {{ $app.asset | squote }}
+{{-     end }}
+} catch {
+    Write-Warning $_.Exception.Message
+    exit 1
+}
+exit 0
+{{    end -}}
+{{- end -}}
