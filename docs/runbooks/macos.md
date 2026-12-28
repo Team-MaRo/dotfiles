@@ -124,14 +124,16 @@ working there around September 2027; what this setup does about it is in
 - **npm registry profiles**: if `~/.npmrc` is a regular file (not a link into `~/.npmrcs/`),
   move it first: `mv ~/.npmrc ~/.npmrcs/default && npmrc default`. `npmrc` only does this itself
   when `~/.npmrcs` does not exist yet, and chezmoi creates that folder.
-- **FortiClient VPN** (no Homebrew cask): install from Fortinet's download page, approve its
-  system extension in `Systemeinstellungen` > `Datenschutz & Sicherheit`, unlock its settings
-  with the lock icon and restore them from the backup file "FortiClient".
+- **FortiClient VPN** (no Homebrew cask): install from
+  https://www.fortinet.com/support/product-downloads, approve its system extension in
+  `Systemeinstellungen` > `Datenschutz & Sicherheit`, unlock its settings with the lock icon and
+  restore them from the backup file "FortiClient".
 - **Abraxas F5 VPN client**, only served after login: https://uvek.abx-ras.ch/ > `Login` >
   `Prüfung überspringen` > network icon >
   `Netzwerkzugriffs-Clientkomponenten sind erforderlich…` > `[Herunterladen]`, install, then
   `Klicken Sie hier, wenn die Installation abgeschlossen ist`.
 - **3CX**: install the desktop app from the company's 3CX web client, then `Provisionieren` there
   (QR code for the phone app).
-- **Atlassian Companion**: install from Atlassian's download page.
+- **Atlassian Companion**: install from
+  https://confluence.atlassian.com/doc/install-atlassian-companion-992678880.html.
 - **Windows App**: import the remote desktops from their `.rdp` files in the backup.

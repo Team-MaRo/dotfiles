@@ -449,6 +449,7 @@ packages:
         # winget's EpicGames.EpicGamesLauncher is the old launcher.
         Epic Games Store: XP99VR1BPSBQJ2
         NVIDIA App: XP8CLZL93F5Z4P # also updates the graphics driver
+        Samsung Magician: XPDDT99J9GKB5C
 
     # The devices at Rubynnn's desk.
     rubynnnDesk:

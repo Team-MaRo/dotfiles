@@ -95,10 +95,20 @@ are quoted as Windows shows them in German, with the English label in parenthese
   mise's tools on the PATH.
 - **Adobe apps** (Photoshop, Illustrator, Premiere Pro, After Effects, Acrobat): install from the
   Creative Cloud app.
-- **Armoury Crate**: install with ASUS's tool from the motherboard's support page. winget's
-  package only starts that tool and does not recognise the installed app, so every import would
-  start it again.
-- **Corsair iCUE**: Corsair's installer; the winget package did not install a working app (2024).
-- From their vendors' download pages: DaVinci Resolve, FL Studio, PaintTool SAI, VERO, BERNINA
-  Creator 9, AEJuice Pack Manager, Samsung Magician and the drivers for the Canon G6050 printer.
+- **Armoury Crate**: install with ASUS's tool from
+  https://www.asus.com/supportonly/armoury%20crate/helpdesk_download/. winget's package
+  only starts that tool and does not recognise the installed app, so every import would start it
+  again.
+- **Corsair iCUE**: https://www.corsair.com/icue; the winget package did not install a working app
+  (2024).
+- Neither winget nor the Microsoft Store has these (checked on 2026-12-28); install them from:
+  - **AEJuice Pack Manager**:
+    https://aejuice.com/support/general/how-to-install-and-activate-purchased-products
+  - **BERNINA Creator 9**: https://www.bernina.com/V9 (the purchase comes with a USB stick and a
+    product key)
+  - **Canon G6050 printer driver**: https://ij.start.canon/G6050
+  - **DaVinci Resolve**: https://www.blackmagicdesign.com/products/davinciresolve
+  - **FL Studio**: https://www.image-line.com/fl-studio/download
+  - **PaintTool SAI**: https://www.systemax.jp/en/sai/
+  - **VERO**: https://vero.co
 - **Wallpaper Engine** and games: from Steam, Epic Games and the other launchers.
