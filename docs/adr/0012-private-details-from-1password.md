@@ -36,8 +36,8 @@ Chosen option: "1Password, read at apply time", recommended by Claude on 2026-12
   from the 1Password item "SSH config hosts" in the personal account's `Private` vault.
 - The plain file that is linked into the repository includes the generated one
   ([0004](0004-symlinks-into-the-repo.md)): `~/.ssh/config` has `Include config.d/*`.
-- Every lookup is guarded by the profile (`eq .person "d3strukt0r"`, `not .ephemeral`), so other
-  people's machines and cloud environments never call `op`, and by `lookPath "op"`, so a new
+- Every lookup is guarded by the profile (`not .ephemeral`, and `eq .person "d3strukt0r"` where only
+  that person has the item), so cloud environments never call `op`, and by `lookPath "op"`, so a new
   machine without the 1Password CLI skips the file instead of failing the whole apply. The
   install steps in [README.md](../../README.md) put 1Password first.
 - A lookup names the 1Password account: the work laptop is signed in to a personal and a work
@@ -56,9 +56,9 @@ Chosen option: "1Password, read at apply time", recommended by Claude on 2026-12
   [`onepassword-read.tmpl`](../../home/.chezmoitemplates/onepassword-read.tmpl) also pauses before
   each read, and `onepassword.prompt` is off. A Windows PC signed in to more than one account
   would need the name again.
-- The names and addresses of D3strukt0r's git identities come from an item "Git" in each account,
-  personal and work (user rule, 2026-12-28: as little personal data in the repository as
-  possible). Without them git refuses to commit: `user.useConfigOnly` in
+- Each person's git name and address come from the item "Git" in their own `Private` vault, those
+  for work from the same item in the work account (user rule, 2026-12-28: as little personal data
+  in the repository as possible). Without them git refuses to commit: `user.useConfigOnly` in
   [`home/dot_gitconfig`](../../home/dot_gitconfig) keeps it from making an identity up from the
   computer account, and the work file then sets an empty name, so that the personal identity is
   not used for work.

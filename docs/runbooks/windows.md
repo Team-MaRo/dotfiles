@@ -13,8 +13,9 @@ are quoted as Windows shows them in German, with the English label in parenthese
    are left out.
 2. **1Password**: install it (`winget install --id AgileBits.1Password --exact`), sign in, and
    turn on `Einstellungen` > `Entwickler` > `SSH-Agent verwenden` (Settings > Developer > Use the
-   SSH agent). The Windows service "OpenSSH Authentication Agent" stays disabled; 1Password's
-   agent replaces it.
+   SSH agent), and the CLI integration on the same page (Integrate with 1Password CLI): the git
+   identity comes from the item "Git" in the person's `Private` vault. The Windows
+   service "OpenSSH Authentication Agent" stays disabled; 1Password's agent replaces it.
 3. **Developer Mode**: `Einstellungen` > `System` > `Erweitert` > `Für Entwickler` >
    `Entwicklermodus` (Settings > System > Advanced > For developers > Developer Mode): on. Leave
    `Geräteportal` (Device Portal) and `Geräteerkennung` (Device Discovery) off. chezmoi then links
@@ -31,7 +32,8 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 1. Open a new terminal, so the PATH from winget (mise, starship) and the PowerShell profile take
    effect, then run `chezmoi apply` a second time. The runtime script renders empty while chezmoi
-   cannot find mise, and the terminal that ran the installer did not have it on its PATH yet.
+   cannot find mise, and the terminal that ran the installer did not have it on its PATH yet. The
+   same goes for the 1Password CLI: until then git refuses to commit, because it has no identity.
 2. Delete an older PowerShell profile that sets a prompt (`Microsoft.PowerShell_profile.ps1` in
    `Dokumente\PowerShell`, e.g. with Oh My Posh): it runs after the profile from this repository
    and overrides starship.

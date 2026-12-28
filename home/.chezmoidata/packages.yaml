@@ -368,6 +368,7 @@ packages:
       winget:
         - 7zip.7zip
         - AgileBits.1Password
+        - AgileBits.1Password.CLI
         - Anthropic.Claude
         - Anthropic.ClaudeCode
         - Autodesk.Fusion
@@ -407,7 +408,6 @@ packages:
 
     d3strukt0r:
       winget:
-        - AgileBits.1Password.CLI
         - Betterbird.Betterbird
         - FiloSottile.mkcert
         - GnuPG.Gpg4win

@@ -16,7 +16,7 @@ with the English label in parentheses.
    system's glibc is newer); on D3strukt0r's Steam Deck, where it was installed in 2025, it is
    Homebrew's loader and stays, and `packages.linux.steamdeck` lists it for that machine.
    Everything Homebrew installs stays in `/home`, which SteamOS updates keep.
-   Not repeated on 2026-12-06: the Steam Deck, bought in December 2024, already had Homebrew.
+   Not repeated on 2026-12-06: the Steam Deck, bought around the end of 2024, already had Homebrew.
 2. **1Password**: install the Flatpak from 1Password's own remote,
    `flatpak install https://downloads.1password.com/linux/flatpak/1Password.flatpakref`, and
    sign in. Its Flatpak has no SSH agent and no CLI integration.
