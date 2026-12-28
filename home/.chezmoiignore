@@ -1,4 +1,8 @@
 {{- /* Target paths, not source names. Everything listed here is skipped on the current machine. */ -}}
+{{- /* A renamed person is still under the old name in a machine's config until `chezmoi init`. */ -}}
+{{- if not (or .ephemeral (has .person (list "d3strukt0r" "rubynnn"))) -}}
+{{-   fail (printf "no person %q in this repository: run `chezmoi init`, then apply again" .person) -}}
+{{- end -}}
 
 {{ if eq .chezmoi.os "windows" }}
 .zshenv

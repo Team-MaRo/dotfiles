@@ -33,7 +33,7 @@ anything public (GitHub, etc.) uses the Personal profile.
 My two profiles are:
 
 - **Personal** — `D3strukt0r` `<dev@d3strukt0r.dev>` — for public remotes (GitHub, etc.)
-- **Work-IWF** — `REDACTED` `<redacted@iwf.ch>` — for internal remotes (e.g. `git.iwf.io`)
+- **Work-IWF** — my real name and work address, as set in `~/.gitconfig-iwf` — for internal remotes (e.g. `git.iwf.io`)
 
 My gitconfig auto-selects the profile:
 `includeIf "hasconfig:remote.*.url:..."` sections at the bottom of `~/.gitconfig` switch to Work-IWF for any repo with a `git.iwf.io` remote (identity in `~/.gitconfig-iwf`);
@@ -51,7 +51,7 @@ Only commit when the current author matches the repo's established/destination-a
 
 ## GPG signing (Work-IWF only)
 
-The Work-IWF key (`REDACTED <redacted@iwf.ch>`) is passphrase-protected.
+The Work-IWF key is passphrase-protected.
 `~/.gnupg/gpg-agent.conf` points the agent at GPG Suite's `pinentry-mac`, which takes the passphrase from the macOS Keychain without asking, or opens a macOS dialog — both work from the Claude Code TUI.
 So commit directly, without probing the cache first: a probe with `--pinentry-mode error` can't reach the Keychain and reports "not cached" even when signing would work.
 
@@ -167,7 +167,7 @@ The cc-statusline MCP server (tools `mcp__plugin_cc-statusline_cc-statusline__*`
 - Text that goes online - Jira, Confluence, Slack, GitHub or GitLab issues, PRs, MRs and comments, forum posts - is Markdown with no line breaks within a paragraph: one line per paragraph, never the hard wrap used in files. Lists are fine. For Jira and Confluence: when it fits in the terminal window, put it in the chat; when it is longer, write it to a `.md` file and give me the path — copying from the terminal garbles content taller than the window, so I paste those via TextEdit.
 - In the IWF space, every text you write for others to read says that it is from Claude, so nobody has to guess who "ich" is.
   That means anywhere IWF people read it: GitHub `iwf-web`, `git.iwf.io`, Jira, Confluence, mail, chat. It covers comments, reviews, issues, PR/MR descriptions, tickets and pages, whether you post the text or hand it to me to paste.
-  Start it with a line of its own in the text's language: `**🤖 Claude:**`. My own words in the same post go under `**D3strukt0r:**`.
+  Start it with a line of its own in the text's language: `**🤖 Claude:**`. My own words in the same post go under a line with my first name in the same form (it is in `~/.gitconfig-iwf`).
   "Ich"/"I" in such a text is Claude, so never claim something for me that you did or think.
   Include the line in every draft without being asked. Commit messages, code and code comments stay without it.
 - Before asking me about the state of a site or system, check it read-only yourself — MCP abilities, kubectl and Prometheus, `gh`, public pages. Ask only for what no tool can tell: decisions, or what exists only on my devices or accounts.

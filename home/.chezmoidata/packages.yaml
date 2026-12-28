@@ -254,7 +254,7 @@ packages:
         - microsoft-teams
         - pika
         - scroll-reverser
-        # Claude Code's status line; D3strukt0r's Mac runs his build from the project's checkout.
+        # Claude Code's status line; D3strukt0r's Mac runs a build from the project's checkout.
         - team-maro/tap/cc-statusline
         - vanilla
         - xppen-pentablet

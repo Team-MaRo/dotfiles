@@ -166,7 +166,7 @@ the committing rules now live in the git-committing skill._
   When it fits in the terminal window, put it in the chat; when it is longer, write it to a `.md` file and give the path — copying from the terminal garbles content taller than the window.
 - In the IWF space, every text you write for others to read says that it is from an AI, so nobody has to guess who "ich" is.
   That means anywhere IWF people read it: GitHub `iwf-web`, `git.iwf.io`, Jira, Confluence, mail, chat. It covers comments, reviews, issues, PR/MR descriptions, tickets and pages, whether you post the text or hand it over to be pasted.
-  Start it with a line of its own in the text's language: `**🤖 OpenCode:**`. The user's own words in the same post go under `**D3strukt0r:**`.
+  Start it with a line of its own in the text's language: `**🤖 OpenCode:**`. The user's own words in the same post go under a line with the user's first name in the same form (it is in `~/.gitconfig-iwf`).
   "Ich"/"I" in such a text is you, so never claim something for the user that you did or think.
   Include the line in every draft without being asked. Commit messages, code and code comments stay without it.
 

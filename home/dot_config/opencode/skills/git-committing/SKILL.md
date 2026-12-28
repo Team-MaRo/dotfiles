@@ -6,7 +6,7 @@ description: Use when the user asks you to commit or prepare a commit — author
 # Committing
 
 - Two author profiles, chosen by **where the repo is pushed, not who owns the work**:
-  - `REDACTED <redacted@iwf.ch>` for internal remotes (e.g. `git.iwf.io`)
+  - the user's real name and work address, as set in `~/.gitconfig-iwf`, for internal remotes (e.g. `git.iwf.io`)
   - `D3strukt0r <dev@d3strukt0r.dev>` for public remotes (GitHub, etc.)
 - The gitconfig auto-selects the profile (`includeIf "hasconfig:remote.*.url:..."` in
   `~/.gitconfig` → `~/.gitconfig-iwf` for `git.iwf.io` remotes; the Personal identity is in
@@ -16,7 +16,7 @@ description: Use when the user asks you to commit or prepare a commit — author
   must match the repo's history (`git log --format='%an <%ae>'`) and push destination
   (`git remote -v` as tiebreaker). If it doesn't match, stop and say so — likely a repo-local
   override (`git config --show-origin user.email`) or an unmatched remote URL shape.
-- **GPG signing (Work-IWF profile only):** the `redacted@iwf.ch` key is passphrase-protected.
+- **GPG signing (Work-IWF profile only):** the work key is passphrase-protected.
   `~/.gnupg/gpg-agent.conf` points the agent at GPG Suite's `pinentry-mac`, which takes the
   passphrase from the macOS Keychain without asking or opens a macOS dialog — both work from the
   TUI, so commit directly without probing the cache (a probe with `--pinentry-mode error` can't
