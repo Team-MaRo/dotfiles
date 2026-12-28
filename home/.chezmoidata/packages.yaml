@@ -481,6 +481,7 @@ packages:
     # The devices at Rubynnn's desk.
     rubynnnDesk:
       winget:
+        - Corsair.iCUE.5
         - Elgato.StreamDeck
         # Drivers for the Intel AX210 Wi-Fi card (ASUS PCE-AX3000); ASUS stopped updating them.
         - Intel.IntelDriverAndSupportAssistant

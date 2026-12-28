@@ -107,8 +107,6 @@ are quoted as Windows shows them in German, with the English label in parenthese
   https://www.asus.com/supportonly/armoury%20crate/helpdesk_download/. winget's package
   only starts that tool and does not recognise the installed app, so every import would start it
   again.
-- **Corsair iCUE**: https://www.corsair.com/icue; the winget package did not install a working app
-  (2024).
 - Neither winget nor the Microsoft Store has these (checked on 2026-12-28); install them from:
   - **AEJuice Pack Manager**:
     https://aejuice.com/support/general/how-to-install-and-activate-purchased-products
