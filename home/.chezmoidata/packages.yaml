@@ -389,6 +389,7 @@ packages:
         - LocalSend.LocalSend
         - Microsoft.PowerShell
         - Microsoft.PowerToys
+        - Microsoft.Teams
         - Microsoft.VisualStudioCode
         - Microsoft.WSL
         - Notion.Notion
@@ -448,7 +449,6 @@ packages:
         - Grammarly.Grammarly
         - Huawei.HiSuite
         - Logitech.OptionsPlus
-        - Microsoft.Teams
         - Mozilla.Firefox
         - Natron.Natron
         - NVAccess.NVDA

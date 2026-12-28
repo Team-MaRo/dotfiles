@@ -1,0 +1,32 @@
+{{- if and (eq .chezmoi.os "windows") .gui (not .ephemeral) (lookPath "winget") -}}
+# Installs Microsoft 365 in the edition of a Family subscription. Not in packages.yaml: without a
+# configuration of its own, winget's package is the enterprise edition.
+if (Get-ItemProperty 'HKLM:\Software\Microsoft\Office\ClickToRun\Configuration' -ErrorAction SilentlyContinue) {
+    exit 0
+}
+$config = Join-Path $env:TEMP 'microsoft-365.xml'
+@'
+<Configuration>
+  <Add OfficeClientEdition="64">
+    <Product ID="O365HomePremRetail">
+      <Language ID="MatchOS" Fallback="en-us" />
+      <ExcludeApp ID="Access" />
+      <ExcludeApp ID="Groove" />
+      <ExcludeApp ID="Lync" />
+      <ExcludeApp ID="OneDrive" />
+      <ExcludeApp ID="OneNote" />
+      <ExcludeApp ID="OutlookForWindows" />
+      <ExcludeApp ID="Publisher" />
+      <ExcludeApp ID="Teams" />
+    </Product>
+  </Add>
+  <Display Level="None" AcceptEULA="TRUE" />
+</Configuration>
+'@ | Set-Content $config -Encoding ASCII
+Write-Host 'Microsoft 365: installing Word, Excel, PowerPoint and Outlook, which takes a few minutes'
+winget install --id Microsoft.Office --exact --source winget --override "/configure $config" `
+  --accept-package-agreements --accept-source-agreements
+$code = $LASTEXITCODE
+Remove-Item $config
+exit $code
+{{ end -}}

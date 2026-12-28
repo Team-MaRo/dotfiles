@@ -80,8 +80,8 @@ are quoted as Windows shows them in German, with the English label in parenthese
   with `git config --global`, as tutorials and VS Code suggest. `~/.gitconfig` is a link to the
   shared file in this repository, so a name, email or editor set there would land there for
   everyone.
-- **Microsoft 365** (Word, Excel, PowerPoint): install from https://www.microsoft365.com with the
-  account. winget's `Microsoft.Office` is the enterprise edition.
+- **Microsoft 365** (Word, Excel, PowerPoint, Outlook): start Word once and sign in with the
+  Microsoft account that has the Family subscription.
 
 ### Gaming PCs
 
