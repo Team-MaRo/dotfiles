@@ -15,8 +15,9 @@ The decisions behind this are in `docs/adr/0011-packages-declared-in-repo.md` an
 
 - `home/.chezmoidata/packages.yaml`: `packages.<os>.<group>` with `taps`, `brews`, `casks`, `mas`
   (name: App Store id) on macOS, `brews`, `casks` and `flatpaks` (app id, or a map with `id`,
-  `remote` and `url` for apps outside Flathub) on Linux, `winget` (package ids) and `msstore`
-  (name: store id) on Windows, and the global lists `packages.composer` and `packages.pnpm`.
+  `remote` and `url` for apps outside Flathub) on Linux, `winget` (package ids), `msstore`
+  (name: store id) and `steam` (name: Steam app id) on Windows, and the global lists
+  `packages.composer` and `packages.pnpm`.
 - Groups: `common` (every machine of that OS), one per person (`d3strukt0r`, `rubynnn`), `work`, and
   host groups such as `gaming`. A machine gets `common` + its person + `work` when its profile
   says so + the groups in its host map entry. Read the profile with `chezmoi data` (`.person`,

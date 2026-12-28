@@ -85,6 +85,9 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 - **Battle.net**: winget asks for an `install root` during the installer. Enter
   `C:\Program Files (x86)`; it adds the folder `Blizzard.BattleNet` itself.
+- **Steam**: sign in, then run `chezmoi apply`. It opens an install window for each game in the
+  `steam` list of [`packages.yaml`](../../home/.chezmoidata/packages.yaml) that is missing;
+  confirm it there.
 
 ### Rubynnn's PC
 
@@ -111,4 +114,4 @@ are quoted as Windows shows them in German, with the English label in parenthese
   - **FL Studio**: https://www.image-line.com/fl-studio/download
   - **PaintTool SAI**: https://www.systemax.jp/en/sai/
   - **VERO**: https://vero.co
-- **Wallpaper Engine** and games: from Steam, Epic Games and the other launchers.
+- **Games**: from Steam, Epic Games and the other launchers.

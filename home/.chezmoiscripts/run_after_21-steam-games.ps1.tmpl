@@ -1,0 +1,23 @@
+{{- if and (eq .chezmoi.os "windows") (not .ephemeral) -}}
+{{-   $games := dict -}}
+{{-   range concat (list "common" .person) .groups -}}
+{{-     $games = merge $games (dig . "steam" dict $.packages.windows) -}}
+{{-   end -}}
+{{-   if $games -}}
+# Opens Steam's install window for each listed game that is missing; Steam has no unattended
+# install. Runs on every apply, because it needs somebody to be signed in to Steam.
+$steam = 'HKCU:\Software\Valve\Steam'
+$signedIn = (Get-ItemProperty "$steam\ActiveProcess" -ErrorAction SilentlyContinue).ActiveUser
+{{-     range $name, $id := $games }}
+if ((Get-ItemProperty "$steam\Apps\{{ $id }}" -ErrorAction SilentlyContinue).Installed -ne 1) {
+    if ($signedIn) {
+        Write-Host {{ printf "Steam: install %s in the window that opens" $name | squote }}
+        Start-Process 'steam://install/{{ $id }}'
+    } else {
+        Write-Host {{ printf "Steam: sign in and run chezmoi apply again to install %s" $name | squote }}
+    }
+}
+{{-     end }}
+exit 0
+{{    end -}}
+{{- end -}}
