@@ -408,7 +408,16 @@ packages:
     d3strukt0r:
       winget:
         - AgileBits.1Password.CLI
+        - Betterbird.Betterbird
+        - FiloSottile.mkcert
         - GnuPG.Gpg4win
+        - Hashicorp.Vagrant
+        - Oracle.VirtualBox
+        - Proton.ProtonMailBridge
+        - Rufus.Rufus
+        - SlackTechnologies.Slack
+        - Ventoy.Ventoy
+        - WinSCP.WinSCP
 
     rubynnn:
       winget:
@@ -459,6 +468,15 @@ packages:
         - EpicGames.EpicGamesLauncher
         # winget does not always notice its updates and would install it again.
         - Logitech.GHUB
+
+    # The devices at D3strukt0r's desk.
+    d3strukt0rDesk:
+      winget:
+        - Corsair.iCUE.5
+        - Guru3D.Afterburner
+        - Rem0o.FanControl
+        - SteelSeries.GG
+        - Xencelabs.Driver
 
     # The devices at Rubynnn's desk.
     rubynnnDesk:
