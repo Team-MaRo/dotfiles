@@ -4,8 +4,8 @@
 set -euo pipefail
 
 claude mcp remove --scope user serena >/dev/null 2>&1 || true
-# Serena does not support Python 3.15 yet.
-claude mcp add --scope user serena -- uvx --python 3.14 --from git+https://github.com/oraios/serena \
+# Not a newer Python: the PyYAML 6.0.2 Serena pins has no Windows build for 3.14, and Serena refuses 3.15.
+claude mcp add --scope user serena -- uvx --python 3.13 --from git+https://github.com/oraios/serena \
   serena start-mcp-server --context=claude-code --project-from-cwd --open-web-dashboard False
 {{- if lookPath "op" }}
 

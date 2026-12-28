@@ -67,8 +67,8 @@
     "servers": {
       "serena": {
         "type": "local",
-        // Serena does not support Python 3.15 yet.
-        "command": ["uvx", "--python", "3.14", "--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context=claude-code", "--project-from-cwd", "--open-web-dashboard", "False"]
+        // Not a newer Python: the PyYAML 6.0.2 Serena pins has no Windows build for 3.14, and Serena refuses 3.15.
+        "command": ["uvx", "--python", "3.13", "--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context=claude-code", "--project-from-cwd", "--open-web-dashboard", "False"]
       },
       // Two accounts on the same URL: the name tells them apart on Atlassian's consent
       // page, and without a port each, mcp-remote takes one's sign-in for the other's.
