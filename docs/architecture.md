@@ -78,8 +78,8 @@ window, an account or a licence, which stay manual steps (chapter 7).
   duration on the left.
 - **git**: [`home/dot_gitconfig`](../home/dot_gitconfig) (shared settings, and the work identity
   through `includeIf` for remotes on git.iwf.io, from
-  [`home/dot_gitconfig-iwf`](../home/dot_gitconfig-iwf) on work machines), the generated
-  [`profile`](../home/dot_config/private_git/profile.tmpl) (identity, signing, diff tool, and on
+  the generated [`~/.gitconfig-iwf`](../home/private_dot_gitconfig-iwf.tmpl) on work machines), the
+  generated [`profile`](../home/dot_config/private_git/profile.tmpl) (identity, signing, diff tool, and on
   Windows its OpenSSH and long paths, on Linux desktops the global ignore's path for Flatpak
   apps), the global ignore
   [`home/dot_config/private_git/ignore`](../home/dot_config/private_git/ignore).

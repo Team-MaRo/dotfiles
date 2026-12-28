@@ -2,6 +2,10 @@
 [include]
 	path = ~/.config/git/profile
 
+[user]
+	# Refuse to commit without a configured identity: git would otherwise make one up from the
+	# computer account's real name.
+	useConfigOnly = true
 [init]
 	# git's default until Git 3.0 switches to main; set, git also stops printing a hint on init.
 	defaultBranch = master

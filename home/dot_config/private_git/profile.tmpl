@@ -1,7 +1,9 @@
 {{- if eq .person "d3strukt0r" }}
 [user]
-	name = D3strukt0r
-	email = dev@d3strukt0r.dev
+{{-   if and (not .ephemeral) (lookPath "op") }}
+	name = {{ includeTemplate "onepassword-read.tmpl" (dict "os" .chezmoi.os "ref" "op://Private/Git/Name") }}
+	email = {{ includeTemplate "onepassword-read.tmpl" (dict "os" .chezmoi.os "ref" "op://Private/Git/E-Mail") }}
+{{-   end }}
 	signingKey = C9E5AB85364CA764!
 [commit]
 	gpgSign = true

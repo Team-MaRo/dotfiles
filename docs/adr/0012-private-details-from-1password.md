@@ -56,6 +56,12 @@ Chosen option: "1Password, read at apply time", recommended by Claude on 2026-12
   [`onepassword-read.tmpl`](../../home/.chezmoitemplates/onepassword-read.tmpl) also pauses before
   each read, and `onepassword.prompt` is off. A Windows PC signed in to more than one account
   would need the name again.
+- The names and addresses of D3strukt0r's git identities come from an item "Git" in each account,
+  personal and work (user rule, 2026-12-28: as little personal data in the repository as
+  possible). Without them git refuses to commit: `user.useConfigOnly` in
+  [`home/dot_gitconfig`](../../home/dot_gitconfig) keeps it from making an identity up from the
+  computer account, and the work file then sets an empty name, so that the personal identity is
+  not used for work.
 - Not covered, by the user's decision of 2026-12-01: addresses in an office network (the work
   printer's internal IP), which cannot be reached from outside, and the name of a client's
   remote-access service. They stay in the repository.

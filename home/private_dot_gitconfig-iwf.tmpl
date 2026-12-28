@@ -1,0 +1,10 @@
+{{- /* The work identity, from the item "Git" in the work account's Employee vault. */ -}}
+[user]
+{{- if lookPath "op" }}
+	name = {{ onepasswordRead "op://Employee/Git/Name" "iwfwebsolutions.1password.com" }}
+	email = {{ onepasswordRead "op://Employee/Git/E-Mail" "iwfwebsolutions.1password.com" }}
+{{- else }}
+	# Empty, so git refuses to commit instead of falling back to the personal identity.
+	name =
+{{- end }}
+	signingKey = 05521883ADA75D54!
