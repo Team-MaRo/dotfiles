@@ -100,6 +100,5 @@ are quoted as Windows shows them in German, with the English label in parenthese
   start it again.
 - **Corsair iCUE**: Corsair's installer; the winget package did not install a working app (2024).
 - From their vendors' download pages: DaVinci Resolve, FL Studio, PaintTool SAI, VERO, BERNINA
-  Creator 9, AEJuice Pack Manager, NVIDIA App, Samsung Magician and the drivers for the Canon G6050
-  printer.
+  Creator 9, AEJuice Pack Manager, Samsung Magician and the drivers for the Canon G6050 printer.
 - **Wallpaper Engine** and games: from Steam, Epic Games and the other launchers.

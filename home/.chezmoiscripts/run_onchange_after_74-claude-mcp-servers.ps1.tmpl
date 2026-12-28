@@ -1,0 +1,9 @@
+{{- if and (eq .person "d3strukt0r") (eq .chezmoi.os "windows") (has "gaming" .groups) (not .ephemeral) (lookPath "claude") (stat "C:/Program Files/NVIDIA Corporation/NVIDIA App") -}}
+# Adds Claude Code's MCP servers at user scope (in ~/.claude.json, which Claude Code owns).
+claude mcp get nvidia-app >$null 2>$null
+if ($LASTEXITCODE -ne 0) {
+    # Served by the NVIDIA App on this PC only.
+    claude mcp add --scope user --transport http nvidia-app http://127.0.0.1:13508/mcp
+}
+exit $LASTEXITCODE
+{{ end -}}
