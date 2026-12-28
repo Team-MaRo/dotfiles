@@ -1,0 +1,35 @@
+{{- if and (eq .person "d3strukt0r") (eq .chezmoi.os "windows") (has "gaming" .groups) (not .ephemeral) -}}
+# Installs Glorious CORE for the GMMK PRO keyboard; neither winget nor the Microsoft Store has it.
+# The last script, so a failed download holds up nothing else.
+$url = 'https://gloriouscore.nyc3.digitaloceanspaces.com/CORE2/app/GloriousCORE_2.1.25_Setup.zip'
+$sha256 = '002f3308d4bcc48ea549e9154c2b7aa52385196ce4f631783a0fe36020efd05f'
+
+$dir = Join-Path $env:TEMP 'glorious-core'
+New-Item -ItemType Directory -Force $dir | Out-Null
+try {
+    Write-Host 'Glorious CORE: downloading about 370 MB'
+    curl.exe --fail --silent --show-error --location --output "$dir\setup.zip" $url
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Glorious CORE: the download failed'
+    }
+    # Not Get-FileHash: Windows PowerShell cannot load it when PowerShell 7 started chezmoi.
+    if ((certutil.exe -hashfile "$dir\setup.zip" SHA256)[1] -ne $sha256) {
+        throw 'Glorious CORE: the download does not match the checksum'
+    }
+    # By its path: started from Git Bash, `tar` is Git's, which cannot read zip files.
+    & "$env:SystemRoot\System32\tar.exe" -xf "$dir\setup.zip" -C $dir
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Glorious CORE: the download could not be unpacked'
+    }
+    $setup = Get-Item "$dir\GloriousCORE_*_Setup.exe"
+    $process = Start-Process $setup.FullName '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+    if ($process.ExitCode -ne 0) {
+        throw "Glorious CORE: the installer failed with exit code $($process.ExitCode)"
+    }
+} catch {
+    Write-Warning $_.Exception.Message
+    exit 1
+} finally {
+    Remove-Item -Recurse -Force $dir
+}
+{{ end -}}
