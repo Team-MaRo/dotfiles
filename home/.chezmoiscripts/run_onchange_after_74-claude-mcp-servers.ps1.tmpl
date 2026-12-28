@@ -1,9 +1,35 @@
-{{- if and (eq .person "d3strukt0r") (eq .chezmoi.os "windows") (has "gaming" .groups) (not .ephemeral) (lookPath "claude") (stat "C:/Program Files/NVIDIA Corporation/NVIDIA App") -}}
+{{- if and (eq .person "d3strukt0r") (eq .chezmoi.os "windows") (not .ephemeral) (lookPath "claude") -}}
 # Adds Claude Code's MCP servers at user scope (in ~/.claude.json, which Claude Code owns).
+claude mcp get serena >$null 2>$null
+if ($LASTEXITCODE -ne 0) {
+    claude mcp add --scope user serena -- uvx --from git+https://github.com/oraios/serena serena start-mcp-server --context=claude-code --project-from-cwd
+    if ($LASTEXITCODE -ne 0) {
+        exit $LASTEXITCODE
+    }
+}
+{{- if and (has "gaming" .groups) (stat "C:/Program Files/NVIDIA Corporation/NVIDIA App") }}
+
 claude mcp get nvidia-app >$null 2>$null
 if ($LASTEXITCODE -ne 0) {
     # Served by the NVIDIA App on this PC only.
     claude mcp add --scope user --transport http nvidia-app http://127.0.0.1:13508/mcp
+    if ($LASTEXITCODE -ne 0) {
+        exit $LASTEXITCODE
+    }
 }
-exit $LASTEXITCODE
+{{- end }}
+{{- if lookPath "op" }}
+
+# Claude Code keeps its own copy of the key, so the server is added again whenever the key in
+# ~/.config/opencode/context7-api-key changes: {{ includeTemplate "dot_config/opencode/private_context7-api-key.tmpl" . | sha256sum }}
+$key = (Get-Content -Raw "$HOME\.config\opencode\context7-api-key").Trim()
+claude mcp remove --scope user context7 >$null 2>$null
+# As an environment variable, not an argument: `claude mcp add` and `claude mcp list` print the
+# arguments.
+claude mcp add --scope user context7 -e "CONTEXT7_API_KEY=$key" -- npx -y '@upstash/context7-mcp' >$null
+if ($LASTEXITCODE -ne 0) {
+    exit $LASTEXITCODE
+}
+{{- end }}
+exit 0
 {{ end -}}
