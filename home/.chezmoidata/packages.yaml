@@ -441,6 +441,7 @@ packages:
       winget:
         - Blizzard.BattleNet
         - DeSmuMETeam.DeSmuME
+        - Logitech.GHUB
         - Mojang.MinecraftLauncher
         - REALiX.HWiNFO
         - Ubisoft.Connect
@@ -452,6 +453,12 @@ packages:
         Samsung Magician: XPDDT99J9GKB5C
       steam:
         Wallpaper Engine: 431960
+      # Apps that update themselves and that `winget upgrade --all` has to leave alone.
+      pinned:
+        # winget takes the new launcher for the old one, whose version number is higher.
+        - EpicGames.EpicGamesLauncher
+        # winget does not always notice its updates and would install it again.
+        - Logitech.GHUB
 
     # The devices at Rubynnn's desk.
     rubynnnDesk:
@@ -459,7 +466,6 @@ packages:
         - Elgato.StreamDeck
         # Drivers for the Intel AX210 Wi-Fi card (ASUS PCE-AX3000); ASUS stopped updating them.
         - Intel.IntelDriverAndSupportAssistant
-        - Logitech.GHUB
 
   # Global packages and Vagrant plugins for D3strukt0r's machines; composer and pnpm run with the
   # runtimes from mise.

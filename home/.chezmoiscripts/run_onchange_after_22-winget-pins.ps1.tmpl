@@ -1,0 +1,16 @@
+{{- if and (eq .chezmoi.os "windows") (not .ephemeral) (lookPath "winget") -}}
+{{-   $pinned := list -}}
+{{-   range concat (list "common" .person) .groups -}}
+{{-     $pinned = concat $pinned (dig . "pinned" list $.packages.windows) -}}
+{{-   end -}}
+{{-   if $pinned -}}
+# Keeps `winget upgrade --all` away from apps that update themselves. --force: an existing pin is
+# otherwise an error.
+{{-     range $pinned }}
+winget pin add --id {{ . }} --exact --source winget --accept-source-agreements --force
+if ($LASTEXITCODE -ne 0) {
+    exit $LASTEXITCODE
+}
+{{-     end }}
+{{    end -}}
+{{- end -}}

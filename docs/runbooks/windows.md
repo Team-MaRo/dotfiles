@@ -51,17 +51,13 @@ are quoted as Windows shows them in German, with the English label in parenthese
 
 ## Upgrades
 
-- Apps: `winget upgrade --all`, or their own updaters; there is no schedule as on macOS.
+- Apps: `winget upgrade --all`, or their own updaters; there is no schedule as on macOS. It skips
+  the `pinned` apps in [`packages.yaml`](../../home/.chezmoidata/packages.yaml).
 - Runtimes: `mise upgrade`. mise and starship themselves come from winget.
 - **Glorious CORE**: put the new version's link and checksum (`certutil -hashfile <file> SHA256`)
   into
   [`run_onchange_after_95-glorious-core.ps1.tmpl`](../../home/.chezmoiscripts/run_onchange_after_95-glorious-core.ps1.tmpl).
   The link is on https://www.gloriousgaming.com/pages/software.
-- **Logitech G HUB** updates itself, and winget never notices, so `winget upgrade --all` would
-  offer it again every time: `winget pin add --id Logitech.GHUB --exact`.
-- **Epic Games Launcher**: winget takes the new launcher for the old one, whose version number is
-  higher, so `winget upgrade --all` would install the old one:
-  `winget pin add --id EpicGames.EpicGamesLauncher --exact`.
 
 ## Terminal
 

@@ -67,7 +67,8 @@ split into the wanted groups anyway, and one file covers every operating system.
   script runs `winget import --no-upgrade` whenever its content changes. Microsoft Store apps are
   listed by their store id (`msstore`), Steam games by their app id (`steam`, added 2026-12-28):
   a script opens Steam's install window for the missing ones. Upgrades are `winget upgrade` or
-  the apps' own updaters; there is no schedule as on macOS.
+  the apps' own updaters; there is no schedule as on macOS. A script pins the apps that
+  `winget upgrade --all` has to leave alone (`pinned`, added 2026-12-28).
 - On Linux (added 2026-12-06 for the Steam Deck), Homebrew for command-line tools and fonts,
   Flatpak for apps, both in the same Brewfile: `brew bundle` installs `flatpak` entries on Linux,
   system-wide, from Flathub unless an entry names its remote. The script runs only where Homebrew
