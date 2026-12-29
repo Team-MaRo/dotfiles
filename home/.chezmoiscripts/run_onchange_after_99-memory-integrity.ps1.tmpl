@@ -1,0 +1,25 @@
+{{- if and (eq .chezmoi.os "windows") (has "d3strukt0rDesk" .groups) (not .ephemeral) -}}
+# Turns off Windows' memory integrity (Speicherintegrität), which blocks the Bluetooth driver of the
+# HTC Vive's link box (btwusb.sys); SteamVR needs it to switch the base stations on and off. This
+# weakens the whole PC's protection against malicious drivers, so it goes when the Vive does.
+$key = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity'
+
+function Test-Disabled {
+    (Get-ItemProperty $key -ErrorAction SilentlyContinue).Enabled -eq 0
+}
+
+if (Test-Disabled) {
+    exit 0
+}
+$command = @"
+if (-not (Test-Path '$key')) { New-Item -Force '$key' | Out-Null }
+Set-ItemProperty '$key' Enabled 0 -Type DWord
+"@
+$encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+Start-Process powershell.exe "-NoProfile -EncodedCommand $encoded" -Verb RunAs -Wait
+if (-not (Test-Disabled)) {
+    Write-Warning 'Memory integrity could not be turned off'
+    exit 1
+}
+Write-Host 'Memory integrity is off after the next restart'
+{{ end -}}

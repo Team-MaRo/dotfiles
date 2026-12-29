@@ -95,6 +95,22 @@ foreach ($id in 'VID_0B05&PID_19AF', 'VID_1B1C&PID_0C1A') {
 Set-Content (chezmoi source-path "$HOME\.config\openrgb\Orange.json") $text -NoNewline
 ```
 
+## HTC Vive at D3strukt0r's desk
+
+SteamVR switches the base stations through the link box's Bluetooth. Its driver only loads with
+Windows' memory integrity off, which
+[`run_onchange_after_99-memory-integrity.ps1.tmpl`](../../home/.chezmoiscripts/run_onchange_after_99-memory-integrity.ps1.tmpl)
+takes care of. Once, after the restart that needs, in SteamVR's menu under `Geräte` (Devices):
+
+1. `Bluetootheinstellungen` (Bluetooth Settings): `Bluetoothtreiber installieren` (Install Bluetooth
+   Driver).
+2. `Basisstationeinstellungen` (Base Station Settings) > `Energieverwaltung` (Power Management): turn
+   it on and tick both base stations. One is only listed once the headset has seen it.
+
+To turn memory integrity on again, remove the script and use `Windows-Sicherheit` >
+`Gerätesicherheit` > `Details zur Kernisolierung` > `Speicherintegrität` (Windows Security > Device
+security > Core isolation details > Memory integrity).
+
 ## Terminal
 
 - **Font**: chezmoi installs MesloLGS NF, which has starship's icons. Choose it in Windows Terminal:
