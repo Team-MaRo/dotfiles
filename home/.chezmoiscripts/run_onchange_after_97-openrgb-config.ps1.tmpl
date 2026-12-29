@@ -7,6 +7,7 @@
 # Settings: {{ include "dot_config/openrgb/OpenRGB.json" | sha256sum }}
 # LED layout: {{ include "dot_config/openrgb/Configuration.json" | sha256sum }}
 # Colours: {{ include "dot_config/openrgb/Orange.json" | sha256sum }}
+# During sleep: {{ include "dot_config/openrgb/Off.json" | sha256sum }}
 $ErrorActionPreference = 'Stop'
 $source = "$HOME\.config\openrgb"
 $config = "$env:ProgramFiles\OpenRGB\service_config"
@@ -15,6 +16,7 @@ $files = @{
     'OpenRGB.json'       = $config
     'Configuration.json' = $config
     'Orange.json'        = "$config\profiles"
+    'Off.json'           = "$config\profiles"
 }
 
 New-Item -ItemType Directory -Force $prepared | Out-Null

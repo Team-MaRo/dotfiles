@@ -79,7 +79,8 @@ sign-in on. The mouse and its charging pad are the two `HID VHF Driver` entries:
 through a service that comes with G HUB, because it cannot find the pad directly
 ([#6045](https://gitlab.com/CalcProgrammer1/OpenRGB/-/issues/6045)). Windows' `Dynamische
 Beleuchtung` (Dynamic Lighting) uses the same way and has to stay off. Glorious CORE colours the
-keyboard.
+keyboard. The RAM keeps its power during sleep and would show the last picture, so OpenRGB loads the
+profile `Off` before.
 
 After a change in OpenRGB, save it with `Save Profile` as `Orange`, with every device and the
 effects plugin ticked. The service keeps its own copy, so take it over into
