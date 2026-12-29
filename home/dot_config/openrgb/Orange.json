@@ -1719,6 +1719,164 @@
                     "type": 1
                 }
             ]
+        },
+        {
+            "active_mode": 0,
+            "colors": [
+                22015,
+                22015,
+                22015,
+                22015,
+                22015,
+                22015,
+                22015,
+                22015
+            ],
+            "description": "HID LampArray Device",
+            "display_name": "",
+            "flags": 0,
+            "leds": [
+                {
+                    "name": ""
+                },
+                {
+                    "name": ""
+                },
+                {
+                    "name": ""
+                },
+                {
+                    "name": ""
+                },
+                {
+                    "name": ""
+                },
+                {
+                    "name": ""
+                },
+                {
+                    "name": ""
+                },
+                {
+                    "name": ""
+                }
+            ],
+            "location": "HID: ",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 0,
+                    "name": "Autonomous",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                }
+            ],
+            "name": "HID VHF Driver",
+            "serial": "1.0",
+            "type": 6,
+            "vendor": "Microsoft",
+            "version": "",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 8,
+                    "leds_max": 8,
+                    "leds_min": 8,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "Mouse",
+                    "type": 2
+                }
+            ]
+        },
+        {
+            "active_mode": 0,
+            "colors": [
+                22015
+            ],
+            "description": "HID LampArray Device",
+            "display_name": "",
+            "flags": 0,
+            "leds": [
+                {
+                    "name": ""
+                }
+            ],
+            "location": "HID: ",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 0,
+                    "name": "Autonomous",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                }
+            ],
+            "name": "HID VHF Driver",
+            "serial": "1.0",
+            "type": 17,
+            "vendor": "Microsoft",
+            "version": "",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 0,
+                    "leds_count": 1,
+                    "leds_max": 1,
+                    "leds_min": 1,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "Accessory",
+                    "type": 2
+                }
+            ]
         }
     ],
     "profile_name": "Orange",
@@ -2106,6 +2264,60 @@
                             "version": "AULA3-AR32-0309",
                             "vendor": "ASUS",
                             "zone_idx": 2,
+                            "reverse": false,
+                            "self_brightness": 100,
+                            "is_segment": false,
+                            "segment_idx": -1
+                        }
+                    ]
+                },
+                {
+                    "AllowOnlyFirst": false,
+                    "Brightness": 100,
+                    "CustomName": "Rain: mouse and pad",
+                    "CustomSettings": {
+                        "starColors": [
+                            51455
+                        ],
+                        "starDensity": 30,
+                        "backgroundColors": 12980,
+                        "backColorBrightness": 100,
+                        "fadeInSpeed": 5,
+                        "starOnTime": 5,
+                        "fadeOutSpeed": 30
+                    },
+                    "EffectClassName": "StarryNight",
+                    "FPS": 30,
+                    "RandomColors": false,
+                    "Slider2Val": 1,
+                    "Speed": 1,
+                    "Temperature": 0,
+                    "Tint": 0,
+                    "UserColors": [],
+                    "AutoStart": true,
+                    "SelectAll": false,
+                    "ControllerZones": [
+                        {
+                            "name": "HID VHF Driver",
+                            "location": "HID: ",
+                            "serial": "1.0",
+                            "description": "HID LampArray Device",
+                            "version": "",
+                            "vendor": "Microsoft",
+                            "zone_idx": 0,
+                            "reverse": false,
+                            "self_brightness": 100,
+                            "is_segment": false,
+                            "segment_idx": -1
+                        },
+                        {
+                            "name": "HID VHF Driver",
+                            "location": "HID: ",
+                            "serial": "1.0",
+                            "description": "HID LampArray Device",
+                            "version": "",
+                            "vendor": "Microsoft",
+                            "zone_idx": 0,
                             "reverse": false,
                             "self_brightness": 100,
                             "is_segment": false,

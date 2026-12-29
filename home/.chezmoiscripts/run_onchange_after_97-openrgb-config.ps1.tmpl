@@ -18,7 +18,7 @@ $files = @{
 }
 
 New-Item -ItemType Directory -Force $prepared | Out-Null
-$command = "`$ErrorActionPreference = 'Stop'`nStop-Service OpenRGB`n"
+$command = "`$ErrorActionPreference = 'Stop'`nStop-Service OpenRGB`nGet-Process OpenRGB -ErrorAction SilentlyContinue | Stop-Process -Force`n"
 foreach ($name in $files.Keys) {
     $text = [IO.File]::ReadAllText("$source\$name")
     foreach ($id in [regex]::Matches($text, '@serial:([^@]+)@') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique) {
@@ -46,10 +46,12 @@ if ((Get-Item "$run\Run").GetValue('Corsair iCUE5 Software')) {
 }
 '@
 
-Get-Process OpenRGB -ErrorAction SilentlyContinue | Where-Object SessionId -ne 0 | Stop-Process -Force
 $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
-$process = Start-Process powershell.exe "-NoProfile -EncodedCommand $encoded" -Verb RunAs -Wait -PassThru
-Remove-Item -Recurse -Force $prepared
+try {
+    $process = Start-Process powershell.exe "-NoProfile -EncodedCommand $encoded" -Verb RunAs -Wait -PassThru
+} finally {
+    Remove-Item -Recurse -Force $prepared
+}
 if ($process.ExitCode -ne 0) {
     throw 'OpenRGB: the configuration could not be copied to the service'
 }

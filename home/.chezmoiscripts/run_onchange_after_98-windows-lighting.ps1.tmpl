@@ -1,21 +1,12 @@
 {{- if and (eq .chezmoi.os "windows") (has "d3strukt0rDesk" .groups) (not .ephemeral) -}}
-# Colours the G502 X PLUS and its POWERPLAY pad through Windows' own Dynamic Lighting, to match
-# OpenRGB's colours. OpenRGB cannot reach the pad:
-# https://gitlab.com/CalcProgrammer1/OpenRGB/-/issues/6045
+# Turns Windows' own Dynamic Lighting off, which would colour the G502 X PLUS and its POWERPLAY pad
+# blue. OpenRGB controls both through the same interface.
 $lighting = 'HKCU:\Software\Microsoft\Lighting'
-$values = @{
-    AmbientLightingEnabled = 1
-    EffectType             = 0          # one colour
-    UseSystemAccentColor   = 0
-    Color                  = 0xFF0055FF # #FF5500, stored as alpha, blue, green, red
-}
 if (-not (Test-Path $lighting)) {
     New-Item $lighting | Out-Null
 }
 $keys = @($lighting) + @(Get-ChildItem "$lighting\Devices" -ErrorAction SilentlyContinue | ForEach-Object PSPath)
 foreach ($key in $keys) {
-    foreach ($name in $values.Keys) {
-        Set-ItemProperty -LiteralPath $key -Name $name -Value $values[$name] -Type DWord
-    }
+    Set-ItemProperty -LiteralPath $key -Name AmbientLightingEnabled -Value 0 -Type DWord
 }
 {{ end -}}

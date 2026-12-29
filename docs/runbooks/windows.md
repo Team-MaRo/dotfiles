@@ -75,11 +75,14 @@ are quoted as Windows shows them in German, with the English label in parenthese
 ## Lighting at D3strukt0r's desk
 
 OpenRGB's service sets the colours when Windows starts; its effects plugin draws the rain from
-sign-in on. Windows' `Dynamische Beleuchtung` (Dynamic Lighting) colours the mouse and its charging
-pad, and Glorious CORE the keyboard.
+sign-in on. The mouse and its charging pad are the two `HID VHF Driver` entries: they reach OpenRGB
+through a service that comes with G HUB, because it cannot find the pad directly
+([#6045](https://gitlab.com/CalcProgrammer1/OpenRGB/-/issues/6045)). Windows' `Dynamische
+Beleuchtung` (Dynamic Lighting) uses the same way and has to stay off. Glorious CORE colours the
+keyboard.
 
-After a change in OpenRGB, save it with `Save Profile` as `Orange`, with the effects plugin ticked
-and without the two `HID VHF Driver` entries. The service keeps its own copy, so take it over into
+After a change in OpenRGB, save it with `Save Profile` as `Orange`, with every device and the
+effects plugin ticked. The service keeps its own copy, so take it over into
 the repository, without the devices' serial numbers:
 
 ```powershell
