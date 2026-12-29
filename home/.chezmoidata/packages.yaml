@@ -491,6 +491,8 @@ packages:
       winget:
         - Corsair.iCUE.5
         - Guru3D.Afterburner
+        # FanControl needs it; `winget import` names dependencies but does not install them.
+        - Microsoft.DotNet.DesktopRuntime.10
         - Rem0o.FanControl
         - SteelSeries.GG
         - Xencelabs.Driver
