@@ -5,19 +5,35 @@
 {{-   end -}}
 {{-   if $games -}}
 # Opens Steam's install window for each listed game that is missing; Steam has no unattended
-# install. Runs on every apply, because it needs somebody to be signed in to Steam.
+# install. One at a time, as Steam replaces an open window with the next. Runs on every apply,
+# because it needs somebody to be signed in to Steam.
 $steam = 'HKCU:\Software\Valve\Steam'
-$signedIn = (Get-ItemProperty "$steam\ActiveProcess" -ErrorAction SilentlyContinue).ActiveUser
+$games = [ordered]@{
 {{-     range $name, $id := $games }}
-if ((Get-ItemProperty "$steam\Apps\{{ $id }}" -ErrorAction SilentlyContinue).Installed -ne 1) {
-    if ($signedIn) {
-        Write-Host {{ printf "Steam: install %s in the window that opens" $name | squote }}
-        Start-Process 'steam://install/{{ $id }}'
-    } else {
-        Write-Host {{ printf "Steam: sign in and run chezmoi apply again to install %s" $name | squote }}
+    {{ $name | squote }} = {{ $id }}
+{{-     end }}
+}
+
+# Steam sets this as soon as the install window is confirmed.
+function Test-Game($id) {
+    (Get-ItemProperty "$steam\Apps\$id" -ErrorAction SilentlyContinue).Installed -eq 1
+}
+
+$missing = @($games.Keys | Where-Object { -not (Test-Game $games[$_]) })
+if ($missing -and -not (Get-ItemProperty "$steam\ActiveProcess" -ErrorAction SilentlyContinue).ActiveUser) {
+    Write-Host "Steam: sign in and run chezmoi apply again to install $($missing -join ', ')"
+    exit 0
+}
+foreach ($name in $missing) {
+    Write-Host "Steam: install $name in the window that opens"
+    Start-Process "steam://install/$($games[$name])"
+    for ($i = 0; $i -lt 15 -and -not (Test-Game $games[$name]); $i++) {
+        Start-Sleep 2
+    }
+    if (-not (Test-Game $games[$name])) {
+        Write-Host "Steam: $name was not confirmed within 30 seconds, chezmoi apply offers it again"
     }
 }
-{{-     end }}
 exit 0
 {{    end -}}
 {{- end -}}

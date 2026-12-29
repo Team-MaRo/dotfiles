@@ -500,6 +500,10 @@ packages:
         - Rem0o.FanControl
         - SteelSeries.GG
         - Xencelabs.Driver
+      steam:
+        # For the HTC Vive Pro 2.
+        SteamVR: 250820
+        VIVE Console for SteamVR: 1635730
 
     # The devices at Rubynnn's desk.
     rubynnnDesk:
