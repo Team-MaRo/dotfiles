@@ -493,6 +493,10 @@ packages:
         - Guru3D.Afterburner
         # FanControl needs it; `winget import` names dependencies but does not install them.
         - Microsoft.DotNet.DesktopRuntime.10
+        # The driver through which OpenRGB reaches the RAM and FanControl the fans.
+        - namazso.PawnIO
+        - OpenRGB.OpenRGB
+        - OpenRGB.OpenRGBEffectsPlugin
         - Rem0o.FanControl
         - SteelSeries.GG
         - Xencelabs.Driver

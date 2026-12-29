@@ -1,0 +1,1278 @@
+{
+    "controllers": [
+        {
+            "active_mode": 0,
+            "colors": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "description": "ASUS Aura USB Mainboard Device",
+            "display_name": "",
+            "flags": 1,
+            "leds": [
+                {
+                    "name": "Addressable RGB Header 1, LED 1"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 2"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 3"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 4"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 5"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 6"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 7"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 8"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 9"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 10"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 11"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 1"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 2"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 3"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 4"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 5"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 6"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 7"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 8"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 9"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 10"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 11"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 12"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 13"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 14"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 1"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 2"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 3"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 4"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 5"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 6"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 7"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 8"
+                }
+            ],
+            "location": "HID: ",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Off",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Breathing",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Flashing",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Rainbow",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Chase Fade",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Chase",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Breathing",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Chase Fade",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Chase",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Wave",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Chase Rainbow Pulse",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Random Flicker",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Gentle Transition",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Wave Propagation",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Wave Propagation Pause",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Red Pulse",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                }
+            ],
+            "name": "ASUS ProArt X870E-CREATOR WIFI",
+            "serial": "@serial:VID_0B05&PID_19AF@",
+            "type": 0,
+            "vendor": "ASUS",
+            "version": "AULA3-AR32-0309",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 53310,
+                    "leds_count": 11,
+                    "leds_max": 500,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 1,
+                        "map": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10
+                        ],
+                        "width": 11
+                    },
+                    "name": "Addressable RGB Header 1",
+                    "type": 2
+                },
+                {
+                    "display_name": "",
+                    "flags": 53310,
+                    "leds_count": 14,
+                    "leds_max": 500,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 5,
+                        "map": [
+                            7,
+                            8,
+                            9,
+                            10,
+                            6,
+                            4294967295,
+                            4294967295,
+                            11,
+                            5,
+                            4294967295,
+                            4294967295,
+                            12,
+                            4,
+                            4294967295,
+                            4294967295,
+                            13,
+                            3,
+                            2,
+                            1,
+                            0
+                        ],
+                        "width": 4
+                    },
+                    "name": "Addressable RGB Header 2",
+                    "type": 2
+                },
+                {
+                    "display_name": "",
+                    "flags": 53310,
+                    "leds_count": 8,
+                    "leds_max": 500,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 1,
+                        "map": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7
+                        ],
+                        "width": 8
+                    },
+                    "name": "Addressable RGB Header 3",
+                    "type": 2
+                }
+            ]
+        },
+        {
+            "active_mode": 0,
+            "colors": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "description": "Corsair Lighting Node Device",
+            "display_name": "",
+            "flags": 1,
+            "leds": [
+                {
+                    "name": "Corsair RGB Header 1, LED 1"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 2"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 3"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 4"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 5"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 6"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 7"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 8"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 9"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 10"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 11"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 12"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 13"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 14"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 15"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 16"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 17"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 18"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 19"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 20"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 21"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 22"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 23"
+                },
+                {
+                    "name": "Corsair RGB Header 1, LED 24"
+                }
+            ],
+            "location": "HID: ",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 1056,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 1,
+                    "flags": 531,
+                    "name": "Rainbow Wave",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0,
+                        0
+                    ],
+                    "colors_max": 2,
+                    "colors_min": 2,
+                    "direction": 0,
+                    "flags": 721,
+                    "name": "Color Shift",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0,
+                        0
+                    ],
+                    "colors_max": 2,
+                    "colors_min": 2,
+                    "direction": 0,
+                    "flags": 721,
+                    "name": "Color Pulse",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0,
+                        0
+                    ],
+                    "colors_max": 2,
+                    "colors_min": 2,
+                    "direction": 1,
+                    "flags": 723,
+                    "name": "Color Wave",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 592,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "colors_max": 3,
+                    "colors_min": 3,
+                    "direction": 0,
+                    "flags": 592,
+                    "name": "Temperature",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0,
+                        0
+                    ],
+                    "colors_max": 2,
+                    "colors_min": 2,
+                    "direction": 0,
+                    "flags": 721,
+                    "name": "Visor",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 1,
+                    "flags": 723,
+                    "name": "Marquee",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0,
+                        0
+                    ],
+                    "colors_max": 2,
+                    "colors_min": 2,
+                    "direction": 0,
+                    "flags": 721,
+                    "name": "Blink",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 1,
+                    "flags": 723,
+                    "name": "Sequential",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                },
+                {
+                    "brightness": 100,
+                    "brightness_max": 100,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 529,
+                    "name": "Rainbow",
+                    "speed": 1,
+                    "speed_max": 0,
+                    "speed_min": 2
+                }
+            ],
+            "name": "Corsair Lighting Node Core",
+            "serial": "@serial:VID_1B1C&PID_0C1A@",
+            "type": 4,
+            "vendor": "Corsair",
+            "version": "0.9.16",
+            "zones": [
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 53310,
+                    "leds_count": 24,
+                    "leds_max": 204,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 9,
+                        "map": [
+                            6,
+                            7,
+                            0,
+                            5,
+                            4294967295,
+                            1,
+                            4,
+                            3,
+                            2,
+                            14,
+                            15,
+                            8,
+                            13,
+                            4294967295,
+                            9,
+                            12,
+                            11,
+                            10,
+                            22,
+                            23,
+                            16,
+                            21,
+                            4294967295,
+                            17,
+                            20,
+                            19,
+                            18
+                        ],
+                        "width": 3
+                    },
+                    "modes": [
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 1,
+                            "flags": 515,
+                            "name": "Rainbow Wave",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Color Shift",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Color Pulse",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 1,
+                            "flags": 707,
+                            "name": "Color Wave",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 576,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0,
+                                0
+                            ],
+                            "colors_max": 3,
+                            "colors_min": 3,
+                            "direction": 0,
+                            "flags": 576,
+                            "name": "Temperature",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Visor",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 1,
+                            "flags": 707,
+                            "name": "Marquee",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Blink",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 1,
+                            "flags": 707,
+                            "name": "Sequential",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 513,
+                            "name": "Rainbow",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        }
+                    ],
+                    "name": "Corsair RGB Header 1",
+                    "type": 2
+                },
+                {
+                    "active_mode": -1,
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 0,
+                    "leds_max": 204,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "modes": [
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 1,
+                            "flags": 515,
+                            "name": "Rainbow Wave",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Color Shift",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Color Pulse",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 1,
+                            "flags": 707,
+                            "name": "Color Wave",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 0,
+                            "flags": 576,
+                            "name": "Static",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0,
+                                0
+                            ],
+                            "colors_max": 3,
+                            "colors_min": 3,
+                            "direction": 0,
+                            "flags": 576,
+                            "name": "Temperature",
+                            "speed": 0,
+                            "speed_max": 0,
+                            "speed_min": 0
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Visor",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 1,
+                            "flags": 707,
+                            "name": "Marquee",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0,
+                                0
+                            ],
+                            "colors_max": 2,
+                            "colors_min": 2,
+                            "direction": 0,
+                            "flags": 705,
+                            "name": "Blink",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 2,
+                            "colors": [
+                                0
+                            ],
+                            "colors_max": 1,
+                            "colors_min": 1,
+                            "direction": 1,
+                            "flags": 707,
+                            "name": "Sequential",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        },
+                        {
+                            "brightness": 100,
+                            "brightness_max": 100,
+                            "brightness_min": 0,
+                            "color_mode": 0,
+                            "colors_max": 0,
+                            "colors_min": 0,
+                            "direction": 0,
+                            "flags": 513,
+                            "name": "Rainbow",
+                            "speed": 1,
+                            "speed_max": 0,
+                            "speed_min": 2
+                        }
+                    ],
+                    "name": "Corsair RGB Header 2",
+                    "type": 1
+                }
+            ]
+        }
+    ],
+    "profile_name": "Controller Configuration",
+    "profile_version": 6
+}

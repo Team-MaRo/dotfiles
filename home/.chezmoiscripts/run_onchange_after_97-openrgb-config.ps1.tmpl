@@ -1,0 +1,62 @@
+{{- if and (eq .chezmoi.os "windows") (has "d3strukt0rDesk" .groups) (not .ephemeral) (stat "C:/Program Files/OpenRGB/OpenRGB.exe") -}}
+# Gives OpenRGB's service its settings, LED layout and colours, starts OpenRGB in the tray, where
+# the effects plugin draws the rain, and keeps iCUE, which is only there for firmware updates, from
+# starting and taking the lights over. The files are copied rather than
+# linked: the service runs as SYSTEM and must not read what any program of the user can change.
+# OpenRGB recognises a device by its serial number, which is filled in here from Windows.
+# Settings: {{ include "dot_config/openrgb/OpenRGB.json" | sha256sum }}
+# LED layout: {{ include "dot_config/openrgb/Configuration.json" | sha256sum }}
+# Colours: {{ include "dot_config/openrgb/Orange.json" | sha256sum }}
+$ErrorActionPreference = 'Stop'
+$source = "$HOME\.config\openrgb"
+$config = "$env:ProgramFiles\OpenRGB\service_config"
+$prepared = Join-Path $env:TEMP 'openrgb-config'
+$files = @{
+    'OpenRGB.json'       = $config
+    'Configuration.json' = $config
+    'Orange.json'        = "$config\profiles"
+}
+
+New-Item -ItemType Directory -Force $prepared | Out-Null
+$command = "`$ErrorActionPreference = 'Stop'`nStop-Service OpenRGB`n"
+foreach ($name in $files.Keys) {
+    $text = [IO.File]::ReadAllText("$source\$name")
+    foreach ($id in [regex]::Matches($text, '@serial:([^@]+)@') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique) {
+        $device = Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -like "USB\$id\*" } | Select-Object -First 1
+        if (-not $device) {
+            Write-Warning "OpenRGB: no device $id found, its colours will not be loaded"
+            continue
+        }
+        $text = $text.Replace("@serial:$id@", $device.InstanceId.Split('\')[-1])
+    }
+    [IO.File]::WriteAllText("$prepared\$name", $text)
+    $command += "New-Item -ItemType Directory -Force '$($files[$name])' | Out-Null`n"
+    $command += "Copy-Item -Force '$prepared\$name' '$($files[$name])\$name'`n"
+}
+$command += @'
+Start-Service OpenRGB
+if (Get-Service CorsairService -ErrorAction SilentlyContinue) {
+    Stop-Service CorsairService -Force
+    Set-Service CorsairService -StartupType Manual
+}
+$run = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion'
+if ((Get-Item "$run\Run").GetValue('Corsair iCUE5 Software')) {
+    # What the Task Manager writes when an app's autostart is switched off.
+    Set-ItemProperty "$run\Explorer\StartupApproved\Run" 'Corsair iCUE5 Software' ([byte[]](3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+}
+'@
+
+Get-Process OpenRGB -ErrorAction SilentlyContinue | Where-Object SessionId -ne 0 | Stop-Process -Force
+$encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+$process = Start-Process powershell.exe "-NoProfile -EncodedCommand $encoded" -Verb RunAs -Wait -PassThru
+Remove-Item -Recurse -Force $prepared
+if ($process.ExitCode -ne 0) {
+    throw 'OpenRGB: the configuration could not be copied to the service'
+}
+
+$openrgb = "$env:ProgramFiles\OpenRGB\OpenRGB.exe"
+for ($i = 0; $i -lt 30 -and -not (Get-NetTCPConnection -LocalPort 6742 -State Listen -ErrorAction SilentlyContinue); $i++) {
+    Start-Sleep 1
+}
+Start-Process $openrgb '--startminimized'
+{{ end -}}

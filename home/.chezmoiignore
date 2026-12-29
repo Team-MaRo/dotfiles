@@ -41,9 +41,12 @@
 
 {{ if not (has "d3strukt0rDesk" .groups) }}
 .config/fancontrol
+.config/openrgb
+AppData/Roaming/OpenRGB
 {{ end }}
 
 {{ if ne .chezmoi.os "windows" }}
+AppData
 .config/powershell
 .config/starship-pwsh.toml
 {{ end }}

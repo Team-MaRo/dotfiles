@@ -1,0 +1,12 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* OpenRGB writes this file itself; only its start at sign-in is ours. It creates the shortcut in
+       the startup folder from this setting, and deletes one made any other way. The file is passed
+       through untouched when it is already right. */ -}}
+{{- $config := dict -}}
+{{- if trim .chezmoi.stdin }}{{ $config = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $autostart := get $config "AutoStart" | default dict -}}
+{{- if and (get $autostart "enabled") (get $autostart "start_minimized") -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ $config | setValueAtPath "AutoStart.enabled" true | setValueAtPath "AutoStart.start_minimized" true | toPrettyJson }}
+{{- end -}}

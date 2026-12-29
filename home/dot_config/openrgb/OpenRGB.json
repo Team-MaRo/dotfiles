@@ -1,0 +1,22 @@
+{
+    "Detectors": {
+        "detectors": {
+            "Logitech G Powerplay Mousepad": false,
+            "Logitech HID++ 2.0": false
+        }
+    },
+    "ProfileManager": {
+        "open_profile": {
+            "enabled": true,
+            "name": "Orange"
+        },
+        "resume_profile": {
+            "enabled": true,
+            "name": "Orange"
+        },
+        "service_startup_profile": {
+            "enabled": true,
+            "name": "Orange"
+        }
+    }
+}

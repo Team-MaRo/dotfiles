@@ -61,6 +61,36 @@ are quoted as Windows shows them in German, with the English label in parenthese
   [`run_onchange_after_95-glorious-core.ps1.tmpl`](../../home/.chezmoiscripts/run_onchange_after_95-glorious-core.ps1.tmpl).
   The link is on https://www.gloriousgaming.com/pages/software.
 
+- **Corsair firmware** (D3strukt0r's desk): iCUE is only installed for this and does not start by
+  itself, as OpenRGB controls the lights and only one of them may. In an elevated PowerShell:
+
+  ```powershell
+  Stop-Service OpenRGB; Start-Service CorsairService    # then open iCUE and update
+  Stop-Service CorsairService -Force; Start-Service OpenRGB    # after exiting iCUE from the tray
+  ```
+
+  OpenRGB recognises a device by its firmware version, among other things. If one keeps the wrong
+  colours after an update, save the profile again as described below.
+
+## Lighting at D3strukt0r's desk
+
+OpenRGB's service sets the colours when Windows starts; its effects plugin draws the rain from
+sign-in on. Windows' `Dynamische Beleuchtung` (Dynamic Lighting) colours the mouse and its charging
+pad, and Glorious CORE the keyboard.
+
+After a change in OpenRGB, save it with `Save Profile` as `Orange`, with the effects plugin ticked
+and without the two `HID VHF Driver` entries. The service keeps its own copy, so take it over into
+the repository, without the devices' serial numbers:
+
+```powershell
+$text = Get-Content "$env:ProgramFiles\OpenRGB\service_config\profiles\Orange.json" -Raw
+foreach ($id in 'VID_0B05&PID_19AF', 'VID_1B1C&PID_0C1A') {
+    $serial = (Get-PnpDevice -PresentOnly | Where-Object InstanceId -like "USB\$id\*").InstanceId.Split('\')[-1]
+    $text = $text.Replace($serial, "@serial:$id@")
+}
+Set-Content (chezmoi source-path "$HOME\.config\openrgb\Orange.json") $text -NoNewline
+```
+
 ## Terminal
 
 - **Font**: chezmoi installs MesloLGS NF, which has starship's icons. Choose it in Windows Terminal:
