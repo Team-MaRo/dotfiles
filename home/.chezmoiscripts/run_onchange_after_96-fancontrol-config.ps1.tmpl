@@ -1,0 +1,52 @@
+{{- if and (eq .chezmoi.os "windows") (has "d3strukt0rDesk" .groups) (not .ephemeral) (stat "C:/Program Files (x86)/FanControl/FanControl.exe") -}}
+# Links FanControl's configuration to ~/.config/fancontrol and starts FanControl at sign-in.
+# FanControl reads the configuration from its program folder, where only an administrator can
+# create the link, and needs administrator rights itself, which a scheduled task gives it without
+# a prompt. "FanControl" is the name FanControl gives its own autostart task, so its settings show it.
+$folder = "${env:ProgramFiles(x86)}\FanControl"
+$link = "$folder\Configurations\userConfig.json"
+$target = "$HOME\.config\fancontrol\userConfig.json"
+$taskName = 'FanControl'
+
+function Test-Link { (Get-Item $link -ErrorAction SilentlyContinue).Target -eq $target }
+function Test-Autostart {
+    (Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue).Actions.Arguments -eq '--minimized'
+}
+
+$command = "`$ErrorActionPreference = 'Stop'`n"
+if (-not (Test-Link)) {
+    if (Get-Process FanControl -ErrorAction SilentlyContinue) {
+        Write-Warning 'FanControl: exit it from its tray icon and run chezmoi apply again'
+        exit 1
+    }
+    $command += @"
+New-Item -ItemType Directory -Force '$folder\Configurations' | Out-Null
+New-Item -ItemType SymbolicLink -Force -Path '$link' -Target '$target' | Out-Null
+
+"@
+}
+if (-not (Test-Autostart)) {
+    $user = "$env:USERDOMAIN\$env:USERNAME"
+    $command += @"
+`$task = @{
+    TaskName  = '$taskName'
+    Action    = New-ScheduledTaskAction -Execute '$folder\FanControl.exe' -Argument '--minimized' -WorkingDirectory '$folder'
+    Trigger   = New-ScheduledTaskTrigger -AtLogOn -User '$user'
+    Principal = New-ScheduledTaskPrincipal -UserId '$user' -LogonType Interactive -RunLevel Highest
+    Settings  = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero)
+}
+Register-ScheduledTask @task -Force | Out-Null
+
+"@
+}
+if ((Test-Link) -and (Test-Autostart)) {
+    exit 0
+}
+
+$encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+Start-Process powershell.exe "-NoProfile -EncodedCommand $encoded" -Verb RunAs -Wait
+if (-not ((Test-Link) -and (Test-Autostart))) {
+    Write-Warning 'FanControl: the configuration link or the autostart could not be set up'
+    exit 1
+}
+{{ end -}}
