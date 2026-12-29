@@ -136,6 +136,7 @@ the committing rules now live in the git-committing skill._
   Investigating needs no preamble, but the moment findings turn into edits the intent comes first; a mid-task discovery that widens the scope gets the same treatment.
 - Dangerous commands — deleting data, shutting down or restarting a server, anything hard to undo — the user runs themselves.
   Hand over the exact command (for `! <command>` or a separate terminal); never run it.
+  `!` has no input: a command that asks something back (`tofu apply`, `sudo`, `ssh`, any "yes/no" or password prompt) always goes to a separate terminal, never as `! <command>`.
 - "How do I X?" asks for instructions, not for it to be done.
   Give the exact command with a short reason per flag; run it only when the user says "do it"/"run it" or it is a read-only check needed to answer.
 - Commands the user has to run are guided in the chat, one step at a time with the output to expect, waiting for their result before the next step.
