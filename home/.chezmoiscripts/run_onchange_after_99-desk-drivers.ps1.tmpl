@@ -1,0 +1,68 @@
+{{- if and (eq .chezmoi.os "windows") (has "d3strukt0rDesk" .groups) (not .ephemeral) -}}
+# Installs what the devices at D3strukt0r's desk need and neither winget nor the Microsoft Store has.
+# Each names its request to winget; once that is done, it moves to packages.yaml.
+$installers = @(
+    @{
+        # The GoXLR Utility needs TC-Helicon's driver; its project hosts it, as TC-Helicon's own
+        # download is gone. https://github.com/microsoft/winget-pkgs/issues/137777
+        Name      = 'GoXLR driver'
+        Url       = 'https://utility.frostycoolslug.com/update-site/drivers/TC-Helicon_GoXLR_Driver_5.57.zip'
+        Sha256    = '81107314a71da7ad621d94053f6cfe744e0751c74cadadd12c9ebd5c43954909'
+        Setup     = 'TC-Helicon_GoXLR_Driver.exe'
+        Arguments = '/S'
+        Installed = "$env:SystemRoot\System32\drivers\goxlr_audio.sys"
+    }
+    @{
+        # For the HTC Vive's wireless adapter; installs without its card too.
+        # https://github.com/microsoft/winget-pkgs/issues/138203
+        Name      = 'VIVE Wireless'
+        Url       = 'https://dl.vive.com/oobe/ViveWireless/ViveWirelessSetup.exe'
+        Sha256    = '11e3d28fb9ef0b65e379e71b550f8de9c530f3cf2b3b53601e83ea6bbb044612'
+        Setup     = 'ViveWirelessSetup.exe'
+        Installed = "$env:ProgramFiles\VIVE Wireless"
+    }
+)
+
+function Install-Driver($installer) {
+    $dir = Join-Path $env:TEMP 'desk-drivers'
+    $download = Join-Path $dir (Split-Path $installer.Url -Leaf)
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    try {
+        Write-Host "$($installer.Name): downloading"
+        curl.exe --fail --silent --show-error --location --output $download $installer.Url
+        if ($LASTEXITCODE -ne 0) {
+            throw 'the download failed'
+        }
+        # Not Get-FileHash: Windows PowerShell cannot load it when PowerShell 7 started chezmoi.
+        if ((certutil.exe -hashfile $download SHA256)[1] -ne $installer.Sha256) {
+            throw 'the download does not match the checksum'
+        }
+        if ($download -like '*.zip') {
+            # By its path: started from Git Bash, `tar` is Git's, which cannot read zip files.
+            & "$env:SystemRoot\System32\tar.exe" -xf $download -C $dir
+        }
+        $start = @{ FilePath = "$dir\$($installer.Setup)"; Verb = 'RunAs'; PassThru = $true }
+        if ($installer.Arguments) {
+            $start.ArgumentList = $installer.Arguments
+        }
+        # Not -Wait, which would also wait for the app that a setup opens at its end.
+        (Start-Process @start).WaitForExit()
+        if (-not (Test-Path $installer.Installed)) {
+            throw 'the setup did not finish'
+        }
+    } finally {
+        Remove-Item -Recurse -Force $dir -ErrorAction SilentlyContinue
+    }
+}
+
+$failed = $false
+foreach ($installer in $installers | Where-Object { -not (Test-Path $_.Installed) }) {
+    try {
+        Install-Driver $installer
+    } catch {
+        Write-Warning "$($installer.Name): $($_.Exception.Message)"
+        $failed = $true
+    }
+}
+exit [int]$failed
+{{ end -}}

@@ -490,6 +490,8 @@ packages:
     d3strukt0rDesk:
       winget:
         - Corsair.iCUE.5
+        # Instead of TC-Helicon's own app: https://github.com/microsoft/winget-pkgs/issues/137778
+        - GoXLR-on-Linux.GoXLR-Utility
         - Guru3D.Afterburner
         # FanControl needs it; `winget import` names dependencies but does not install them.
         - Microsoft.DotNet.DesktopRuntime.10
