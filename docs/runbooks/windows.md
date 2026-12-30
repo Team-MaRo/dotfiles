@@ -82,6 +82,11 @@ Beleuchtung` (Dynamic Lighting) uses the same way and has to stay off. Glorious 
 keyboard. The RAM keeps its power during sleep and would show the last picture, so OpenRGB loads the
 profile `Off` before.
 
+G HUB is installed for that service and for changing the mouse's buttons and DPI, but does not
+start with Windows. The profile therefore has to be saved in the mouse's onboard memory after every
+change; profiles per game do not work without G HUB. If the PC does not go to sleep, see whether
+`powercfg /requests` (elevated) lists `lghub_agent.exe`: it can hang while it exits.
+
 After a change in OpenRGB, save it with `Save Profile` as `Orange`, with every device and the
 effects plugin ticked. The service keeps its own copy, so take it over into
 the repository, without the devices' serial numbers:

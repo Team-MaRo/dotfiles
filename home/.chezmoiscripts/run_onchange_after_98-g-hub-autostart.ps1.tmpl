@@ -1,0 +1,11 @@
+{{- if and (eq .chezmoi.os "windows") (has "d3strukt0rDesk" .groups) (not .ephemeral) -}}
+# Keeps G HUB from starting at sign-in: it can hang while it exits and then keeps the PC from going
+# to sleep. Not needed as long as the mouse's profile is saved in its onboard memory; OpenRGB
+# colours it.
+$key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
+if (-not (Test-Path $key)) {
+    New-Item -Force $key | Out-Null
+}
+# What the Task Manager writes when an app's autostart is switched off.
+Set-ItemProperty $key 'LGHUB' ([byte[]](3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+{{ end -}}
