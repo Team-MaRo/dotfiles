@@ -1,6 +1,6 @@
 {{- if and (eq .person "d3strukt0r") (not .ephemeral) }}
 # kubectl merges all files; writes (use-context) land in the first, a missing file is skipped.
-export KUBECONFIG=$HOME/.kube/config:$HOME/.kube/d3strukt0r-prod.yaml:$HOME/.kube/d3strukt0r-prod-admin.yaml
+export KUBECONFIG=$HOME/.kube/config:$HOME/.kube/d3strukt0r-prod.yaml
 export BAO_ADDR=https://openbao.d3strukt0r.dev
 {{- end }}
 {{- if and .work (lookPath "iwf") }}
