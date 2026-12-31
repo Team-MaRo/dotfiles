@@ -240,6 +240,7 @@ packages:
         - glab
       casks:
         - citrix-workspace
+        - clickshare
         - microsoft-teams
       mas:
         Microsoft Outlook: 985367838
@@ -430,6 +431,7 @@ packages:
         - Rufus.Rufus
         - SlackTechnologies.Slack
         - Telegram.TelegramDesktop
+        - Threema.Threema.2
         - Unity.UnityHub
         - Ventoy.Ventoy
         - WinSCP.WinSCP
@@ -490,6 +492,7 @@ packages:
     d3strukt0rDesk:
       winget:
         - Corsair.iCUE.5
+        - Elgato.ControlCenter
         # Instead of TC-Helicon's own app: https://github.com/microsoft/winget-pkgs/issues/137778
         - GoXLR-on-Linux.GoXLR-Utility
         - Guru3D.Afterburner
