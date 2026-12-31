@@ -1,6 +1,7 @@
 {{- if and (eq .chezmoi.os "windows") (has "d3strukt0rDesk" .groups) (not .ephemeral) -}}
 # Installs what the devices at D3strukt0r's desk need and neither winget nor the Microsoft Store has.
-# Each names its request to winget; once that is done, it moves to packages.yaml.
+# Each names its request to winget, or why winget has none; once it is there, it moves to
+# packages.yaml.
 $installers = @(
     @{
         # The GoXLR Utility needs TC-Helicon's driver; its project hosts it, as TC-Helicon's own
@@ -20,6 +21,16 @@ $installers = @(
         Sha256    = '11e3d28fb9ef0b65e379e71b550f8de9c530f3cf2b3b53601e83ea6bbb044612'
         Setup     = 'ViveWirelessSetup.exe'
         Installed = "$env:ProgramFiles\VIVE Wireless"
+    }
+    @{
+        # winget dropped it, as its tests run without an NVIDIA graphics card.
+        # https://github.com/microsoft/winget-pkgs/pull/212427
+        Name      = 'NVIDIA Broadcast'
+        Url       = 'https://international.download.nvidia.com/Windows/broadcast/2.3.0/NVIDIA_Broadcast_v2.3.0.71988672.exe'
+        Sha256    = 'c59e4bcbdaee4b56d12447086ee761ca41244ae3e048d1d2a849abb8e106f684'
+        Setup     = 'NVIDIA_Broadcast_v2.3.0.71988672.exe'
+        Arguments = '/s /noreboot'
+        Installed = "$env:ProgramFiles\NVIDIA Corporation\NVIDIA Broadcast\NVIDIA Broadcast.exe"
     }
 )
 
