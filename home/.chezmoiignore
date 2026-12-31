@@ -77,6 +77,10 @@ AppData
 Library/LaunchAgents/dev.d3strukt0r.ssd-wear.plist
 {{ end }}
 
+{{ if or (ne .person "d3strukt0r") (eq .chezmoi.os "linux") .ephemeral }}
+.librewolf
+{{ end }}
+
 {{ if ne .chezmoi.os "darwin" }}
 .claude/skills/free-storage
 .hammerspoon
