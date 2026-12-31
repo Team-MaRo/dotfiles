@@ -255,6 +255,7 @@ packages:
         - microsoft-teams
         - pika
         - scroll-reverser
+        - spotify
         # Claude Code's status line; D3strukt0r's Mac runs a build from the project's checkout.
         - team-maro/tap/cc-statusline
         - vanilla
